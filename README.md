@@ -11,7 +11,7 @@ Official implementation, preprint ([`paper/arxiv/main.tex`](paper/arxiv/main.tex
 Every existing pretrained Pre-LN Transformer—including modern GQA + RoPE + RMSNorm + SwiGLU LLMs (`Qwen2.5-1.5B`)—converts **bit-for-bit losslessly** into a CST at zero initialization cost, unlocking:
 1. **Zero-forgetting continual learning** across multi-hop attention (`Suite E`) and vision (`Split-CIFAR-100 ViT`),
 2. **Post-hoc 50%–75% Cross-Depth Core Folding** on frozen pretrained LLMs (`GPT-2`, `Qwen2.5-1.5B`), and
-3. **Zero-Weight Latent Depth Extension** ($6\text{L} \to 18\text{L}$) that shatters a pretrained model's own Full-FT serial depth ceiling with exact base-model preservation.
+3. **Zero-Core-Weight Latent Depth Extension** ($6\text{L} \to 18\text{L}$) that shatters a pretrained model's own Full-FT serial depth ceiling with zero new Core weights and exact base-model preservation.
 
 ---
 
@@ -70,13 +70,13 @@ Every existing pretrained Pre-LN Transformer—including modern GQA + RoPE + RMS
 | `Qwen2.5-1.5B` 64% Frozen | `Frozen-CoreFold-10to28-NoPin` / `Matched10L-LoRA` | 468M / 479M | 0.09M / 11.16M | 182.29 / 41.90 |
 | `Qwen2.5-1.5B` 64% Frozen | **`Frozen-CoreFold-10to28-Paired-r32`** *(10 Core layers)* | 479.1M | **11.10M** | **41.04 ± 0.17** |
 
-### 4. Zero-Weight Depth Extension on Frozen `DistilGPT-2` ($6\text{L} \to 12\text{L} / 18\text{L}$)
-![DistilGPT-2 Zero-Weight Depth Extension](results/fig4_distilgpt2_depth_ext.png)
+### 4. Zero-Core-Weight Depth Extension on Frozen `DistilGPT-2` ($6\text{L} \to 12\text{L} / 18\text{L}$)
+![DistilGPT-2 Zero-Core-Weight Depth Extension](results/fig4_distilgpt2_depth_ext.png)
 ![Qwen2.5-1.5B Core Folding & NL Multi-Hop QA](results/fig5_qwen15b_and_nl_multihop.png)
 
 | Method (`DistilGPT-2` 6L Frozen Core) | Depth $L'$ | Trainable | $S_5$ Overall | $S_5$ Steps 9–16 | $S_5$ Steps 17–24 | NL QA $K=4$ | NL QA $K=8$ | Base WT2 PPL ($\mathcal{T}_0$) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `CST-DepthExt-12L-RandomCore` *(X-Ray)* | 12 | 2.40M | 35.5% ± 1.7% | 24.1% | 20.3% | 25.6% | 20.3% | n/a |
+| `CST-DepthExt-12L-RandomCore` *(Control)* | 12 | 2.40M | 35.5% ± 1.7% | 24.1% | 20.3% | 25.6% | 20.3% | n/a |
 | `CST-DepthExt-12L-NoPin` | 12 | 0.04M | 42.1% ± 0.4% | 34.8% | 20.5% | — | — | 66.56 |
 | `CST-DepthExt-12L-Paired-r32` | 12 | 2.40M | 48.7% ± 1.6% | 53.4% | 22.9% | — | — | 66.56 |
 | `DistilGPT2-LoRA-r32-6L` | 6 | 2.38M | 52.7% ± 0.4% | 65.1% | 24.9% | 72.1% | 27.5% | 66.55 |
@@ -85,7 +85,7 @@ Every existing pretrained Pre-LN Transformer—including modern GQA + RoPE + RMS
 | **`CST-DepthExt-18L-LoRA-r10`** | **18** | **2.27M** | **70.5% ± 2.1%** | **95.2%** | **59.1%** | **98.9%** | **63.5%** | **66.56** *(exact)* |
 
 ### 5. Documented Negative Results & Trade-Offs
-* **Step-0 unaligned counterfactual routing**, **mid-training hard pinching**, **proximal-$\ell_1$ rank shrinkage**, and **step-1 Straight-Through Top-$k$ (`ST_Top4`)** all underperformed fixed low-rank pipes + 2-stage warmup-prune training.
+* **Step-0 unaligned counterfactual routing**, **mid-training hard rank/edge pruning**, **proximal-$\ell_1$ rank shrinkage**, and **step-1 Straight-Through Top-$k$ (`ST_Top4`)** all underperformed fixed low-rank pipes + 2-stage warmup-prune training.
 * **Naive full-stack looping** (re-running high-Block-Influence Layer 0 after the final layer) degrades depth extension; protecting boundary layers (`L0`, `L_{N-1}`) is required.
 * **Compute vs. Weight-Memory Trade-Off:** Core Folding maintains full execution depth $L$ while halving/quartering model weights, favoring memory-bandwidth-bound decoding over compute-bound prefill.
 

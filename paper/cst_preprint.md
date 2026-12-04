@@ -13,10 +13,12 @@ Standard Transformer adaptation and compression methods treat layer depth as an 
 Across five multi-seed (3-seed) empirical studies spanning from-scratch continual learning and converted pretrained LLMs, CST delivers four distinct capabilities:
 1. **Long-Horizon Continual Compositional Attention (`Suite E`, 16 tasks, zero replay):** Atomic single-head / FFN-slice CST achieves **98.64% ± 0.98%** accuracy (**0.00%** forgetting), outperforming both fixed-depth `LoRA-r16` (**82.43%**, +16.2%) and 16 independent Transformers (**92.75%**, +5.9%) with **1.55× faster** forward transfer, **9.8× fewer parameters** (`867k`; Core smaller than a single 4-layer Transformer), and constant $\mathcal{O}(L \cdot k)$ inference latency.
 2. **Real-World Continual Vision (`Split-CIFAR-100 ViT`, 10 tasks, from scratch, zero replay):** With 2-stage warmup-prune sparse training, CST strictly Pareto-dominates the entire `LoRA-r2/r4/r8` frontier on both task-incremental (**69.92%**) and task-agnostic 100-way class-incremental (**24.25%**) accuracy at fewer parameters than `LoRA-r2` (`1.98M`), and compresses all 10 tasks to **`1.31M` parameters** (28% smaller than a single 6-layer ViT; **13.9× smaller** than independent models) at **69.38% TIL**.
-3. **Post-Hoc Cross-Depth Core Folding on Pretrained LLMs (`GPT-2 124M` & `Qwen2.5-1.5B`, WikiText-2):** Folding 50% of a frozen pretrained Transformer's layers into a half-size Core while preserving full execution depth via calling-convention pipes drops perplexity by **-13.6 PPL** on frozen GPT-2 (`54.42 → 40.80`, beating **full fine-tuning** of the exact same 6 layers at `42.55` with 34× fewer trainable parameters) and by **-62.0 PPL** on frozen **Qwen2.5-1.5B** (`93.27 → 31.30`, outperforming exact parameter-matched 7-matrix `LoRA` at `32.09` over the same 14 layers; and **-140.5 PPL** at 64% compression). At 75% GPT-2 compression (3 Core layers across 12 depths), Core Folding beats matched LayerDrop by **-14.7 PPL** and WidthPrune by **-66.2 PPL**.
-4. **Zero-Weight Depth Extension on Frozen Pretrained LLMs (`DistilGPT-2`, $6\text{L} \to 18\text{L}$):** Re-invoking frozen middle Core layers across 3× virtual depth with **fewer trainable parameters than fixed-depth `LoRA-r32`** (`2.27M` vs `2.38M`), zero new Core weights, and bit-exact WikiText-2 preservation (`66.56` vs `>46k–33.8M` collapse for Full-FT) shatters the 6-layer serial depth wall on both the $\text{NC}^1$-complete 32-step $S_5$ Shell Game (**70.5% ± 2.1%** overall; **95.2%** on steps 9–16 [+23.8% over Full-FT]; **59.1%** on steps 17–24 [+30.9% over Full-FT]) and zero-CoT **Natural-Language Multi-Hop Entity-State QA** (**98.9%** at 4 sentences, **63.5%** at 8 sentences [+36.0% over LoRA / +33.2% over Full-FT], **32.6%** at 12 sentences), while a random-Core control collapses to pure chance (**21.0%** on NL QA; **35.5%** on $S_5$).
+3. **Post-Hoc Cross-Depth Core Folding on Pretrained LLMs (`GPT-2 124M` & `Qwen2.5-1.5B`, WikiText-2):** Folding 50% of a frozen pretrained Transformer's layers into a half-size Core while preserving full execution depth via calling-convention pipes drops perplexity by **-13.6 PPL** on frozen GPT-2 (`54.42 → 40.80`, beating **full fine-tuning** of the exact same 6 layers at `42.55` with 34× fewer trainable parameters) and by **-61.9 PPL** on frozen **Qwen2.5-1.5B** (`93.14 → 31.26`, outperforming exact parameter-matched 7-matrix `LoRA` at `32.07` over the same 14 layers; and **-141.3 PPL** at 64% compression). At 75% GPT-2 compression (3 Core layers across 12 depths), Core Folding beats matched LayerDrop by **-14.7 PPL** and WidthPrune by **-66.2 PPL**.
+4. **Zero-Core-Weight Depth Extension on Frozen Pretrained LLMs (`DistilGPT-2`, $6\text{L} \to 18\text{L}$):** Re-invoking frozen middle Core layers across 3× virtual depth with **fewer trainable adapter parameters than fixed-depth `LoRA-r32`** (`2.27M` vs `2.38M`), zero new Core weights, and bit-exact WikiText-2 preservation (`66.56` vs `>46k–33.8M` collapse for Full-FT) shatters the 6-layer serial depth wall on both the $\text{NC}^1$-complete 32-step $S_5$ Shell Game (**70.5% ± 2.1%** overall; **95.2%** on steps 9–16 [+23.8% over Full-FT]; **59.1%** on steps 17–24 [+30.9% over Full-FT]) and zero-CoT **Natural-Language Multi-Hop Entity-State QA** (**98.9%** at 4 sentences, **63.5%** at 8 sentences [+36.0% over LoRA / +33.2% over Full-FT], **32.6%** at 12 sentences), while a random-Core control collapses to pure chance (**21.0%** on NL QA; **35.5%** on $S_5$).
 
 We also document rigorous negative results—including step-0 unaligned routing, proximal-$\ell_1$ rank shrinkage, step-1 straight-through Top-$k$ training, and naive endpoint-unprotected looping—clarifying exact architectural boundaries and trade-offs.
+
+**Keywords:** Transformers, Cored Stored Topology, Continual Learning, Parameter-Efficient Fine-Tuning, Post-Hoc Model Compression, Core Folding, Calling-Convention Pipes, Looped Transformers, Latent Depth Extension.
 
 ---
 
@@ -31,17 +33,17 @@ This coupling imposes three structural walls across modern deep learning:
 3. **The Serial-Depth Wall of Pretrained PEFT:** Theoretical and empirical results show that fixed-depth causal Transformers hit a hard serial computation ceiling on $\text{NC}^1$-complete state-tracking and multi-hop reasoning tasks unless aided by chain-of-thought decoding tokens (Merrill & Sabharwal, 2024; Liu et al., 2023; Sanford et al., 2024). Existing PEFT methods cannot expand a frozen pretrained model's effective latent depth without adding new layers or perturbing base capabilities.
 
 **Core Idea — Cored Stored Topology (CST).** We resolve all three limitations with a single architectural abstraction: separate a compact, depth-agnostic **Core** ($\mathcal{C}_A, \mathcal{C}_F$) of reusable attention and FFN primitives from lightweight, task- or regime-specific **Stored Topologies** ($\mathcal{T}_m$). A Stored Topology specifies:
-* an arbitrary virtual depth sequence $L'$ (allowing $L' = L$ for cross-depth folding, $L' < L$ for fast paths, or $L' > L$ for zero-weight latent depth extension);
-* sparse edges connecting each depth $l \in \{1, \dots, L'\}$ to a subset of Core units with learned scalar disinhibitory gates $g_{l, u}$; and
+* an arbitrary virtual depth sequence $L'$ (allowing $L' = L$ for cross-depth folding, $L' < L$ for fast paths, or $L' > L$ for zero-Core-weight latent depth extension);
+* sparse edges connecting each depth $l \in \{1, \dots, L'\}$ to a subset of Core units with learned scalar edge gates $g_{l, u}$; and
 * low-rank **calling-convention adapters**—either residual-stream input/output pipes ($P_{\text{in}} = I + U V^\top$, $P_{\text{out}}$) or per-depth QKV/FFN adapters—that translate the residual stream at depth $l$ into the coordinate convention expected by a frozen Core unit trained at another depth or task.
 
-Crucially, **every existing pretrained Pre-LN Transformer is already a CST with a block-diagonal identity topology $\mathcal{T}_0$**. Converting a pretrained LLM into CST is exact to machine precision (`max_abs_diff = 0.0` in `bf16` on `Qwen2.5-1.5B`; `<1e-4` in `fp32` on `GPT-2`), requires zero retraining, and unlocks post-hoc cross-depth compression (**Core Folding**) and **Zero-Weight Depth Extension** while guaranteeing bit-exact preservation of the original model on $\mathcal{T}_0$.
+Crucially, **every existing pretrained Pre-LN Transformer is already a CST with a block-diagonal identity topology $\mathcal{T}_0$**. Converting a pretrained LLM into CST is exact to machine precision (`max_abs_diff = 0.0` in `bf16` on `Qwen2.5-1.5B`; `<1e-4` in `fp32` on `GPT-2`), requires zero retraining, and unlocks post-hoc cross-depth compression (**Core Folding**) and **Zero-Core-Weight Depth Extension** while guaranteeing bit-exact preservation of the original model on $\mathcal{T}_0$.
 
 **Summary of Contributions.**
 1. **Architecture & Exact Algebra (§3):** We formalize Atomic CST with depth-agnostic single heads and FFN slices, derive exact post-LayerNorm algebraic fusion for per-edge $P_{\text{in}}$ and $P_{\text{out}}$ (eliminating $[B, M, T, d]$ activation blowup), establish bit-exact lossless conversion of GPT-2 and modern GQA+RoPE+SwiGLU LLMs (`Qwen2.5-1.5B`), and introduce training-loss-only atomic provisioning with 2-stage warmup-prune sparse training and post-convergence Top-$k$ locking.
 2. **First-Principles Mechanism Audit (§4):** On a hardened all-dynamic attention suite where random frozen Cores score at chance (`14.2%`), we isolate each component individually—proving that input-only calling-convention pipes ($P_{\text{in}}$) outperform output-only, scalar-only, and paired pipes in from-scratch reuse, while documenting clear negative results on step-0 unaligned routing, proximal-$\ell_1$ rank shrinkage, and step-1 straight-through Top-$k$ training.
 3. **Continual Learning Across Algorithmic & Vision Regimes (§5):** Across 16 sequential dynamic-attention tasks (`Suite E`, 3 seeds) and 10 sequential `Split-CIFAR-100` ViT tasks trained from scratch without replay (3 seeds), CST beats both `LoRA` and `Independent` models on compositional attention (`98.64%` vs `82.43%` / `92.75%` at `9.8×` compression) and strictly Pareto-dominates the `LoRA-r2/r4/r8` frontier on vision down to `1.31M` total parameters.
-4. **Pretrained LLM Core Folding & Zero-Weight Depth Extension (§6–§7):** We prove on real pretrained `GPT-2 (124M)`, `DistilGPT-2 (82M)`, and `Qwen2.5-1.5B (1.54B)` that CST enables (i) **50%–75% Post-Hoc Core Folding** where frozen-Core pipes beat full fine-tuning of matched layers on GPT-2 and beat parameter-matched 7-matrix LoRA on Qwen2.5-1.5B, and (ii) **Zero-Weight Depth Extension** ($6\text{L} \to 18\text{L}$) that breaks the 6-layer Full-FT serial depth wall by +30.9% on deep $S_5$ state tracking and generalizes to natural-language multi-hop entity QA with bit-exact base LM retention.
+4. **Pretrained LLM Core Folding & Zero-Core-Weight Depth Extension (§6–§7):** We prove on real pretrained `GPT-2 (124M)`, `DistilGPT-2 (82M)`, and `Qwen2.5-1.5B (1.54B)` that CST enables (i) **50%–75% Post-Hoc Core Folding** where frozen-Core pipes beat full fine-tuning of matched layers on GPT-2 and beat parameter-matched 7-matrix LoRA on Qwen2.5-1.5B, and (ii) **Zero-Core-Weight Depth Extension** ($6\text{L} \to 18\text{L}$) that breaks the 6-layer Full-FT serial depth wall by +30.9% on deep $S_5$ state tracking and generalizes to natural-language multi-hop entity QA with bit-exact base LM retention.
 
 ---
 
@@ -49,7 +51,7 @@ Crucially, **every existing pretrained Pre-LN Transformer is already a CST with 
 
 **Parameter-Efficient & Continual Adaptation.** Adapter modules (Houlsby et al., 2019), LoRA (Hu et al., 2022), InfLoRA (Liang & Li, 2024), and prompt-based continual learners (L2P, CODA-Prompt; Wang et al., 2022; Smith et al., 2023) prevent forgetting by freezing a pretrained backbone and adding per-task residual parameters. All keep the base network's layer topology fixed. Modular continual networks such as Progressive Neural Networks (Rusu et al., 2016), PathNet (Fernando et al., 2017), and MNTDP (Veniat et al., 2021) search over whole-layer modules rather than atomic attention heads / FFN slices equipped with calling-convention subspace translators.
 
-**Cross-Layer Weight Sharing & Looped Transformers.** ALBERT (Lan et al., 2020), Universal Transformers (Dehghani et al., 2019), Looped Transformers (Giannou et al., 2023; Yang et al., 2024), MoEUT (Csordás et al., 2024), and Relaxed Recursive Transformers (Bae et al., 2024) share weights across depths during *pretraining* or convert models via heavy continual pretraining. In contrast, CST decouples arbitrary sub-layer atomic primitives from per-depth stored topologies, introduces exact algebraically fused calling-convention pipes ($P_{\text{in}}/P_{\text{out}}$) as cross-depth change-of-basis translators, and demonstrates both **post-hoc frozen-Core folding** (requiring only ~1% trainable parameters and 1 epoch on WikiText-2) and **zero-weight latent depth extension** without altering the base model's behavior on $\mathcal{T}_0$.
+**Cross-Layer Weight Sharing & Looped Transformers.** ALBERT (Lan et al., 2020), Universal Transformers (Dehghani et al., 2019), Looped Transformers (Giannou et al., 2023; Yang et al., 2024), MoEUT (Csordás et al., 2024), and Relaxed Recursive Transformers (Bae et al., 2024) share weights across depths during *pretraining* or convert models via heavy continual pretraining. In contrast, CST decouples arbitrary sub-layer atomic primitives from per-depth stored topologies, introduces exact algebraically fused calling-convention pipes ($P_{\text{in}}/P_{\text{out}}$) as cross-depth change-of-basis translators, and demonstrates both **post-hoc frozen-Core folding** (requiring only ~1% trainable parameters and 1 epoch on WikiText-2) and **zero-Core-weight latent depth extension** without altering the base model's behavior on $\mathcal{T}_0$.
 
 **Structured LLM Compression.** Layer-dropping approaches such as ShortGPT (Men et al., 2024), SLEB (Song et al., 2024), and LaCo (Yang et al., 2024) remove or merge layers by reducing depth $L' < L$, while width-pruning methods (LLM-Pruner, SliceGPT; Ma et al., 2023; Ashkboos et al., 2024) shrink per-layer dimensions. CST **Core Folding** preserves *both* full execution depth $L$ and full per-layer width while cutting Core weights by 50%–75%, absorbing cross-depth coordinate drift into low-rank pipes.
 
@@ -58,6 +60,15 @@ Crucially, **every existing pretrained Pre-LN Transformer is already a CST with 
 ---
 
 ## 3. Cored Stored Topology (CST)
+
+**Key Definitions and Terminology.**
+* **Core ($\mathcal{C}_A, \mathcal{C}_F$):** Flat, depth-agnostic pool of reusable atomic attention heads (or GQA KV-groups) and FFN slices shared across depths and tasks.
+* **Stored Topology ($\mathcal{T}_m$):** Lightweight task- or execution-mode graph specifying virtual depth $L'$, per-depth normalizations, active Core unit sets, learned scalar edge gates, and calling-convention adapters.
+* **Calling-Convention Pipes ($P_{\text{in}}, P_{\text{out}}$):** Low-rank residual-stream translators $P(h) = h + (h V) U^\top$ ($r \ll d$) that adapt activations at depth $l$ to the subspace convention expected by a Core unit trained at another depth or task (`NoPin` denotes $P_{\text{in}} = P_{\text{out}} = I$).
+* **Post-Hoc Core Folding:** Retaining $K < L$ pretrained Core layers (`ProtEnds`: boundary layers $l \in \{0, L-1\}$ protected) while preserving full execution depth $L' = L$ via calling-convention pipes.
+* **Zero-Core-Weight Depth Extension:** Expanding virtual depth $L' > L$ on a frozen pretrained model by looping middle Core layers with lightweight per-depth adapters, adding zero new Core weights while keeping $\mathcal{T}_0$ bit-exact.
+* **Dense Routing (`AllOpen`) vs. Top-$k$ Locking:** Training over all active Core units at every depth during exploration (`AllOpen`), vs. fixing strictly $k$ edges per depth at convergence for constant $\mathcal{O}(L \cdot k)$ inference latency.
+* **Block Influence ($\text{BI}_l$):** Layer-transformation score $\text{BI}_l = 1 - \mathbb{E}[\cos(x_l, x_{l+1})]$ (Men et al., 2024).
 
 ### 3.1 Atomic Core & Cross-Depth Stored Topology
 
@@ -98,8 +109,8 @@ Before scaling, we audited every design choice on a hardened 6-task **all-dynami
 * **Calling-convention ablation:** Input-only pipes (`P_in`, `r=2`) significantly outperform `ScalarOnly`, `OutputOnly`, and even `Paired I/O` in from-scratch multi-hop reuse—acting as call-site argument marshaling into frozen Q/K/V subspaces (e.g., reflecting token coordinates to reuse a forward pointer head as a reverse pointer head).
 * **Cross-depth mutability beats fixed depth:** Allowing depth-agnostic head/slice reuse across depths breaks fixed-depth `LoRA`'s ceiling on depth-reordered tasks.
 * **Documented Negative Results (Retained Transparently):**
-  1. *Step-0 unaligned counterfactual routing* underperformed `AllOpen` and `RandomTop2` because unaligned frozen units (`P_in = I`) are scored in the wrong input basis.
-  2. *Mid-training hard pinching & unguarded proximal-$\ell_1$ rank shrinkage* disrupted grokking or collapsed sharp algorithmic cliffs, failing to beat fixed low rank ($r=2$–$4$).
+  1. *Step-0 unaligned counterfactual routing* underperformed dense routing (`AllOpen`) and `RandomTop2` because unaligned frozen units (`P_in = I`) are scored in the wrong input basis.
+  2. *Mid-training hard rank/edge pruning & unguarded proximal-$\ell_1$ rank shrinkage* disrupted delayed generalization (grokking) or collapsed sharp algorithmic cliffs, failing to beat fixed low rank ($r=2$–$4$).
   3. *Explicit Procrustes deduplication* proved unnecessary once atomic provisioning + ablation pruning kept the Core compact.
   4. *Step-1 Straight-Through Top-$k$ (`ST_Top4`)* collapsed to `28%–44%` due to gradient starvation of unselected units, motivating our 2-stage warmup-prune schedule.
 * **Unstructured IID Control (`Suite C`, 3 seeds):** `DA-CST` scores **99.84% ± 0.11%** vs. `Standard-4L` **99.75% ± 0.09%**, confirming zero penalty on non-modular IID tasks.
@@ -110,7 +121,7 @@ Before scaling, we audited every design choice on a hardened 6-task **all-dynami
 
 ### 5.1 Long-Horizon Dynamic-Attention Scaling (`Suite E`, 16 Tasks, Zero Replay, 3 Seeds)
 
-We evaluate 16 sequential multi-hop content-addressed attention tasks (`E00..E15`, zero replay; Figure 1: `results/fig1_suite_e_scaling.png`):
+We evaluate 16 sequential multi-hop content-addressed pointer-chasing and conditional state-update tasks (`E00..E15`, $T=16$, zero replay; `ep90` = median epochs to reach 90% accuracy; Figure 1: `results/fig1_suite_e_scaling.png`):
 
 | Method | 16-Task Acc (3 seeds) | Forgetting | Active Params | Core Units (H / S) | Median `ep90` (% solved) | Inf Latency ($T_1 \to T_{15}$) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -192,15 +203,15 @@ Across all three seeds, calling-convention pipes drop frozen-Core perplexity by 
 
 ---
 
-## 7. Zero-Weight Depth Extension on Frozen Pretrained LLMs
+## 7. Zero-Core-Weight Depth Extension on Frozen Pretrained LLMs
 
 ### 7.1 Breaking the 6-Layer Ceiling on $\text{NC}^1$-Complete State Tracking (`DistilGPT-2`, 3 Seeds)
 
-On the 32-step 5-Cup $S_5$ Shell Game (`6,000` steps, 3 seeds; Figure 4: `results/fig4_distilgpt2_depth_ext.png`), we extend official 6-layer `distilgpt2` (`42.5M` body) to $L'=12$ and $L'=18$ virtual depths by looping only middle Core layers `[1..4]` (protecting high-BI endpoints `L0` and `L5`), with zero new Core weights and bit-exact WikiText-2 retention on $\mathcal{T}_0$:
+On the 32-step 5-Cup $S_5$ Shell Game (`6,000` steps, 3 seeds; Figure 4: `results/fig4_distilgpt2_depth_ext.png`), we extend official 6-layer `distilgpt2` (`42.5M` body) to $L'=12$ and $L'=18$ virtual depths by looping only middle Core layers `[1..4]` (protecting high-BI endpoints `L0` and `L5`), with zero new Core weights (training only lightweight per-depth adapters) and bit-exact WikiText-2 retention on $\mathcal{T}_0$:
 
 | Method | Depth $L'$ | Trainable | Overall | Steps 1–8 | **Steps 9–16** | **Steps 17–24** | Steps 25–32 | Base WT2 PPL ($\mathcal{T}_0$) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `CST-DepthExt-12L-RandomCore` *(X-Ray)* | 12 | `2.40M` | `35.5% ± 1.7%` | `76.4%` | `24.1% ± 1.7%` | `20.3% ± 0.1%` | `21.3%` | n/a |
+| `CST-DepthExt-12L-RandomCore` *(Control)* | 12 | `2.40M` | `35.5% ± 1.7%` | `76.4%` | `24.1% ± 1.7%` | `20.3% ± 0.1%` | `21.3%` | n/a |
 | `CST-DepthExt-12L-NoPin` | 12 | `0.04M` | `42.1% ± 0.4%` | `92.2%` | `34.8% ± 0.9%` | `20.5% ± 0.4%` | `20.7%` | `66.56` |
 | `CST-DepthExt-12L-Paired-r32` | 12 | `2.40M` | `48.7% ± 1.6%` | `98.4%` | `53.4% ± 4.4%` | `22.9% ± 1.2%` | `20.3%` | `66.56` |
 | `DistilGPT2-LoRA-r32-6L` | 6 | `2.38M` | `52.7% ± 0.4%` | `99.4%` | `65.1% ± 1.1%` | `24.9% ± 0.5%` | `21.3%` | `66.55` |
@@ -214,17 +225,17 @@ On the 32-step 5-Cup $S_5$ Shell Game (`6,000` steps, 3 seeds; Figure 4: `result
 
 ### 7.2 Natural-Language Multi-Hop Entity-State QA (Zero-CoT Single Forward Pass, 3 Seeds)
 
-To verify that Zero-Weight Depth Extension transfers from dense token-level tracking to authentic natural-language reading comprehension with **zero intermediate supervision and zero chain-of-thought tokens**, we evaluate `DistilGPT-2` on English swap stories (*"Eve has the key. Dave swaps with Alice. Bob swaps with Eve... Question: Who has the key? Answer:"*), training strictly on the single answer token after `"Answer:"` across variable story depths $K \in [1, 20]$ and evaluating held-out accuracy at $K \in \{4, 8, 12, 16, 20\}$ (`320` unseen stories per depth, `4,500` steps, 3 seeds; Figure 5C: `results/fig5_qwen15b_and_nl_multihop.png`):
+To verify that Zero-Core-Weight Depth Extension transfers from dense token-level tracking to authentic natural-language reading comprehension with **zero intermediate supervision and zero chain-of-thought tokens**, we evaluate `DistilGPT-2` on English swap stories (*"Eve has the key. Dave swaps with Alice. Bob swaps with Eve... Question: Who has the key? Answer:"*), training strictly on the single answer token after `"Answer:"` across variable story depths $K \in [1, 20]$ and evaluating held-out accuracy at $K \in \{4, 8, 12, 16, 20\}$ (`320` unseen stories per depth, `4,500` steps, 3 seeds; Figure 5C: `results/fig5_qwen15b_and_nl_multihop.png`):
 
 | Method | Depth $L'$ | Trainable | Mean ($K4$–$K20$) | **$K=4$** | **$K=8$** | **$K=12$** | $K=16$ | Base WT2 PPL ($\mathcal{T}_0$) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `CST-DepthExt-12L-RandomCore` *(X-Ray)* | 12 | `2.40M` | `21.0% ± 0.7%` | `25.6% ± 1.7%` | `20.3% ± 0.4%` | `20.8% ± 2.8%` | `19.2%` | n/a |
+| `CST-DepthExt-12L-RandomCore` *(Control)* | 12 | `2.40M` | `21.0% ± 0.7%` | `25.6% ± 1.7%` | `20.3% ± 0.4%` | `20.8% ± 2.8%` | `19.2%` | n/a |
 | `DistilGPT2-LoRA-r32-6L` | 6 | `2.38M` | `31.3% ± 2.0%` | `72.1% ± 7.9%` | `27.5% ± 1.2%` | `20.9% ± 1.1%` | `18.1%` | `66.55` |
 | `DistilGPT2-FullFT-6L` | 6 | `42.53M` | `33.6% ± 1.5%` | `76.1% ± 5.9%` | `30.3% ± 1.4%` | `22.3% ± 0.8%` | `18.4%` | `46,862` *(collapsed)* |
 | **`CST-DepthExt-12L-LoRA-r16`** | **12** | `2.40M` | **`46.2% ± 1.6%`** | **`97.9% ± 2.1%`** | **`59.9% ± 5.6%`** | **`31.8% ± 1.6%`** | `20.7%` | **`66.56`** *(exact)* |
 | **`CST-DepthExt-18L-LoRA-r10`** | **18** | **`2.27M`** | **`47.1% ± 1.8%`** | **`98.9% ± 0.4%`** | **`63.5% ± 3.4%`** | **`32.6% ± 4.8%`** | `21.7%` | **`66.56`** *(exact)* |
 
-On authentic English multi-hop QA, the `RandomCore` X-Ray control sits at **pure random chance (`21.0%`)**, proving that pretrained English language circuits inside the frozen Core are strictly required. Extending depth from `6L → 18L` over that frozen Core with `2.27M` parameters (fewer than `LoRA-r32-6L`) more than **doubles** single-pass QA accuracy at $K=8$ English swap sentences (**`63.5%` vs `27.5%` LoRA / `30.3%` Full-FT**) and lifts $K=4$ from `72.1%`/`76.1%` to **`98.9%`** while preserving base WikiText-2 bit-exactly (`66.56` vs `46,862` for Full-FT).
+On authentic English multi-hop QA, the `RandomCore` sanity control sits at **pure random chance (`21.0%`)**, proving that pretrained English language circuits inside the frozen Core are strictly required. Extending depth from `6L → 18L` over that frozen Core with `2.27M` parameters (fewer than `LoRA-r32-6L`) more than **doubles** single-pass QA accuracy at $K=8$ English swap sentences (**`63.5%` vs `27.5%` LoRA / `30.3%` Full-FT**) and lifts $K=4$ from `72.1%`/`76.1%` to **`98.9%`** while preserving base WikiText-2 bit-exactly (`66.56` vs `46,862` for Full-FT).
 
 ---
 
@@ -239,4 +250,4 @@ On authentic English multi-hop QA, the `RandomCore` X-Ray control sits at **pure
 
 ## 9. Conclusion
 
-Decoupling Transformer weights into a depth-agnostic **Core** and mutable **Stored Topologies** with calling-convention adapters unifies continual learning, post-hoc model compression, and latent depth extension under a single exact framework. From scratch, atomic CST achieves zero forgetting, sub-linear Core saturation, and strong Pareto dominance over LoRA across compositional attention and continual vision. Applied losslessly to pretrained LLMs—up to modern 1.5B GQA/RoPE/SwiGLU models—CST enables frozen-Core 50%–75% folding that beats matched layer dropping and LoRA, as well as zero-weight latent depth extension that breaks a pretrained model's own Full-FT serial depth wall without forgetting a single bit of its base capabilities.
+Decoupling Transformer weights into a depth-agnostic **Core** and mutable **Stored Topologies** with calling-convention adapters unifies continual learning, post-hoc model compression, and latent depth extension under a single exact framework. From scratch, atomic CST achieves zero forgetting, sub-linear Core saturation, and strong Pareto dominance over LoRA across compositional attention and continual vision. Applied losslessly to pretrained LLMs—up to modern 1.5B GQA/RoPE/SwiGLU models—CST enables frozen-Core 50%–75% folding that beats matched layer dropping and LoRA, as well as zero-Core-weight latent depth extension that breaks a pretrained model's own Full-FT serial depth wall without forgetting a single bit of its base capabilities.

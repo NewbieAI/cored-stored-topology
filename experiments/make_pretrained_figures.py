@@ -119,7 +119,7 @@ def plot_depth_ext(json_path: Path, out_png: Path) -> None:
         ("DistilGPT2-FullFT-6L", "FullFT 6L (42.53M, forgets!)", "#d62728", "--", 1.9),
         ("DistilGPT2-LoRA-r32-6L", "LoRA-r32 6L (2.38M)", "#ff7f0e", "--", 1.9),
         ("CST-DepthExt-12L-Paired-r32", "CST-12L Residual Paired", "#9467bd", ":", 1.6),
-        ("CST-DepthExt-12L-RandomCore", "RandomCore 12L (X-Ray)", "#7f7f7f", ":", 1.6),
+        ("CST-DepthExt-12L-RandomCore", "RandomCore 12L (Control)", "#7f7f7f", ":", 1.6),
     ]
     for key, lbl, col, ls, lw in curve_specs:
         arr = np.array([r["eval"]["per_step"] for r in by[key]]) * 100.0

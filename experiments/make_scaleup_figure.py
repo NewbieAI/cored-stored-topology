@@ -82,7 +82,7 @@ def main() -> None:
             ("CST-DepthExt-12L-LoRA-r16", "CST-DepthExt 12L (2.40M)", "#17becf", "-", 2.0),
             ("DistilGPT2-FullFT-6L", "FullFT 6L (42.5M, forgets!)", "#d62728", "--", 1.8),
             ("DistilGPT2-LoRA-r32-6L", "LoRA-r32 6L (2.38M)", "#ff7f0e", "--", 1.8),
-            ("CST-DepthExt-12L-RandomCore", "RandomCore 12L (X-Ray)", "#7f7f7f", ":", 1.6),
+            ("CST-DepthExt-12L-RandomCore", "RandomCore 12L (Control)", "#7f7f7f", ":", 1.6),
         ]
         for key, lbl, col, ls, lw in curve_specs:
             if key not in nby:
