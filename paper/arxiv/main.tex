@@ -11,8 +11,6 @@
 \usepackage{xcolor}
 \usepackage{hyperref}
 \usepackage[round]{natbib}
-\usepackage{algorithm}
-\usepackage{algorithmic}
 
 \hypersetup{
   colorlinks=true,
@@ -74,7 +72,7 @@ Crucially, \emph{every existing pretrained Pre-LN Transformer is already a CST w
 
 \paragraph{Summary of Contributions.}
 \begin{itemize}
-  \item \textbf{Architecture, Exact Algebraic Fusion, and Lossless Pretrained Conversion (Section~\ref{sec:method}):} We formulate Atomic CST over single attention heads and FFN slices, derive exact post-LayerNorm algebraic fusion for per-edge $P_{\text{in}}$ and $P_{\text{out}}$ (eliminating $[B,k,T,d]$ activation copies), prove bit-exact conversion of standard Pre-LN and modern GQA+RoPE+RMSNorm+SwiGLU LLMs, and introduce training-loss-only atomic provisioning with 2-stage warmup-prune sparse training and post-convergence Top-$k$ locking.
+  \item \textbf{Architecture, Exact Algebraic Fusion, and Lossless Pretrained Conversion (Section~\ref{sec:method}):} We formulate Atomic CST over single attention heads and FFN slices, derive exact post-LayerNorm algebraic fusion for per-edge $P_{\text{in}}$ and $P_{\text{out}}$ (eliminating $[B,k,T,d]$ activation copies), prove bit-exact conversion of standard Pre-LN and modern GQA + RoPE + RMSNorm + SwiGLU LLMs, and introduce training-loss-only atomic provisioning with 2-stage warmup-prune sparse training and post-convergence Top-$k$ locking.
   \item \textbf{First-Principles Mechanism Audit (Section~\ref{sec:audit} \& Appendix~\ref{app:audit}):} On a hardened all-dynamic attention benchmark where random frozen Cores score at chance (14.2\%), we isolate each mechanism individually---showing that input-only pipes ($P_{\text{in}}$) outperform output-only, scalar-only, and paired pipes in from-scratch reuse, while transparently documenting negative results on step-0 unaligned routing, proximal-$\ell_1$ rank shrinkage, and step-1 straight-through Top-$k$ training.
   \item \textbf{From-Scratch Continual Learning Across Attention and Vision (Section~\ref{sec:continual}):} On 16 sequential dynamic-attention tasks (\texttt{Suite~E}, 3 seeds) and 10 sequential \texttt{Split-CIFAR-100} ViT tasks trained from scratch without replay (3 seeds), CST beats both \texttt{LoRA-r16} ($+16.2\%$) and \texttt{Independent-16x} ($+5.9\%$) at $9.8\times$ compression on compositional attention, and strictly Pareto-dominates the entire \texttt{LoRA-r2/r4/r8} frontier on vision down to $1.31\text{M}$ total parameters.
   \item \textbf{Pretrained LLM Core Folding and Zero-Weight Depth Extension (Sections~\ref{sec:folding}--\ref{sec:depthext}):} Across pretrained \texttt{GPT-2} (124M), \texttt{DistilGPT-2} (82M), and \texttt{Qwen2.5-1.5B} (1.54B), we demonstrate (i)~50\%--75\% post-hoc Core Folding where frozen-Core pipes beat full fine-tuning of matched layers on \texttt{GPT-2} and beat exact parameter-matched 7-matrix LoRA on \texttt{Qwen2.5-1.5B}, and (ii)~zero-weight depth extension ($6\text{L} \to 18\text{L}$) that shatters the 6-layer Full-FT serial depth wall on both 32-step $S_5$ state tracking and zero-CoT natural-language multi-hop entity QA with bit-exact base LM retention.
@@ -170,7 +168,7 @@ We evaluate 16 sequential multi-hop content-addressed attention tasks (\texttt{E
 \centering
 \caption{\textbf{Suite~E (16-Task Dynamic-Attention Scaling, 3 seeds, zero replay).} \texttt{CST-FusedEdge-Top6} outperforms both \texttt{LoRA-r16} ($+16.2\%$) and \texttt{Independent-16x} ($+5.9\%$) at $9.8\times$ fewer parameters, with sub-linear Core saturation (fewer units than a single 4L Transformer's 16H/16S) and flat $\mathcal{O}(L \cdot k)$ inference latency.}
 \label{tab:suite_e}
-\small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
 Method & 16-Task Acc & Forget & Params & Core (H/S) & Med \texttt{ep90} (\% solved) & Lat ($T_1 \to T_{15}$) \\
@@ -180,7 +178,7 @@ Method & 16-Task Acc & Forget & Params & Core (H/S) & Med \texttt{ep90} (\% solv
 \texttt{CST-SharedDepth-Top6} & $55.53 \pm 24.6\%$ & $0.00\%$ & 1,076k & 28.7 / 19.3 & 26.0 (46\%) & $1.50 \to 1.51$\,ms \\
 \textbf{\texttt{CST-FusedEdge-Top6}} & $\mathbf{98.64 \pm 0.98\%}$ & $\mathbf{0.00\%}$ & \textbf{867k} & \textbf{15.7 / 12.0} & \textbf{22.0 (98\%)} & $\mathbf{1.77 \to 1.73}$\,\textbf{ms} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{figure}[t]
@@ -199,7 +197,7 @@ We train 6-layer Vision Transformers~\citep{dosovitskiy2021vit} ($d=192$, 6 head
 \centering
 \caption{\textbf{Split-CIFAR-100 Continual ViT (10 tasks $\times$ 10 classes, from scratch, zero replay, 3 seeds).} CST strictly Pareto-dominates the entire \texttt{LoRA-r2/r4/r8} frontier on both TIL and task-agnostic 100-way CIL, down to 1.31M total parameters (28\% smaller than a single 6-layer ViT).}
 \label{tab:cifar}
-\small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
 Method & TIL (10-way) & Forget & CIL (100-way) & Params & Core (H/S) & Train Time \\
@@ -216,7 +214,7 @@ Method & TIL (10-way) & Forget & CIL (100-way) & Params & Core (H/S) & Train Tim
 \textbf{\texttt{CST-ViT-Fused-r4-WarmupSparse}}  & $\mathbf{69.92 \pm 0.88\%}$ & $\mathbf{0.00\%}$ & $\mathbf{24.25 \pm 0.15\%}$ & \textbf{1.98M} & \textbf{18.0 / 18.0} & 226.9s \\
 \textbf{\texttt{CST-ViT-Shared-r8-WarmupSparse}} & $\mathbf{69.38 \pm 0.12\%}$ & $\mathbf{0.00\%}$ & $\mathbf{23.39 \pm 0.42\%}$ & \textbf{1.31M} & \textbf{18.0 / 18.0} & 176.7s \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{figure}[t]
@@ -281,13 +279,13 @@ Ref & \texttt{GPT2-12L-ZeroShot} (uncompressed) & 85.06M & 0 & $43.69$ & 15.3 \\
 Three mechanistic findings emerge: (1)~protecting boundary layers $l \in \{0, 11\}$ (whose Block Influence is $0.823$ and $0.230$, vs.\ $\approx 0.03$ for middle layers) is essential; (2)~in Frozen-Core folding, paired $P_{\text{in}}+P_{\text{out}}$ pipes ($40.80$) consistently edge out $P_{\text{in}}$-only ($41.33$) and $P_{\text{out}}$-only ($41.23$) at matched 1.24M budget because frozen downstream layers also expect aligned residual coordinates; and (3)~Core Folding explicitly trades compute (12L $\approx 18$\,ms vs.\ 6L $\approx 10.7$\,ms) for $50\%$--$75\%$ weight reduction and dramatically lower perplexity---ideal for memory-bandwidth-bound LLM decoding.
 
 \subsection{Scaling to Modern 1.5B GQA/RoPE/SwiGLU LLM (\texttt{Qwen2.5-1.5B})}
-We verify that Core Folding scales directly to modern architectures by losslessly converting \texttt{Qwen/Qwen2.5-1.5B}~\citep{qwen2024qwen25} (28 layers, 12Q/2KV GQA, RoPE, RMSNorm, SwiGLU, 1,310.4M body, verified \texttt{max\_abs\_diff = 0.0} in \texttt{bf16}) and running 50\% (14 frozen Core layers) and 64\% (10 frozen Core layers) folding on WikiText-2 (400 steps $\times$ 4,096 tokens, 3 seeds; Table~\ref{tab:qwen_fold} and Figure~\ref{fig:scaleup}A--B). Crucially, we compare against \textbf{exact trainable-parameter-matched 7-matrix LoRA} (\texttt{q,k,v,o,gate,up,down}) over the exact same frozen layers ($11.01$M vs.\ $11.10$M).
+We verify that Core Folding scales directly to modern architectures by losslessly converting \texttt{Qwen2.5-1.5B}~\citep{qwen2024qwen25} (28 layers, 12Q/2KV GQA, RoPE, RMSNorm, SwiGLU, 1,310.4M body; verified exact \texttt{max\_abs\_diff = 0.0} in \texttt{bf16}) and running 50\% (14 frozen Core layers) and 64\% (10 frozen Core layers) folding on WikiText-2 (400 steps $\times$ 4,096 tokens, 3 seeds; Table~\ref{tab:qwen_fold} and Figure~\ref{fig:scaleup}A--B). Crucially, we compare against \textbf{exact trainable-parameter-matched 7-matrix LoRA} (\texttt{q, k, v, o, gate, up, down}) over the exact same frozen layers ($11.01$M vs.\ $11.10$M).
 
 \begin{table}[t]
 \centering
 \caption{\textbf{Frozen-Core Folding on \texttt{Qwen2.5-1.5B} (WikiText-2, 0 Core updates, 3 seeds).} At exact matched trainable budget ($\approx 11.1$M), residual calling-convention pipes cut $-61.9$ PPL (50\%) and $-141.3$ PPL (64\%) vs.\ \texttt{NoPin}, outperforming 7-matrix \texttt{LoRA} on the exact same frozen GQA/SwiGLU layers across all 3 seeds.}
 \label{tab:qwen_fold}
-\small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llcccc}
 \toprule
 Regime & Method (0 Core Updates) & Body & Trainable & Test PPL ($\downarrow$) & Inf (ms) \\
@@ -308,7 +306,7 @@ Ref & \texttt{Qwen2.5-1.5B-ZeroShot-28L} & 1,310.4M & 0 & $15.12$ & --- \\
   & \texttt{Frozen-LayerDrop-Matched10L-LoRA} ($r{=}27$) & 479.1M & 11.16M & $41.90 \pm 0.01$ & 32.0 \\
   & \textbf{\texttt{Frozen-CoreFold-10to28-Paired-r32}}  & 479.1M & \textbf{11.10M} & $\mathbf{41.04 \pm 0.17}$ & 63.2 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 %======================================================================
@@ -317,14 +315,14 @@ Ref & \texttt{Qwen2.5-1.5B-ZeroShot-28L} & 1,310.4M & 0 & $15.12$ & --- \\
 
 We test whether converting a 6-layer pretrained LM (\texttt{DistilGPT-2}~\citep{sanh2019distilbert}, 42.5M body) to CST and executing a middle-layer looped topology ($L' \in \{12, 18\}$, protecting endpoints $l \in \{0, 5\}$) breaks the 6-layer serial depth ceiling of \emph{both} fixed-depth \texttt{LoRA} and \texttt{Full-FT} with zero new Core weights and bit-exact WikiText-2 preservation on $\mathcal{T}_0$.
 
-\subsection{$\mathsf{NC}^1$-Complete 32-Step $S_5$ Shell Game}
+\subsection{\texorpdfstring{$\mathsf{NC}^1$-Complete 32-Step $S_5$}{NC1-Complete 32-Step S5} Shell Game}
 Following~\citet{liu2023shortcuts} and~\citet{merrill2024illusion}, inputs are sequences of 32 non-commuting $S_5$ generators (swaps and 3-cycles over 5 cups) mapped to GPT-2 tokens; at every step $t \in \{1,\dots,32\}$ (with no ground-truth states in the prompt), the model predicts the ball's cup position in one forward pass (6,000 steps, 3 seeds; Table~\ref{tab:s5_ext} and Figure~\ref{fig:depth_ext}).
 
 \begin{table}[t]
 \centering
 \caption{\textbf{Zero-Weight Depth Extension on Frozen \texttt{DistilGPT-2} (32-step $S_5$ Shell Game, 3 seeds).} With \emph{fewer} trainable parameters than \texttt{LoRA-r32-6L} (2.27M vs.\ 2.38M), $18.7\times$ fewer than \texttt{FullFT-6L}, zero new Core weights, and bit-exact WikiText-2 preservation, \texttt{CST-DepthExt-18L} gains $+30.9\%$ over \texttt{FullFT-6L} on steps 17--24.}
 \label{tab:s5_ext}
-\small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
 \toprule
 Method & $L'$ & Train & Overall & Steps 9--16 & Steps 17--24 & Steps 25--32 & WT2 ($\mathcal{T}_0$) \\
@@ -337,7 +335,7 @@ Method & $L'$ & Train & Overall & Steps 9--16 & Steps 17--24 & Steps 25--32 & WT
 \textbf{\texttt{CST-DepthExt-12L-LoRA-r16}} & \textbf{12} & 2.40M & $\mathbf{63.6 \pm 1.9\%}$ & $\mathbf{88.4 \pm 2.9\%}$ & $\mathbf{43.5 \pm 4.2\%}$ & $22.7\%$ & \textbf{66.56} \\
 \textbf{\texttt{CST-DepthExt-18L-LoRA-r10}} & \textbf{18} & \textbf{2.27M} & $\mathbf{70.5 \pm 2.1\%}$ & $\mathbf{95.2 \pm 1.9\%}$ & $\mathbf{59.1 \pm 4.9\%}$ & $\mathbf{27.7\%}$ & \textbf{66.56} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{figure}[t]
@@ -356,7 +354,7 @@ To test genuine English reading comprehension with \textbf{zero intermediate sup
 \centering
 \caption{\textbf{Natural-Language Multi-Hop Entity-State QA (zero CoT, final-token supervision only, 3 seeds).} \texttt{RandomCore} sits at pure chance (21.0\%), proving pretrained English circuits in the frozen Core are required; \texttt{CST-DepthExt-18L} more than doubles single-pass accuracy at $K=8$ English swap sentences ($63.5\%$ vs.\ $27.5\%$ LoRA / $30.3\%$ Full-FT) with exact WikiText-2 preservation.}
 \label{tab:nl_qa}
-\small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
 \toprule
 Method & $L'$ & Train & Mean & $K=4$ & $K=8$ & $K=12$ & WT2 ($\mathcal{T}_0$) \\
@@ -367,13 +365,13 @@ Method & $L'$ & Train & Mean & $K=4$ & $K=8$ & $K=12$ & WT2 ($\mathcal{T}_0$) \\
 \textbf{\texttt{CST-DepthExt-12L-LoRA-r16}} & \textbf{12} & 2.40M & $\mathbf{46.2 \pm 1.6\%}$ & $\mathbf{97.9 \pm 2.1\%}$ & $\mathbf{59.9 \pm 5.6\%}$ & $\mathbf{31.8 \pm 1.6\%}$ & \textbf{66.56} \\
 \textbf{\texttt{CST-DepthExt-18L-LoRA-r10}} & \textbf{18} & \textbf{2.27M} & $\mathbf{47.1 \pm 1.8\%}$ & $\mathbf{98.9 \pm 0.4\%}$ & $\mathbf{63.5 \pm 3.4\%}$ & $\mathbf{32.6 \pm 4.8\%}$ & \textbf{66.56} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig5_qwen15b_and_nl_multihop.png}
-  \caption{\textbf{Scale-Up Validation (3 seeds).} Left & Center: \texttt{Qwen2.5-1.5B} Frozen-Core Folding at 50\% (14L) and 64\% (10L) body compression vs.\ exact parameter-matched 7-matrix LoRA. Right: Zero-CoT Natural-Language Multi-Hop Entity QA on \texttt{DistilGPT-2} ($6\text{L} \to 12\text{L}/18\text{L}$), with \texttt{RandomCore} sitting at 20\% chance.}
+  \caption{\textbf{Scale-Up Validation (3 seeds).} Left \& Center: \texttt{Qwen2.5-1.5B} Frozen-Core Folding at 50\% (14L) and 64\% (10L) body compression vs.\ exact parameter-matched 7-matrix LoRA. Right: Zero-CoT Natural-Language Multi-Hop Entity QA on \texttt{DistilGPT-2} ($6\text{L} \to 12\text{L}/18\text{L}$), with \texttt{RandomCore} sitting at 20\% chance.}
   \label{fig:scaleup}
 \end{figure}
 
@@ -407,7 +405,7 @@ All experiments ran on a single NVIDIA RTX 4090 (24\,GB) in PyTorch 2.15 with \t
   \item \textbf{Split-CIFAR-100 ViT (10 tasks $\times$ 10 classes):} $4\times 4$ patch stem, $d=192$, $d_h=32$, $d_s=64$, $L=6$, 40 epochs/task (batch 256, label smoothing 0.05, GPU RandomCrop+Flip). Warmup-prune uses 6 \texttt{AllOpen} warmup epochs $\to$ Top-10/depth $\to$ Top-6 lock + 6 polish epochs.
   \item \textbf{GPT-2 Core Folding (WikiText-2):} $T=256$, batch $16 \times 256 = 4{,}096$ tokens/step, 600 steps ($\approx 1$ epoch), cosine LR ($\text{lr}_{\text{core}}=10^{-4}$, $\text{lr}_{\text{pipe}}=10^{-3}$ joint / $2\times 10^{-3}$ frozen), frozen embeddings.
   \item \textbf{Qwen2.5-1.5B Core Folding (WikiText-2):} $T=256$, micro-batch $8 \times$ grad-accum $2 = 4{,}096$ tokens/step, 400 steps, fp32 AdamW master weights for trainable pipes/LoRA ($\text{lr}=1.5\times 10^{-3}$ pipes, $10^{-3}$ LoRA) while Core weights stay frozen in \texttt{bf16}.
-  \item \textbf{DistilGPT-2 Depth Extension ($S_5$ \& NL Multi-Hop QA):} Schedules: 12L $= [0,1,2,3,4,1,2,3,4,3,4,5]$; 18L $= [0,(1,2,3,4)\times 4,5]$, \texttt{init\_extra\_gate} $= 0.1$, AdamW cosine schedule with 1/15 warmup ($6{,}000$ steps batch 64 on $S_5$; $4{,}500$ steps batch 48 on NL QA). Frozen Core parameters are never passed to the optimizer and verified bit-exact via \texttt{torch.equal} after training.
+  \item \textbf{DistilGPT-2 Depth Extension ($S_5$ \& NL Multi-Hop QA):} Schedules: 12L $= [0, 1, 2, 3, 4, 1, 2, 3, 4, 3, 4, 5]$; 18L $= [0, (1, 2, 3, 4) \times 4, 5]$, \texttt{init\_extra\_gate} $= 0.1$, AdamW cosine schedule with 1/15 warmup ($6{,}000$ steps batch 64 on $S_5$; $4{,}500$ steps batch 48 on NL QA). Frozen Core parameters are never passed to the optimizer and are verified bit-exact via \texttt{torch.equal} after training.
 \end{itemize}
 
 \section{Isolated First-Principles Mechanism Audit (\texttt{Suite~D} \& \texttt{Suite~C})}
@@ -421,11 +419,13 @@ On the hardened 6-task all-dynamic \texttt{Suite~D} (3 seeds), isolated mechanis
 \section{Artifact and Reproducibility Manifest}
 \label{app:manifest}
 All 12 unit tests (\texttt{pytest -v tests/}) pass, including bit-exact GPT-2 conversion ($<10^{-4}$), machine-epsilon float64 algebraic fusion ($<10^{-11}$), and exact zero-forgetting checks under AdamW weight decay. Raw 3-seed logs map directly to paper tables:
-\texttt{suite\_e\_16tasks\_3seeds.json} (Table~\ref{tab:suite_e}),
-\texttt{vit\_cifar100\_3seeds.json} \& \texttt{vit\_closure\_controls\_3seeds.json} (Table~\ref{tab:cifar}),
-\texttt{gpt2\_folding\_rigorous\_3seeds.json} (Table~\ref{tab:gpt2_fold}),
-\texttt{qwen15b\_core\_folding\_3seeds.json} (Table~\ref{tab:qwen_fold}),
-\texttt{distilgpt2\_depth\_ext\_6k\_3seeds.json} (Table~\ref{tab:s5_ext}), and
-\texttt{nl\_multihop\_qa\_3seeds.json} (Table~\ref{tab:nl_qa}).
+\begin{itemize}
+  \item Table~\ref{tab:suite_e}: \texttt{results/suite\_e\_16tasks\_3seeds.json}
+  \item Table~\ref{tab:cifar}: \texttt{results/vit\_cifar100\_3seeds.json}, \texttt{results/vit\_closure\_controls\_3seeds.json}
+  \item Table~\ref{tab:gpt2_fold}: \texttt{results/gpt2\_folding\_rigorous\_3seeds.json}
+  \item Table~\ref{tab:qwen_fold}: \texttt{results/qwen15b\_core\_folding\_3seeds.json}
+  \item Table~\ref{tab:s5_ext}: \texttt{results/distilgpt2\_depth\_ext\_6k\_3seeds.json}
+  \item Table~\ref{tab:nl_qa}: \texttt{results/nl\_multihop\_qa\_3seeds.json}
+\end{itemize}
 
 \end{document}
