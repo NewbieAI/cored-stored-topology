@@ -1,0 +1,2156 @@
+[
+  {
+    "name": "LoRA-Frozen-r16",
+    "seed": 0,
+    "avg_acc": 0.8177,
+    "forgetting": 0.0,
+    "per_task": [
+      0.999,
+      0.9871,
+      0.999,
+      0.9993,
+      0.224,
+      0.9958,
+      0.9998,
+      0.9989,
+      0.9998,
+      0.9996,
+      0.9969,
+      0.2782,
+      0.9447,
+      0.1342,
+      0.5295,
+      0.9978
+    ],
+    "ep90": {
+      "0": 22,
+      "1": 52,
+      "2": 48,
+      "3": 48,
+      "4": null,
+      "5": 74,
+      "6": 30,
+      "7": 32,
+      "8": 56,
+      "9": 66,
+      "10": 66,
+      "11": null,
+      "12": 64,
+      "13": null,
+      "14": null,
+      "15": 38
+    },
+    "params": 2004736,
+    "param_curve": [
+      {
+        "m": 1,
+        "params": 530176,
+        "acc": 0.999
+      },
+      {
+        "m": 2,
+        "params": 628480,
+        "acc": 0.9871
+      },
+      {
+        "m": 3,
+        "params": 726784,
+        "acc": 0.999
+      },
+      {
+        "m": 4,
+        "params": 825088,
+        "acc": 0.9993
+      },
+      {
+        "m": 5,
+        "params": 923392,
+        "acc": 0.224
+      },
+      {
+        "m": 6,
+        "params": 1021696,
+        "acc": 0.9958
+      },
+      {
+        "m": 7,
+        "params": 1120000,
+        "acc": 0.9998
+      },
+      {
+        "m": 8,
+        "params": 1218304,
+        "acc": 0.9989
+      },
+      {
+        "m": 9,
+        "params": 1316608,
+        "acc": 0.9998
+      },
+      {
+        "m": 10,
+        "params": 1414912,
+        "acc": 0.9996
+      },
+      {
+        "m": 11,
+        "params": 1513216,
+        "acc": 0.9969
+      },
+      {
+        "m": 12,
+        "params": 1611520,
+        "acc": 0.2782
+      },
+      {
+        "m": 13,
+        "params": 1709824,
+        "acc": 0.9447
+      },
+      {
+        "m": 14,
+        "params": 1808128,
+        "acc": 0.1342
+      },
+      {
+        "m": 15,
+        "params": 1906432,
+        "acc": 0.5295
+      },
+      {
+        "m": 16,
+        "params": 2004736,
+        "acc": 0.9978
+      }
+    ],
+    "runtime": 66.3
+  },
+  {
+    "name": "Independent-16x",
+    "seed": 0,
+    "avg_acc": 0.9444,
+    "forgetting": 0.0,
+    "per_task": [
+      0.999,
+      0.9915,
+      0.9971,
+      0.9998,
+      0.9999,
+      0.998,
+      0.9987,
+      0.9984,
+      1.0,
+      0.9995,
+      0.9993,
+      0.9998,
+      0.9987,
+      0.1312,
+      0.9995,
+      0.9999
+    ],
+    "ep90": {
+      "0": 22,
+      "1": 12,
+      "2": 20,
+      "3": 34,
+      "4": 20,
+      "5": 40,
+      "6": 48,
+      "7": 36,
+      "8": 18,
+      "9": 20,
+      "10": 36,
+      "11": 34,
+      "12": 10,
+      "13": null,
+      "14": 36,
+      "15": 30
+    },
+    "params": 8482816,
+    "param_curve": [
+      {
+        "m": 1,
+        "params": 530176,
+        "acc": 0.999
+      },
+      {
+        "m": 2,
+        "params": 1060352,
+        "acc": 0.9915
+      },
+      {
+        "m": 3,
+        "params": 1590528,
+        "acc": 0.9971
+      },
+      {
+        "m": 4,
+        "params": 2120704,
+        "acc": 0.9998
+      },
+      {
+        "m": 5,
+        "params": 2650880,
+        "acc": 0.9999
+      },
+      {
+        "m": 6,
+        "params": 3181056,
+        "acc": 0.998
+      },
+      {
+        "m": 7,
+        "params": 3711232,
+        "acc": 0.9987
+      },
+      {
+        "m": 8,
+        "params": 4241408,
+        "acc": 0.9984
+      },
+      {
+        "m": 9,
+        "params": 4771584,
+        "acc": 1.0
+      },
+      {
+        "m": 10,
+        "params": 5301760,
+        "acc": 0.9995
+      },
+      {
+        "m": 11,
+        "params": 5831936,
+        "acc": 0.9993
+      },
+      {
+        "m": 12,
+        "params": 6362112,
+        "acc": 0.9998
+      },
+      {
+        "m": 13,
+        "params": 6892288,
+        "acc": 0.9987
+      },
+      {
+        "m": 14,
+        "params": 7422464,
+        "acc": 0.1312
+      },
+      {
+        "m": 15,
+        "params": 7952640,
+        "acc": 0.9995
+      },
+      {
+        "m": 16,
+        "params": 8482816,
+        "acc": 0.9999
+      }
+    ],
+    "runtime": 30.5
+  },
+  {
+    "name": "CST-FusedEdge-Top6",
+    "seed": 0,
+    "avg_acc": 0.9927,
+    "forgetting": 0.0,
+    "per_task": [
+      1.0,
+      0.9777,
+      0.9998,
+      0.9973,
+      0.9995,
+      0.9968,
+      0.9994,
+      0.9993,
+      0.9989,
+      0.9971,
+      0.9977,
+      0.9995,
+      0.9308,
+      0.9984,
+      0.996,
+      0.9944
+    ],
+    "ep90": {
+      "0": 40,
+      "1": 76,
+      "2": 36,
+      "3": 12,
+      "4": 56,
+      "5": 10,
+      "6": 10,
+      "7": 56,
+      "8": 8,
+      "9": 16,
+      "10": 26,
+      "11": 8,
+      "12": 24,
+      "13": 32,
+      "14": 42,
+      "15": 10
+    },
+    "params": 873228,
+    "core_params": 464928,
+    "topo_params": 408300,
+    "core_counts": {
+      "attn_heads": 17,
+      "ffn_slices": 11
+    },
+    "provisions": 12,
+    "curve": [
+      {
+        "m": 1,
+        "task": "E00_ptr_xor_nsum",
+        "acc": 1.0,
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "core_params": 265728,
+        "topo_params": 2064,
+        "params": 267792
+      },
+      {
+        "m": 2,
+        "task": "E01_cswap_xor_nsum",
+        "acc": 0.9777,
+        "provs": 3,
+        "heads": 10,
+        "slices": 9,
+        "core_params": 315520,
+        "topo_params": 30275,
+        "params": 345795
+      },
+      {
+        "m": 3,
+        "task": "E02_ptr_xor_cswap",
+        "acc": 0.9998,
+        "provs": 1,
+        "heads": 11,
+        "slices": 9,
+        "core_params": 332128,
+        "topo_params": 57460,
+        "params": 389588
+      },
+      {
+        "m": 4,
+        "task": "E03_ptr_quad_cswap",
+        "acc": 0.9973,
+        "provs": 0,
+        "heads": 11,
+        "slices": 9,
+        "core_params": 332128,
+        "topo_params": 84132,
+        "params": 416260
+      },
+      {
+        "m": 5,
+        "task": "E04_revptr_aff_shift",
+        "acc": 0.9995,
+        "provs": 3,
+        "heads": 13,
+        "slices": 10,
+        "core_params": 381920,
+        "topo_params": 112343,
+        "params": 494263
+      },
+      {
+        "m": 6,
+        "task": "E05_revptr_xor_cswap",
+        "acc": 0.9968,
+        "provs": 0,
+        "heads": 13,
+        "slices": 10,
+        "core_params": 381920,
+        "topo_params": 139015,
+        "params": 520935
+      },
+      {
+        "m": 7,
+        "task": "E06_ptr_aff_rev",
+        "acc": 0.9994,
+        "provs": 0,
+        "heads": 13,
+        "slices": 10,
+        "core_params": 381920,
+        "topo_params": 165687,
+        "params": 547607
+      },
+      {
+        "m": 8,
+        "task": "E07_ptr_cubic_nsum",
+        "acc": 0.9993,
+        "provs": 2,
+        "heads": 14,
+        "slices": 11,
+        "core_params": 415104,
+        "topo_params": 193385,
+        "params": 608489
+      },
+      {
+        "m": 9,
+        "task": "E08_revptr_cubic_swap",
+        "acc": 0.9989,
+        "provs": 0,
+        "heads": 14,
+        "slices": 11,
+        "core_params": 415104,
+        "topo_params": 220057,
+        "params": 635161
+      },
+      {
+        "m": 10,
+        "task": "E09_ptr1_aff_swap",
+        "acc": 0.9971,
+        "provs": 0,
+        "heads": 14,
+        "slices": 11,
+        "core_params": 415104,
+        "topo_params": 246729,
+        "params": 661833
+      },
+      {
+        "m": 11,
+        "task": "E10_ptr1_xor_cswap",
+        "acc": 0.9977,
+        "provs": 1,
+        "heads": 15,
+        "slices": 11,
+        "core_params": 431712,
+        "topo_params": 273914,
+        "params": 705626
+      },
+      {
+        "m": 12,
+        "task": "E11_ptr1_quad_rev",
+        "acc": 0.9995,
+        "provs": 0,
+        "heads": 15,
+        "slices": 11,
+        "core_params": 431712,
+        "topo_params": 300586,
+        "params": 732298
+      },
+      {
+        "m": 13,
+        "task": "E12_cswap_cubic_shift",
+        "acc": 0.9308,
+        "provs": 0,
+        "heads": 15,
+        "slices": 11,
+        "core_params": 431712,
+        "topo_params": 327258,
+        "params": 758970
+      },
+      {
+        "m": 14,
+        "task": "E13_revptr_quad_nsum",
+        "acc": 0.9984,
+        "provs": 1,
+        "heads": 16,
+        "slices": 11,
+        "core_params": 448320,
+        "topo_params": 354443,
+        "params": 802763
+      },
+      {
+        "m": 15,
+        "task": "E14_ptr1_cubic_nsum",
+        "acc": 0.996,
+        "provs": 1,
+        "heads": 17,
+        "slices": 11,
+        "core_params": 464928,
+        "topo_params": 381628,
+        "params": 846556
+      },
+      {
+        "m": 16,
+        "task": "E15_ptr_cubic_cswap",
+        "acc": 0.9944,
+        "provs": 0,
+        "heads": 17,
+        "slices": 11,
+        "core_params": 464928,
+        "topo_params": 408300,
+        "params": 873228
+      }
+    ],
+    "latencies": {
+      "T1_ms": 1.84,
+      "T15_ms": 1.79
+    },
+    "runtime": 137.9
+  },
+  {
+    "name": "CST-SharedDepth-Top6",
+    "seed": 0,
+    "avg_acc": 0.3771,
+    "forgetting": 0.0,
+    "per_task": [
+      1.0,
+      0.9962,
+      0.2699,
+      1.0,
+      0.118,
+      0.1533,
+      0.1262,
+      0.1624,
+      0.1722,
+      0.1243,
+      0.1622,
+      0.2043,
+      0.9996,
+      0.1488,
+      0.1887,
+      0.2079
+    ],
+    "ep90": {
+      "0": 40,
+      "1": 70,
+      "2": null,
+      "3": 22,
+      "4": null,
+      "5": null,
+      "6": null,
+      "7": null,
+      "8": null,
+      "9": null,
+      "10": null,
+      "11": null,
+      "12": 44,
+      "13": null,
+      "14": null,
+      "15": null
+    },
+    "params": 1208840,
+    "core_params": 929536,
+    "topo_params": 279304,
+    "core_counts": {
+      "attn_heads": 32,
+      "ffn_slices": 24
+    },
+    "provisions": 40,
+    "curve": [
+      {
+        "m": 1,
+        "task": "E00_ptr_xor_nsum",
+        "acc": 1.0,
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "core_params": 265728,
+        "topo_params": 2064,
+        "params": 267792
+      },
+      {
+        "m": 2,
+        "task": "E01_cswap_xor_nsum",
+        "acc": 0.9962,
+        "provs": 2,
+        "heads": 9,
+        "slices": 9,
+        "core_params": 298912,
+        "topo_params": 20546,
+        "params": 319458
+      },
+      {
+        "m": 3,
+        "task": "E02_ptr_xor_cswap",
+        "acc": 0.2699,
+        "provs": 3,
+        "heads": 11,
+        "slices": 10,
+        "core_params": 348704,
+        "topo_params": 39029,
+        "params": 387733
+      },
+      {
+        "m": 4,
+        "task": "E03_ptr_quad_cswap",
+        "acc": 1.0,
+        "provs": 1,
+        "heads": 12,
+        "slices": 10,
+        "core_params": 365312,
+        "topo_params": 57510,
+        "params": 422822
+      },
+      {
+        "m": 5,
+        "task": "E04_revptr_aff_shift",
+        "acc": 0.118,
+        "provs": 3,
+        "heads": 13,
+        "slices": 12,
+        "core_params": 415072,
+        "topo_params": 75993,
+        "params": 491065
+      },
+      {
+        "m": 6,
+        "task": "E05_revptr_xor_cswap",
+        "acc": 0.1533,
+        "provs": 3,
+        "heads": 14,
+        "slices": 14,
+        "core_params": 464832,
+        "topo_params": 94476,
+        "params": 559308
+      },
+      {
+        "m": 7,
+        "task": "E06_ptr_aff_rev",
+        "acc": 0.1262,
+        "provs": 3,
+        "heads": 16,
+        "slices": 15,
+        "core_params": 514624,
+        "topo_params": 112959,
+        "params": 627583
+      },
+      {
+        "m": 8,
+        "task": "E07_ptr_cubic_nsum",
+        "acc": 0.1624,
+        "provs": 3,
+        "heads": 18,
+        "slices": 16,
+        "core_params": 564416,
+        "topo_params": 131442,
+        "params": 695858
+      },
+      {
+        "m": 9,
+        "task": "E08_revptr_cubic_swap",
+        "acc": 0.1722,
+        "provs": 3,
+        "heads": 19,
+        "slices": 18,
+        "core_params": 614176,
+        "topo_params": 149925,
+        "params": 764101
+      },
+      {
+        "m": 10,
+        "task": "E09_ptr1_aff_swap",
+        "acc": 0.1243,
+        "provs": 3,
+        "heads": 21,
+        "slices": 19,
+        "core_params": 663968,
+        "topo_params": 168408,
+        "params": 832376
+      },
+      {
+        "m": 11,
+        "task": "E10_ptr1_xor_cswap",
+        "acc": 0.1622,
+        "provs": 3,
+        "heads": 23,
+        "slices": 20,
+        "core_params": 713760,
+        "topo_params": 186891,
+        "params": 900651
+      },
+      {
+        "m": 12,
+        "task": "E11_ptr1_quad_rev",
+        "acc": 0.2043,
+        "provs": 3,
+        "heads": 25,
+        "slices": 21,
+        "core_params": 763552,
+        "topo_params": 205374,
+        "params": 968926
+      },
+      {
+        "m": 13,
+        "task": "E12_cswap_cubic_shift",
+        "acc": 0.9996,
+        "provs": 1,
+        "heads": 26,
+        "slices": 21,
+        "core_params": 780160,
+        "topo_params": 223855,
+        "params": 1004015
+      },
+      {
+        "m": 14,
+        "task": "E13_revptr_quad_nsum",
+        "acc": 0.1488,
+        "provs": 3,
+        "heads": 28,
+        "slices": 22,
+        "core_params": 829952,
+        "topo_params": 242338,
+        "params": 1072290
+      },
+      {
+        "m": 15,
+        "task": "E14_ptr1_cubic_nsum",
+        "acc": 0.1887,
+        "provs": 3,
+        "heads": 30,
+        "slices": 23,
+        "core_params": 879744,
+        "topo_params": 260821,
+        "params": 1140565
+      },
+      {
+        "m": 16,
+        "task": "E15_ptr_cubic_cswap",
+        "acc": 0.2079,
+        "provs": 3,
+        "heads": 32,
+        "slices": 24,
+        "core_params": 929536,
+        "topo_params": 279304,
+        "params": 1208840
+      }
+    ],
+    "latencies": {
+      "T1_ms": 1.5,
+      "T15_ms": 1.5
+    },
+    "runtime": 214.0
+  },
+  {
+    "name": "LoRA-Frozen-r16",
+    "seed": 1,
+    "avg_acc": 0.8004,
+    "forgetting": 0.0,
+    "per_task": [
+      0.999,
+      0.9871,
+      0.9979,
+      0.9995,
+      0.2179,
+      0.7676,
+      0.9998,
+      0.9989,
+      0.9999,
+      0.999,
+      0.9929,
+      0.2985,
+      0.978,
+      0.1263,
+      0.4471,
+      0.9968
+    ],
+    "ep90": {
+      "0": 20,
+      "1": 64,
+      "2": 38,
+      "3": 36,
+      "4": null,
+      "5": null,
+      "6": 28,
+      "7": 28,
+      "8": 66,
+      "9": 56,
+      "10": 70,
+      "11": null,
+      "12": 54,
+      "13": null,
+      "14": null,
+      "15": 38
+    },
+    "params": 2004736,
+    "param_curve": [
+      {
+        "m": 1,
+        "params": 530176,
+        "acc": 0.999
+      },
+      {
+        "m": 2,
+        "params": 628480,
+        "acc": 0.9871
+      },
+      {
+        "m": 3,
+        "params": 726784,
+        "acc": 0.9979
+      },
+      {
+        "m": 4,
+        "params": 825088,
+        "acc": 0.9995
+      },
+      {
+        "m": 5,
+        "params": 923392,
+        "acc": 0.2179
+      },
+      {
+        "m": 6,
+        "params": 1021696,
+        "acc": 0.7676
+      },
+      {
+        "m": 7,
+        "params": 1120000,
+        "acc": 0.9998
+      },
+      {
+        "m": 8,
+        "params": 1218304,
+        "acc": 0.9989
+      },
+      {
+        "m": 9,
+        "params": 1316608,
+        "acc": 0.9999
+      },
+      {
+        "m": 10,
+        "params": 1414912,
+        "acc": 0.999
+      },
+      {
+        "m": 11,
+        "params": 1513216,
+        "acc": 0.9929
+      },
+      {
+        "m": 12,
+        "params": 1611520,
+        "acc": 0.2985
+      },
+      {
+        "m": 13,
+        "params": 1709824,
+        "acc": 0.978
+      },
+      {
+        "m": 14,
+        "params": 1808128,
+        "acc": 0.1263
+      },
+      {
+        "m": 15,
+        "params": 1906432,
+        "acc": 0.4471
+      },
+      {
+        "m": 16,
+        "params": 2004736,
+        "acc": 0.9968
+      }
+    ],
+    "runtime": 64.4
+  },
+  {
+    "name": "Independent-16x",
+    "seed": 1,
+    "avg_acc": 0.9204,
+    "forgetting": 0.0,
+    "per_task": [
+      0.999,
+      0.9956,
+      0.999,
+      1.0,
+      0.9988,
+      0.608,
+      0.9991,
+      0.9996,
+      0.9993,
+      0.9999,
+      0.9974,
+      0.9984,
+      0.9974,
+      0.1383,
+      0.9995,
+      0.9974
+    ],
+    "ep90": {
+      "0": 20,
+      "1": 12,
+      "2": 40,
+      "3": 34,
+      "4": 34,
+      "5": null,
+      "6": 32,
+      "7": 36,
+      "8": 16,
+      "9": 28,
+      "10": 44,
+      "11": 44,
+      "12": 10,
+      "13": null,
+      "14": 36,
+      "15": 36
+    },
+    "params": 8482816,
+    "param_curve": [
+      {
+        "m": 1,
+        "params": 530176,
+        "acc": 0.999
+      },
+      {
+        "m": 2,
+        "params": 1060352,
+        "acc": 0.9956
+      },
+      {
+        "m": 3,
+        "params": 1590528,
+        "acc": 0.999
+      },
+      {
+        "m": 4,
+        "params": 2120704,
+        "acc": 1.0
+      },
+      {
+        "m": 5,
+        "params": 2650880,
+        "acc": 0.9988
+      },
+      {
+        "m": 6,
+        "params": 3181056,
+        "acc": 0.608
+      },
+      {
+        "m": 7,
+        "params": 3711232,
+        "acc": 0.9991
+      },
+      {
+        "m": 8,
+        "params": 4241408,
+        "acc": 0.9996
+      },
+      {
+        "m": 9,
+        "params": 4771584,
+        "acc": 0.9993
+      },
+      {
+        "m": 10,
+        "params": 5301760,
+        "acc": 0.9999
+      },
+      {
+        "m": 11,
+        "params": 5831936,
+        "acc": 0.9974
+      },
+      {
+        "m": 12,
+        "params": 6362112,
+        "acc": 0.9984
+      },
+      {
+        "m": 13,
+        "params": 6892288,
+        "acc": 0.9974
+      },
+      {
+        "m": 14,
+        "params": 7422464,
+        "acc": 0.1383
+      },
+      {
+        "m": 15,
+        "params": 7952640,
+        "acc": 0.9995
+      },
+      {
+        "m": 16,
+        "params": 8482816,
+        "acc": 0.9974
+      }
+    ],
+    "runtime": 32.4
+  },
+  {
+    "name": "CST-FusedEdge-Top6",
+    "seed": 1,
+    "avg_acc": 0.994,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9948,
+      0.9744,
+      0.9944,
+      0.9993,
+      1.0,
+      0.9944,
+      0.9988,
+      0.996,
+      0.999,
+      0.9895,
+      0.9984,
+      0.9987,
+      0.9899,
+      0.9977,
+      0.9825,
+      0.996
+    ],
+    "ep90": {
+      "0": 22,
+      "1": null,
+      "2": 18,
+      "3": 12,
+      "4": 32,
+      "5": 12,
+      "6": 12,
+      "7": 70,
+      "8": 8,
+      "9": 22,
+      "10": 26,
+      "11": 12,
+      "12": 28,
+      "13": 44,
+      "14": 62,
+      "15": 10
+    },
+    "params": 821833,
+    "core_params": 415072,
+    "topo_params": 406761,
+    "core_counts": {
+      "attn_heads": 13,
+      "ffn_slices": 12
+    },
+    "provisions": 9,
+    "curve": [
+      {
+        "m": 1,
+        "task": "E00_ptr_xor_nsum",
+        "acc": 0.9948,
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "core_params": 265728,
+        "topo_params": 2064,
+        "params": 267792
+      },
+      {
+        "m": 2,
+        "task": "E01_cswap_xor_nsum",
+        "acc": 0.9744,
+        "provs": 3,
+        "heads": 10,
+        "slices": 9,
+        "core_params": 315520,
+        "topo_params": 30275,
+        "params": 345795
+      },
+      {
+        "m": 3,
+        "task": "E02_ptr_xor_cswap",
+        "acc": 0.9944,
+        "provs": 0,
+        "heads": 10,
+        "slices": 9,
+        "core_params": 315520,
+        "topo_params": 56947,
+        "params": 372467
+      },
+      {
+        "m": 4,
+        "task": "E03_ptr_quad_cswap",
+        "acc": 0.9993,
+        "provs": 0,
+        "heads": 10,
+        "slices": 9,
+        "core_params": 315520,
+        "topo_params": 83619,
+        "params": 399139
+      },
+      {
+        "m": 5,
+        "task": "E04_revptr_aff_shift",
+        "acc": 1.0,
+        "provs": 2,
+        "heads": 11,
+        "slices": 10,
+        "core_params": 348704,
+        "topo_params": 111317,
+        "params": 460021
+      },
+      {
+        "m": 6,
+        "task": "E05_revptr_xor_cswap",
+        "acc": 0.9944,
+        "provs": 0,
+        "heads": 11,
+        "slices": 10,
+        "core_params": 348704,
+        "topo_params": 137989,
+        "params": 486693
+      },
+      {
+        "m": 7,
+        "task": "E06_ptr_aff_rev",
+        "acc": 0.9988,
+        "provs": 0,
+        "heads": 11,
+        "slices": 10,
+        "core_params": 348704,
+        "topo_params": 164661,
+        "params": 513365
+      },
+      {
+        "m": 8,
+        "task": "E07_ptr_cubic_nsum",
+        "acc": 0.996,
+        "provs": 2,
+        "heads": 12,
+        "slices": 11,
+        "core_params": 381888,
+        "topo_params": 192359,
+        "params": 574247
+      },
+      {
+        "m": 9,
+        "task": "E08_revptr_cubic_swap",
+        "acc": 0.999,
+        "provs": 0,
+        "heads": 12,
+        "slices": 11,
+        "core_params": 381888,
+        "topo_params": 219031,
+        "params": 600919
+      },
+      {
+        "m": 10,
+        "task": "E09_ptr1_aff_swap",
+        "acc": 0.9895,
+        "provs": 0,
+        "heads": 12,
+        "slices": 11,
+        "core_params": 381888,
+        "topo_params": 245703,
+        "params": 627591
+      },
+      {
+        "m": 11,
+        "task": "E10_ptr1_xor_cswap",
+        "acc": 0.9984,
+        "provs": 1,
+        "heads": 13,
+        "slices": 11,
+        "core_params": 398496,
+        "topo_params": 272888,
+        "params": 671384
+      },
+      {
+        "m": 12,
+        "task": "E11_ptr1_quad_rev",
+        "acc": 0.9987,
+        "provs": 0,
+        "heads": 13,
+        "slices": 11,
+        "core_params": 398496,
+        "topo_params": 299560,
+        "params": 698056
+      },
+      {
+        "m": 13,
+        "task": "E12_cswap_cubic_shift",
+        "acc": 0.9899,
+        "provs": 0,
+        "heads": 13,
+        "slices": 11,
+        "core_params": 398496,
+        "topo_params": 326232,
+        "params": 724728
+      },
+      {
+        "m": 14,
+        "task": "E13_revptr_quad_nsum",
+        "acc": 0.9977,
+        "provs": 1,
+        "heads": 13,
+        "slices": 12,
+        "core_params": 415072,
+        "topo_params": 353417,
+        "params": 768489
+      },
+      {
+        "m": 15,
+        "task": "E14_ptr1_cubic_nsum",
+        "acc": 0.9825,
+        "provs": 0,
+        "heads": 13,
+        "slices": 12,
+        "core_params": 415072,
+        "topo_params": 380089,
+        "params": 795161
+      },
+      {
+        "m": 16,
+        "task": "E15_ptr_cubic_cswap",
+        "acc": 0.996,
+        "provs": 0,
+        "heads": 13,
+        "slices": 12,
+        "core_params": 415072,
+        "topo_params": 406761,
+        "params": 821833
+      }
+    ],
+    "latencies": {
+      "T1_ms": 1.81,
+      "T15_ms": 1.78
+    },
+    "runtime": 142.8
+  },
+  {
+    "name": "CST-SharedDepth-Top6",
+    "seed": 1,
+    "avg_acc": 0.9035,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9948,
+      0.9928,
+      0.9976,
+      1.0,
+      0.999,
+      0.9998,
+      0.9995,
+      0.297,
+      1.0,
+      1.0,
+      0.999,
+      1.0,
+      0.999,
+      0.9998,
+      0.1782,
+      0.9996
+    ],
+    "ep90": {
+      "0": 22,
+      "1": 80,
+      "2": 16,
+      "3": 6,
+      "4": 26,
+      "5": 36,
+      "6": 18,
+      "7": null,
+      "8": 12,
+      "9": 18,
+      "10": 14,
+      "11": 20,
+      "12": 42,
+      "13": 48,
+      "14": null,
+      "15": 10
+    },
+    "params": 793967,
+    "core_params": 514688,
+    "topo_params": 279279,
+    "core_counts": {
+      "attn_heads": 18,
+      "ffn_slices": 13
+    },
+    "provisions": 15,
+    "curve": [
+      {
+        "m": 1,
+        "task": "E00_ptr_xor_nsum",
+        "acc": 0.9948,
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "core_params": 265728,
+        "topo_params": 2064,
+        "params": 267792
+      },
+      {
+        "m": 2,
+        "task": "E01_cswap_xor_nsum",
+        "acc": 0.9928,
+        "provs": 3,
+        "heads": 10,
+        "slices": 9,
+        "core_params": 315520,
+        "topo_params": 20547,
+        "params": 336067
+      },
+      {
+        "m": 3,
+        "task": "E02_ptr_xor_cswap",
+        "acc": 0.9976,
+        "provs": 0,
+        "heads": 10,
+        "slices": 9,
+        "core_params": 315520,
+        "topo_params": 39027,
+        "params": 354547
+      },
+      {
+        "m": 4,
+        "task": "E03_ptr_quad_cswap",
+        "acc": 1.0,
+        "provs": 0,
+        "heads": 10,
+        "slices": 9,
+        "core_params": 315520,
+        "topo_params": 57507,
+        "params": 373027
+      },
+      {
+        "m": 5,
+        "task": "E04_revptr_aff_shift",
+        "acc": 0.999,
+        "provs": 1,
+        "heads": 11,
+        "slices": 9,
+        "core_params": 332128,
+        "topo_params": 75988,
+        "params": 408116
+      },
+      {
+        "m": 6,
+        "task": "E05_revptr_xor_cswap",
+        "acc": 0.9998,
+        "provs": 2,
+        "heads": 12,
+        "slices": 10,
+        "core_params": 365312,
+        "topo_params": 94470,
+        "params": 459782
+      },
+      {
+        "m": 7,
+        "task": "E06_ptr_aff_rev",
+        "acc": 0.9995,
+        "provs": 0,
+        "heads": 12,
+        "slices": 10,
+        "core_params": 365312,
+        "topo_params": 112950,
+        "params": 478262
+      },
+      {
+        "m": 8,
+        "task": "E07_ptr_cubic_nsum",
+        "acc": 0.297,
+        "provs": 3,
+        "heads": 14,
+        "slices": 11,
+        "core_params": 415104,
+        "topo_params": 131433,
+        "params": 546537
+      },
+      {
+        "m": 9,
+        "task": "E08_revptr_cubic_swap",
+        "acc": 1.0,
+        "provs": 0,
+        "heads": 14,
+        "slices": 11,
+        "core_params": 415104,
+        "topo_params": 149913,
+        "params": 565017
+      },
+      {
+        "m": 10,
+        "task": "E09_ptr1_aff_swap",
+        "acc": 1.0,
+        "provs": 0,
+        "heads": 14,
+        "slices": 11,
+        "core_params": 415104,
+        "topo_params": 168393,
+        "params": 583497
+      },
+      {
+        "m": 11,
+        "task": "E10_ptr1_xor_cswap",
+        "acc": 0.999,
+        "provs": 0,
+        "heads": 14,
+        "slices": 11,
+        "core_params": 415104,
+        "topo_params": 186873,
+        "params": 601977
+      },
+      {
+        "m": 12,
+        "task": "E11_ptr1_quad_rev",
+        "acc": 1.0,
+        "provs": 0,
+        "heads": 14,
+        "slices": 11,
+        "core_params": 415104,
+        "topo_params": 205353,
+        "params": 620457
+      },
+      {
+        "m": 13,
+        "task": "E12_cswap_cubic_shift",
+        "acc": 0.999,
+        "provs": 1,
+        "heads": 15,
+        "slices": 11,
+        "core_params": 431712,
+        "topo_params": 223834,
+        "params": 655546
+      },
+      {
+        "m": 14,
+        "task": "E13_revptr_quad_nsum",
+        "acc": 0.9998,
+        "provs": 2,
+        "heads": 16,
+        "slices": 12,
+        "core_params": 464896,
+        "topo_params": 242316,
+        "params": 707212
+      },
+      {
+        "m": 15,
+        "task": "E14_ptr1_cubic_nsum",
+        "acc": 0.1782,
+        "provs": 3,
+        "heads": 18,
+        "slices": 13,
+        "core_params": 514688,
+        "topo_params": 260799,
+        "params": 775487
+      },
+      {
+        "m": 16,
+        "task": "E15_ptr_cubic_cswap",
+        "acc": 0.9996,
+        "provs": 0,
+        "heads": 18,
+        "slices": 13,
+        "core_params": 514688,
+        "topo_params": 279279,
+        "params": 793967
+      }
+    ],
+    "latencies": {
+      "T1_ms": 1.46,
+      "T15_ms": 1.44
+    },
+    "runtime": 104.0
+  },
+  {
+    "name": "LoRA-Frozen-r16",
+    "seed": 2,
+    "avg_acc": 0.8547,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9988,
+      0.818,
+      0.9989,
+      0.9991,
+      0.2152,
+      0.9979,
+      0.9995,
+      0.9977,
+      0.9999,
+      1.0,
+      0.9962,
+      0.9995,
+      0.9865,
+      0.1418,
+      0.5302,
+      0.9965
+    ],
+    "ep90": {
+      "0": 16,
+      "1": null,
+      "2": 52,
+      "3": 36,
+      "4": null,
+      "5": 74,
+      "6": 28,
+      "7": 32,
+      "8": 64,
+      "9": 64,
+      "10": 68,
+      "11": 78,
+      "12": 60,
+      "13": null,
+      "14": null,
+      "15": 50
+    },
+    "params": 2004736,
+    "param_curve": [
+      {
+        "m": 1,
+        "params": 530176,
+        "acc": 0.9988
+      },
+      {
+        "m": 2,
+        "params": 628480,
+        "acc": 0.818
+      },
+      {
+        "m": 3,
+        "params": 726784,
+        "acc": 0.9989
+      },
+      {
+        "m": 4,
+        "params": 825088,
+        "acc": 0.9991
+      },
+      {
+        "m": 5,
+        "params": 923392,
+        "acc": 0.2152
+      },
+      {
+        "m": 6,
+        "params": 1021696,
+        "acc": 0.9979
+      },
+      {
+        "m": 7,
+        "params": 1120000,
+        "acc": 0.9995
+      },
+      {
+        "m": 8,
+        "params": 1218304,
+        "acc": 0.9977
+      },
+      {
+        "m": 9,
+        "params": 1316608,
+        "acc": 0.9999
+      },
+      {
+        "m": 10,
+        "params": 1414912,
+        "acc": 1.0
+      },
+      {
+        "m": 11,
+        "params": 1513216,
+        "acc": 0.9962
+      },
+      {
+        "m": 12,
+        "params": 1611520,
+        "acc": 0.9995
+      },
+      {
+        "m": 13,
+        "params": 1709824,
+        "acc": 0.9865
+      },
+      {
+        "m": 14,
+        "params": 1808128,
+        "acc": 0.1418
+      },
+      {
+        "m": 15,
+        "params": 1906432,
+        "acc": 0.5302
+      },
+      {
+        "m": 16,
+        "params": 2004736,
+        "acc": 0.9965
+      }
+    ],
+    "runtime": 64.5
+  },
+  {
+    "name": "Independent-16x",
+    "seed": 2,
+    "avg_acc": 0.9177,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9988,
+      0.998,
+      0.6211,
+      0.9984,
+      0.9999,
+      0.9996,
+      0.9998,
+      0.9961,
+      0.9999,
+      0.9995,
+      0.9983,
+      0.9993,
+      0.9976,
+      0.1431,
+      0.9996,
+      0.9344
+    ],
+    "ep90": {
+      "0": 16,
+      "1": 16,
+      "2": null,
+      "3": 38,
+      "4": 36,
+      "5": 36,
+      "6": 22,
+      "7": 34,
+      "8": 24,
+      "9": 22,
+      "10": 34,
+      "11": 30,
+      "12": 10,
+      "13": null,
+      "14": 40,
+      "15": 60
+    },
+    "params": 8482816,
+    "param_curve": [
+      {
+        "m": 1,
+        "params": 530176,
+        "acc": 0.9988
+      },
+      {
+        "m": 2,
+        "params": 1060352,
+        "acc": 0.998
+      },
+      {
+        "m": 3,
+        "params": 1590528,
+        "acc": 0.6211
+      },
+      {
+        "m": 4,
+        "params": 2120704,
+        "acc": 0.9984
+      },
+      {
+        "m": 5,
+        "params": 2650880,
+        "acc": 0.9999
+      },
+      {
+        "m": 6,
+        "params": 3181056,
+        "acc": 0.9996
+      },
+      {
+        "m": 7,
+        "params": 3711232,
+        "acc": 0.9998
+      },
+      {
+        "m": 8,
+        "params": 4241408,
+        "acc": 0.9961
+      },
+      {
+        "m": 9,
+        "params": 4771584,
+        "acc": 0.9999
+      },
+      {
+        "m": 10,
+        "params": 5301760,
+        "acc": 0.9995
+      },
+      {
+        "m": 11,
+        "params": 5831936,
+        "acc": 0.9983
+      },
+      {
+        "m": 12,
+        "params": 6362112,
+        "acc": 0.9993
+      },
+      {
+        "m": 13,
+        "params": 6892288,
+        "acc": 0.9976
+      },
+      {
+        "m": 14,
+        "params": 7422464,
+        "acc": 0.1431
+      },
+      {
+        "m": 15,
+        "params": 7952640,
+        "acc": 0.9996
+      },
+      {
+        "m": 16,
+        "params": 8482816,
+        "acc": 0.9344
+      }
+    ],
+    "runtime": 32.2
+  },
+  {
+    "name": "CST-FusedEdge-Top6",
+    "seed": 2,
+    "avg_acc": 0.9725,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9988,
+      0.9813,
+      0.9946,
+      1.0,
+      0.9998,
+      0.9966,
+      0.9996,
+      0.9961,
+      0.9987,
+      0.9987,
+      0.9971,
+      0.9987,
+      0.6042,
+      0.9985,
+      0.9985,
+      0.9982
+    ],
+    "ep90": {
+      "0": 64,
+      "1": 68,
+      "2": 24,
+      "3": 14,
+      "4": 44,
+      "5": 16,
+      "6": 18,
+      "7": 72,
+      "8": 12,
+      "9": 22,
+      "10": 14,
+      "11": 16,
+      "12": 52,
+      "13": 82,
+      "14": 62,
+      "15": 16
+    },
+    "params": 907406,
+    "core_params": 498080,
+    "topo_params": 409326,
+    "core_counts": {
+      "attn_heads": 17,
+      "ffn_slices": 13
+    },
+    "provisions": 14,
+    "curve": [
+      {
+        "m": 1,
+        "task": "E00_ptr_xor_nsum",
+        "acc": 0.9988,
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "core_params": 265728,
+        "topo_params": 2064,
+        "params": 267792
+      },
+      {
+        "m": 2,
+        "task": "E01_cswap_xor_nsum",
+        "acc": 0.9813,
+        "provs": 3,
+        "heads": 10,
+        "slices": 9,
+        "core_params": 315520,
+        "topo_params": 30275,
+        "params": 345795
+      },
+      {
+        "m": 3,
+        "task": "E02_ptr_xor_cswap",
+        "acc": 0.9946,
+        "provs": 0,
+        "heads": 10,
+        "slices": 9,
+        "core_params": 315520,
+        "topo_params": 56947,
+        "params": 372467
+      },
+      {
+        "m": 4,
+        "task": "E03_ptr_quad_cswap",
+        "acc": 1.0,
+        "provs": 0,
+        "heads": 10,
+        "slices": 9,
+        "core_params": 315520,
+        "topo_params": 83619,
+        "params": 399139
+      },
+      {
+        "m": 5,
+        "task": "E04_revptr_aff_shift",
+        "acc": 0.9998,
+        "provs": 2,
+        "heads": 11,
+        "slices": 10,
+        "core_params": 348704,
+        "topo_params": 111317,
+        "params": 460021
+      },
+      {
+        "m": 6,
+        "task": "E05_revptr_xor_cswap",
+        "acc": 0.9966,
+        "provs": 0,
+        "heads": 11,
+        "slices": 10,
+        "core_params": 348704,
+        "topo_params": 137989,
+        "params": 486693
+      },
+      {
+        "m": 7,
+        "task": "E06_ptr_aff_rev",
+        "acc": 0.9996,
+        "provs": 0,
+        "heads": 11,
+        "slices": 10,
+        "core_params": 348704,
+        "topo_params": 164661,
+        "params": 513365
+      },
+      {
+        "m": 8,
+        "task": "E07_ptr_cubic_nsum",
+        "acc": 0.9961,
+        "provs": 3,
+        "heads": 13,
+        "slices": 11,
+        "core_params": 398496,
+        "topo_params": 192872,
+        "params": 591368
+      },
+      {
+        "m": 9,
+        "task": "E08_revptr_cubic_swap",
+        "acc": 0.9987,
+        "provs": 0,
+        "heads": 13,
+        "slices": 11,
+        "core_params": 398496,
+        "topo_params": 219544,
+        "params": 618040
+      },
+      {
+        "m": 10,
+        "task": "E09_ptr1_aff_swap",
+        "acc": 0.9987,
+        "provs": 1,
+        "heads": 14,
+        "slices": 11,
+        "core_params": 415104,
+        "topo_params": 246729,
+        "params": 661833
+      },
+      {
+        "m": 11,
+        "task": "E10_ptr1_xor_cswap",
+        "acc": 0.9971,
+        "provs": 0,
+        "heads": 14,
+        "slices": 11,
+        "core_params": 415104,
+        "topo_params": 273401,
+        "params": 688505
+      },
+      {
+        "m": 12,
+        "task": "E11_ptr1_quad_rev",
+        "acc": 0.9987,
+        "provs": 0,
+        "heads": 14,
+        "slices": 11,
+        "core_params": 415104,
+        "topo_params": 300073,
+        "params": 715177
+      },
+      {
+        "m": 13,
+        "task": "E12_cswap_cubic_shift",
+        "acc": 0.6042,
+        "provs": 0,
+        "heads": 14,
+        "slices": 11,
+        "core_params": 415104,
+        "topo_params": 326745,
+        "params": 741849
+      },
+      {
+        "m": 14,
+        "task": "E13_revptr_quad_nsum",
+        "acc": 0.9985,
+        "provs": 3,
+        "heads": 16,
+        "slices": 12,
+        "core_params": 464896,
+        "topo_params": 354956,
+        "params": 819852
+      },
+      {
+        "m": 15,
+        "task": "E14_ptr1_cubic_nsum",
+        "acc": 0.9985,
+        "provs": 2,
+        "heads": 17,
+        "slices": 13,
+        "core_params": 498080,
+        "topo_params": 382654,
+        "params": 880734
+      },
+      {
+        "m": 16,
+        "task": "E15_ptr_cubic_cswap",
+        "acc": 0.9982,
+        "provs": 0,
+        "heads": 17,
+        "slices": 13,
+        "core_params": 498080,
+        "topo_params": 409326,
+        "params": 907406
+      }
+    ],
+    "latencies": {
+      "T1_ms": 1.66,
+      "T15_ms": 1.63
+    },
+    "runtime": 145.5
+  },
+  {
+    "name": "CST-SharedDepth-Top6",
+    "seed": 2,
+    "avg_acc": 0.3852,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9988,
+      0.9928,
+      0.1561,
+      1.0,
+      0.1395,
+      0.1554,
+      0.1327,
+      0.1782,
+      0.2615,
+      0.1593,
+      0.1571,
+      0.2864,
+      0.999,
+      0.1324,
+      0.1936,
+      0.2212
+    ],
+    "ep90": {
+      "0": 64,
+      "1": 72,
+      "2": null,
+      "3": 26,
+      "4": null,
+      "5": null,
+      "6": null,
+      "7": null,
+      "8": null,
+      "9": null,
+      "10": null,
+      "11": null,
+      "12": 40,
+      "13": null,
+      "14": null,
+      "15": null
+    },
+    "params": 1225545,
+    "core_params": 946240,
+    "topo_params": 279305,
+    "core_counts": {
+      "attn_heads": 36,
+      "ffn_slices": 21
+    },
+    "provisions": 41,
+    "curve": [
+      {
+        "m": 1,
+        "task": "E00_ptr_xor_nsum",
+        "acc": 0.9988,
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "core_params": 265728,
+        "topo_params": 2064,
+        "params": 267792
+      },
+      {
+        "m": 2,
+        "task": "E01_cswap_xor_nsum",
+        "acc": 0.9928,
+        "provs": 3,
+        "heads": 10,
+        "slices": 9,
+        "core_params": 315520,
+        "topo_params": 20547,
+        "params": 336067
+      },
+      {
+        "m": 3,
+        "task": "E02_ptr_xor_cswap",
+        "acc": 0.1561,
+        "provs": 3,
+        "heads": 12,
+        "slices": 10,
+        "core_params": 365312,
+        "topo_params": 39030,
+        "params": 404342
+      },
+      {
+        "m": 4,
+        "task": "E03_ptr_quad_cswap",
+        "acc": 1.0,
+        "provs": 1,
+        "heads": 13,
+        "slices": 10,
+        "core_params": 381920,
+        "topo_params": 57511,
+        "params": 439431
+      },
+      {
+        "m": 5,
+        "task": "E04_revptr_aff_shift",
+        "acc": 0.1395,
+        "provs": 3,
+        "heads": 15,
+        "slices": 11,
+        "core_params": 431712,
+        "topo_params": 75994,
+        "params": 507706
+      },
+      {
+        "m": 6,
+        "task": "E05_revptr_xor_cswap",
+        "acc": 0.1554,
+        "provs": 3,
+        "heads": 17,
+        "slices": 12,
+        "core_params": 481504,
+        "topo_params": 94477,
+        "params": 575981
+      },
+      {
+        "m": 7,
+        "task": "E06_ptr_aff_rev",
+        "acc": 0.1327,
+        "provs": 3,
+        "heads": 19,
+        "slices": 13,
+        "core_params": 531296,
+        "topo_params": 112960,
+        "params": 644256
+      },
+      {
+        "m": 8,
+        "task": "E07_ptr_cubic_nsum",
+        "acc": 0.1782,
+        "provs": 3,
+        "heads": 21,
+        "slices": 14,
+        "core_params": 581088,
+        "topo_params": 131443,
+        "params": 712531
+      },
+      {
+        "m": 9,
+        "task": "E08_revptr_cubic_swap",
+        "acc": 0.2615,
+        "provs": 3,
+        "heads": 23,
+        "slices": 15,
+        "core_params": 630880,
+        "topo_params": 149926,
+        "params": 780806
+      },
+      {
+        "m": 10,
+        "task": "E09_ptr1_aff_swap",
+        "acc": 0.1593,
+        "provs": 3,
+        "heads": 25,
+        "slices": 16,
+        "core_params": 680672,
+        "topo_params": 168409,
+        "params": 849081
+      },
+      {
+        "m": 11,
+        "task": "E10_ptr1_xor_cswap",
+        "acc": 0.1571,
+        "provs": 3,
+        "heads": 27,
+        "slices": 17,
+        "core_params": 730464,
+        "topo_params": 186892,
+        "params": 917356
+      },
+      {
+        "m": 12,
+        "task": "E11_ptr1_quad_rev",
+        "acc": 0.2864,
+        "provs": 3,
+        "heads": 29,
+        "slices": 18,
+        "core_params": 780256,
+        "topo_params": 205375,
+        "params": 985631
+      },
+      {
+        "m": 13,
+        "task": "E12_cswap_cubic_shift",
+        "acc": 0.999,
+        "provs": 1,
+        "heads": 30,
+        "slices": 18,
+        "core_params": 796864,
+        "topo_params": 223856,
+        "params": 1020720
+      },
+      {
+        "m": 14,
+        "task": "E13_revptr_quad_nsum",
+        "acc": 0.1324,
+        "provs": 3,
+        "heads": 32,
+        "slices": 19,
+        "core_params": 846656,
+        "topo_params": 242339,
+        "params": 1088995
+      },
+      {
+        "m": 15,
+        "task": "E14_ptr1_cubic_nsum",
+        "acc": 0.1936,
+        "provs": 3,
+        "heads": 34,
+        "slices": 20,
+        "core_params": 896448,
+        "topo_params": 260822,
+        "params": 1157270
+      },
+      {
+        "m": 16,
+        "task": "E15_ptr_cubic_cswap",
+        "acc": 0.2212,
+        "provs": 3,
+        "heads": 36,
+        "slices": 21,
+        "core_params": 946240,
+        "topo_params": 279305,
+        "params": 1225545
+      }
+    ],
+    "latencies": {
+      "T1_ms": 1.54,
+      "T15_ms": 1.6
+    },
+    "runtime": 215.7
+  }
+]

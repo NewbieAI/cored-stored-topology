@@ -1,0 +1,932 @@
+[
+  {
+    "name": "Standard-ViT-Seq",
+    "seed": 0,
+    "til_avg_acc": 0.2592,
+    "til_per_task": [
+      0.196,
+      0.171,
+      0.151,
+      0.119,
+      0.2,
+      0.207,
+      0.178,
+      0.199,
+      0.364,
+      0.807
+    ],
+    "forgetting": 0.5333,
+    "cil_100way_acc": 0.0813,
+    "task_route_acc": 0.1052,
+    "params": 1823908,
+    "runtime": 62.5
+  },
+  {
+    "name": "EWC-ViT",
+    "seed": 0,
+    "til_avg_acc": 0.3064,
+    "til_per_task": [
+      0.212,
+      0.148,
+      0.137,
+      0.187,
+      0.243,
+      0.261,
+      0.299,
+      0.313,
+      0.442,
+      0.822
+    ],
+    "forgetting": 0.4859,
+    "cil_100way_acc": 0.0897,
+    "task_route_acc": 0.1106,
+    "params": 1823908,
+    "runtime": 101.4
+  },
+  {
+    "name": "LoRA-Frozen-ViT-r8",
+    "seed": 0,
+    "til_avg_acc": 0.6921,
+    "til_per_task": [
+      0.724,
+      0.625,
+      0.637,
+      0.653,
+      0.704,
+      0.698,
+      0.697,
+      0.736,
+      0.708,
+      0.739
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.2335,
+    "task_route_acc": 0.26,
+    "params": 2819236,
+    "runtime": 73.4
+  },
+  {
+    "name": "Independent-10x-ViT",
+    "seed": 0,
+    "til_avg_acc": 0.7191,
+    "til_per_task": [
+      0.723,
+      0.656,
+      0.697,
+      0.696,
+      0.725,
+      0.712,
+      0.736,
+      0.736,
+      0.725,
+      0.785
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.2578,
+    "task_route_acc": 0.2788,
+    "params": 18239080,
+    "runtime": 68.9
+  },
+  {
+    "name": "CST-ViT-Fused-r4",
+    "seed": 0,
+    "til_avg_acc": 0.6871,
+    "til_per_task": [
+      0.711,
+      0.617,
+      0.653,
+      0.658,
+      0.696,
+      0.698,
+      0.686,
+      0.721,
+      0.697,
+      0.734
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.2255,
+    "task_route_acc": 0.2509,
+    "params": 1978384,
+    "core_params": 894912,
+    "topo_params": 1042092,
+    "core_counts": {
+      "attn_heads": 18,
+      "ffn_slices": 18
+    },
+    "provisions": 0,
+    "curve": [
+      {
+        "m": 1,
+        "til_acc": 0.711,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 940936
+      },
+      {
+        "m": 2,
+        "til_acc": 0.617,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1056208
+      },
+      {
+        "m": 3,
+        "til_acc": 0.653,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1171480
+      },
+      {
+        "m": 4,
+        "til_acc": 0.658,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1286752
+      },
+      {
+        "m": 5,
+        "til_acc": 0.696,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1402024
+      },
+      {
+        "m": 6,
+        "til_acc": 0.698,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1517296
+      },
+      {
+        "m": 7,
+        "til_acc": 0.686,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1632568
+      },
+      {
+        "m": 8,
+        "til_acc": 0.721,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1747840
+      },
+      {
+        "m": 9,
+        "til_acc": 0.697,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1863112
+      },
+      {
+        "m": 10,
+        "til_acc": 0.734,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1978384
+      }
+    ],
+    "runtime": 378.4
+  },
+  {
+    "name": "CST-ViT-Shared-r8",
+    "seed": 0,
+    "til_avg_acc": 0.6814,
+    "til_per_task": [
+      0.711,
+      0.612,
+      0.642,
+      0.65,
+      0.718,
+      0.679,
+      0.684,
+      0.709,
+      0.694,
+      0.715
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.2255,
+    "task_route_acc": 0.2523,
+    "params": 1637917,
+    "core_params": 1217984,
+    "topo_params": 378553,
+    "core_counts": {
+      "attn_heads": 26,
+      "ffn_slices": 23
+    },
+    "provisions": 13,
+    "curve": [
+      {
+        "m": 1,
+        "til_acc": 0.711,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 940936
+      },
+      {
+        "m": 2,
+        "til_acc": 0.612,
+        "provs": 2,
+        "heads": 19,
+        "slices": 19,
+        "params": 1032178
+      },
+      {
+        "m": 3,
+        "til_acc": 0.642,
+        "provs": 2,
+        "heads": 20,
+        "slices": 20,
+        "params": 1123420
+      },
+      {
+        "m": 4,
+        "til_acc": 0.65,
+        "provs": 2,
+        "heads": 21,
+        "slices": 21,
+        "params": 1214662
+      },
+      {
+        "m": 5,
+        "til_acc": 0.718,
+        "provs": 1,
+        "heads": 22,
+        "slices": 21,
+        "params": 1281071
+      },
+      {
+        "m": 6,
+        "til_acc": 0.679,
+        "provs": 2,
+        "heads": 23,
+        "slices": 22,
+        "params": 1372313
+      },
+      {
+        "m": 7,
+        "til_acc": 0.684,
+        "provs": 1,
+        "heads": 24,
+        "slices": 22,
+        "params": 1438722
+      },
+      {
+        "m": 8,
+        "til_acc": 0.709,
+        "provs": 1,
+        "heads": 25,
+        "slices": 22,
+        "params": 1505131
+      },
+      {
+        "m": 9,
+        "til_acc": 0.694,
+        "provs": 2,
+        "heads": 26,
+        "slices": 23,
+        "params": 1596373
+      },
+      {
+        "m": 10,
+        "til_acc": 0.715,
+        "provs": 0,
+        "heads": 26,
+        "slices": 23,
+        "params": 1637917
+      }
+    ],
+    "runtime": 343.5
+  },
+  {
+    "name": "Standard-ViT-Seq",
+    "seed": 1,
+    "til_avg_acc": 0.248,
+    "til_per_task": [
+      0.126,
+      0.145,
+      0.144,
+      0.168,
+      0.178,
+      0.186,
+      0.171,
+      0.184,
+      0.354,
+      0.824
+    ],
+    "forgetting": 0.5458,
+    "cil_100way_acc": 0.0886,
+    "task_route_acc": 0.1103,
+    "params": 1823908,
+    "runtime": 69.6
+  },
+  {
+    "name": "EWC-ViT",
+    "seed": 1,
+    "til_avg_acc": 0.2984,
+    "til_per_task": [
+      0.157,
+      0.121,
+      0.162,
+      0.18,
+      0.23,
+      0.292,
+      0.27,
+      0.329,
+      0.433,
+      0.81
+    ],
+    "forgetting": 0.4882,
+    "cil_100way_acc": 0.0889,
+    "task_route_acc": 0.1116,
+    "params": 1823908,
+    "runtime": 113.1
+  },
+  {
+    "name": "LoRA-Frozen-ViT-r8",
+    "seed": 1,
+    "til_avg_acc": 0.693,
+    "til_per_task": [
+      0.712,
+      0.618,
+      0.659,
+      0.666,
+      0.712,
+      0.714,
+      0.696,
+      0.716,
+      0.683,
+      0.754
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.2349,
+    "task_route_acc": 0.2632,
+    "params": 2819236,
+    "runtime": 77.9
+  },
+  {
+    "name": "Independent-10x-ViT",
+    "seed": 1,
+    "til_avg_acc": 0.726,
+    "til_per_task": [
+      0.733,
+      0.656,
+      0.699,
+      0.684,
+      0.749,
+      0.711,
+      0.736,
+      0.761,
+      0.742,
+      0.789
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.253,
+    "task_route_acc": 0.2744,
+    "params": 18239080,
+    "runtime": 70.6
+  },
+  {
+    "name": "CST-ViT-Fused-r4",
+    "seed": 1,
+    "til_avg_acc": 0.6982,
+    "til_per_task": [
+      0.732,
+      0.626,
+      0.631,
+      0.662,
+      0.72,
+      0.685,
+      0.717,
+      0.723,
+      0.716,
+      0.77
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.2397,
+    "task_route_acc": 0.2639,
+    "params": 2004785,
+    "core_params": 919776,
+    "topo_params": 1043629,
+    "core_counts": {
+      "attn_heads": 19,
+      "ffn_slices": 18
+    },
+    "provisions": 1,
+    "curve": [
+      {
+        "m": 1,
+        "til_acc": 0.732,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 940936
+      },
+      {
+        "m": 2,
+        "til_acc": 0.626,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1056208
+      },
+      {
+        "m": 3,
+        "til_acc": 0.631,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1171480
+      },
+      {
+        "m": 4,
+        "til_acc": 0.662,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1286752
+      },
+      {
+        "m": 5,
+        "til_acc": 0.72,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1402024
+      },
+      {
+        "m": 6,
+        "til_acc": 0.685,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1517296
+      },
+      {
+        "m": 7,
+        "til_acc": 0.717,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1632568
+      },
+      {
+        "m": 8,
+        "til_acc": 0.723,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1747840
+      },
+      {
+        "m": 9,
+        "til_acc": 0.716,
+        "provs": 1,
+        "heads": 19,
+        "slices": 18,
+        "params": 1889513
+      },
+      {
+        "m": 10,
+        "til_acc": 0.77,
+        "provs": 0,
+        "heads": 19,
+        "slices": 18,
+        "params": 2004785
+      }
+    ],
+    "runtime": 394.0
+  },
+  {
+    "name": "CST-ViT-Shared-r8",
+    "seed": 1,
+    "til_avg_acc": 0.6971,
+    "til_per_task": [
+      0.732,
+      0.646,
+      0.655,
+      0.677,
+      0.7,
+      0.694,
+      0.701,
+      0.699,
+      0.71,
+      0.757
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.2435,
+    "task_route_acc": 0.2677,
+    "params": 1637917,
+    "core_params": 1217984,
+    "topo_params": 378553,
+    "core_counts": {
+      "attn_heads": 26,
+      "ffn_slices": 23
+    },
+    "provisions": 13,
+    "curve": [
+      {
+        "m": 1,
+        "til_acc": 0.732,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 940936
+      },
+      {
+        "m": 2,
+        "til_acc": 0.646,
+        "provs": 2,
+        "heads": 19,
+        "slices": 19,
+        "params": 1032178
+      },
+      {
+        "m": 3,
+        "til_acc": 0.655,
+        "provs": 2,
+        "heads": 20,
+        "slices": 20,
+        "params": 1123420
+      },
+      {
+        "m": 4,
+        "til_acc": 0.677,
+        "provs": 2,
+        "heads": 21,
+        "slices": 21,
+        "params": 1214662
+      },
+      {
+        "m": 5,
+        "til_acc": 0.7,
+        "provs": 1,
+        "heads": 22,
+        "slices": 21,
+        "params": 1281071
+      },
+      {
+        "m": 6,
+        "til_acc": 0.694,
+        "provs": 2,
+        "heads": 23,
+        "slices": 22,
+        "params": 1372313
+      },
+      {
+        "m": 7,
+        "til_acc": 0.701,
+        "provs": 1,
+        "heads": 24,
+        "slices": 22,
+        "params": 1438722
+      },
+      {
+        "m": 8,
+        "til_acc": 0.699,
+        "provs": 1,
+        "heads": 25,
+        "slices": 22,
+        "params": 1505131
+      },
+      {
+        "m": 9,
+        "til_acc": 0.71,
+        "provs": 2,
+        "heads": 26,
+        "slices": 23,
+        "params": 1596373
+      },
+      {
+        "m": 10,
+        "til_acc": 0.757,
+        "provs": 0,
+        "heads": 26,
+        "slices": 23,
+        "params": 1637917
+      }
+    ],
+    "runtime": 322.5
+  },
+  {
+    "name": "Standard-ViT-Seq",
+    "seed": 2,
+    "til_avg_acc": 0.2597,
+    "til_per_task": [
+      0.152,
+      0.135,
+      0.105,
+      0.186,
+      0.157,
+      0.214,
+      0.187,
+      0.279,
+      0.368,
+      0.814
+    ],
+    "forgetting": 0.5376,
+    "cil_100way_acc": 0.0852,
+    "task_route_acc": 0.1089,
+    "params": 1823908,
+    "runtime": 61.3
+  },
+  {
+    "name": "EWC-ViT",
+    "seed": 2,
+    "til_avg_acc": 0.2907,
+    "til_per_task": [
+      0.232,
+      0.168,
+      0.175,
+      0.179,
+      0.154,
+      0.263,
+      0.296,
+      0.274,
+      0.359,
+      0.807
+    ],
+    "forgetting": 0.5037,
+    "cil_100way_acc": 0.0853,
+    "task_route_acc": 0.1088,
+    "params": 1823908,
+    "runtime": 102.4
+  },
+  {
+    "name": "LoRA-Frozen-ViT-r8",
+    "seed": 2,
+    "til_avg_acc": 0.7048,
+    "til_per_task": [
+      0.708,
+      0.637,
+      0.653,
+      0.682,
+      0.712,
+      0.711,
+      0.713,
+      0.733,
+      0.721,
+      0.778
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.2315,
+    "task_route_acc": 0.2545,
+    "params": 2819236,
+    "runtime": 68.2
+  },
+  {
+    "name": "Independent-10x-ViT",
+    "seed": 2,
+    "til_avg_acc": 0.7186,
+    "til_per_task": [
+      0.736,
+      0.664,
+      0.694,
+      0.666,
+      0.724,
+      0.715,
+      0.721,
+      0.743,
+      0.741,
+      0.782
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.2497,
+    "task_route_acc": 0.2707,
+    "params": 18239080,
+    "runtime": 61.9
+  },
+  {
+    "name": "CST-ViT-Fused-r4",
+    "seed": 2,
+    "til_avg_acc": 0.6984,
+    "til_per_task": [
+      0.732,
+      0.644,
+      0.664,
+      0.669,
+      0.712,
+      0.696,
+      0.686,
+      0.717,
+      0.706,
+      0.758
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.232,
+    "task_route_acc": 0.2573,
+    "params": 1978384,
+    "core_params": 894912,
+    "topo_params": 1042092,
+    "core_counts": {
+      "attn_heads": 18,
+      "ffn_slices": 18
+    },
+    "provisions": 0,
+    "curve": [
+      {
+        "m": 1,
+        "til_acc": 0.732,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 940936
+      },
+      {
+        "m": 2,
+        "til_acc": 0.644,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1056208
+      },
+      {
+        "m": 3,
+        "til_acc": 0.664,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1171480
+      },
+      {
+        "m": 4,
+        "til_acc": 0.669,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1286752
+      },
+      {
+        "m": 5,
+        "til_acc": 0.712,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1402024
+      },
+      {
+        "m": 6,
+        "til_acc": 0.696,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1517296
+      },
+      {
+        "m": 7,
+        "til_acc": 0.686,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1632568
+      },
+      {
+        "m": 8,
+        "til_acc": 0.717,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1747840
+      },
+      {
+        "m": 9,
+        "til_acc": 0.706,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1863112
+      },
+      {
+        "m": 10,
+        "til_acc": 0.758,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 1978384
+      }
+    ],
+    "runtime": 338.7
+  },
+  {
+    "name": "CST-ViT-Shared-r8",
+    "seed": 2,
+    "til_avg_acc": 0.7,
+    "til_per_task": [
+      0.732,
+      0.641,
+      0.677,
+      0.685,
+      0.717,
+      0.686,
+      0.69,
+      0.713,
+      0.71,
+      0.749
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.2395,
+    "task_route_acc": 0.2666,
+    "params": 1613084,
+    "core_params": 1193152,
+    "topo_params": 378552,
+    "core_counts": {
+      "attn_heads": 26,
+      "ffn_slices": 22
+    },
+    "provisions": 12,
+    "curve": [
+      {
+        "m": 1,
+        "til_acc": 0.732,
+        "provs": 0,
+        "heads": 18,
+        "slices": 18,
+        "params": 940936
+      },
+      {
+        "m": 2,
+        "til_acc": 0.641,
+        "provs": 2,
+        "heads": 19,
+        "slices": 19,
+        "params": 1032178
+      },
+      {
+        "m": 3,
+        "til_acc": 0.677,
+        "provs": 2,
+        "heads": 20,
+        "slices": 20,
+        "params": 1123420
+      },
+      {
+        "m": 4,
+        "til_acc": 0.685,
+        "provs": 2,
+        "heads": 21,
+        "slices": 21,
+        "params": 1214662
+      },
+      {
+        "m": 5,
+        "til_acc": 0.717,
+        "provs": 1,
+        "heads": 22,
+        "slices": 21,
+        "params": 1281071
+      },
+      {
+        "m": 6,
+        "til_acc": 0.686,
+        "provs": 1,
+        "heads": 23,
+        "slices": 21,
+        "params": 1347480
+      },
+      {
+        "m": 7,
+        "til_acc": 0.69,
+        "provs": 1,
+        "heads": 24,
+        "slices": 21,
+        "params": 1413889
+      },
+      {
+        "m": 8,
+        "til_acc": 0.713,
+        "provs": 1,
+        "heads": 25,
+        "slices": 21,
+        "params": 1480298
+      },
+      {
+        "m": 9,
+        "til_acc": 0.71,
+        "provs": 2,
+        "heads": 26,
+        "slices": 22,
+        "params": 1571540
+      },
+      {
+        "m": 10,
+        "til_acc": 0.749,
+        "provs": 0,
+        "heads": 26,
+        "slices": 22,
+        "params": 1613084
+      }
+    ],
+    "runtime": 303.1
+  }
+]

@@ -1,0 +1,1419 @@
+[
+  {
+    "name": "FixedRank_r0",
+    "seed": 0,
+    "avg_acc": 0.9691,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9987,
+      0.8197,
+      0.9976,
+      0.9999,
+      0.9996,
+      0.999
+    ],
+    "ep90": {
+      "0": 54,
+      "1": null,
+      "2": 64,
+      "3": 32,
+      "4": 38,
+      "5": 40
+    },
+    "params": 438738,
+    "core_params": 438304,
+    "topo_params": 434,
+    "core_counts": {
+      "attn_heads": 13,
+      "ffn_slices": 13
+    },
+    "provisions": 10,
+    "pruned_units": 0,
+    "task_bw": [
+      {
+        "open_attn_edges": 8,
+        "open_ffn_edges": 8,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 16
+        },
+        "total_active_channels": 0,
+        "task": "D0_ptr_xor_nsum",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 34,
+        "open_ffn_edges": 33,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 67
+        },
+        "total_active_channels": 0,
+        "task": "D1_cswap_xor_nsum",
+        "provs": 3
+      },
+      {
+        "open_attn_edges": 41,
+        "open_ffn_edges": 37,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 78
+        },
+        "total_active_channels": 0,
+        "task": "D2_ptr_xor_cswap",
+        "provs": 2
+      },
+      {
+        "open_attn_edges": 44,
+        "open_ffn_edges": 41,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 85
+        },
+        "total_active_channels": 0,
+        "task": "D3_ptr_quad_cswap",
+        "provs": 1
+      },
+      {
+        "open_attn_edges": 45,
+        "open_ffn_edges": 45,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 90
+        },
+        "total_active_channels": 0,
+        "task": "D4_revptr_aff_shift",
+        "provs": 2
+      },
+      {
+        "open_attn_edges": 49,
+        "open_ffn_edges": 49,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 98
+        },
+        "total_active_channels": 0,
+        "task": "D5_revptr_xor_cswap",
+        "provs": 2
+      }
+    ],
+    "runtime": 84.1
+  },
+  {
+    "name": "FixedRank_r2",
+    "seed": 0,
+    "avg_acc": 0.9955,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9985,
+      0.9791,
+      0.9978,
+      0.9998,
+      0.9995,
+      0.998
+    ],
+    "ep90": {
+      "0": 26,
+      "1": 80,
+      "2": 28,
+      "3": 10,
+      "4": 34,
+      "5": 34
+    },
+    "params": 568726,
+    "core_params": 370944,
+    "topo_params": 197782,
+    "core_counts": {
+      "attn_heads": 12,
+      "ffn_slices": 10
+    },
+    "provisions": 6,
+    "pruned_units": 0,
+    "task_bw": [
+      {
+        "open_attn_edges": 8,
+        "open_ffn_edges": 8,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 16
+        },
+        "total_active_channels": 0,
+        "task": "D0_ptr_xor_nsum",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 34,
+        "open_ffn_edges": 33,
+        "mean_rank": 1.91,
+        "rank_hist": {
+          "0": 3,
+          "2": 64
+        },
+        "total_active_channels": 128,
+        "task": "D1_cswap_xor_nsum",
+        "provs": 3
+      },
+      {
+        "open_attn_edges": 41,
+        "open_ffn_edges": 36,
+        "mean_rank": 1.97,
+        "rank_hist": {
+          "0": 1,
+          "2": 76
+        },
+        "total_active_channels": 152,
+        "task": "D2_ptr_xor_cswap",
+        "provs": 1
+      },
+      {
+        "open_attn_edges": 44,
+        "open_ffn_edges": 36,
+        "mean_rank": 2.0,
+        "rank_hist": {
+          "2": 80
+        },
+        "total_active_channels": 160,
+        "task": "D3_ptr_quad_cswap",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 44,
+        "open_ffn_edges": 37,
+        "mean_rank": 1.98,
+        "rank_hist": {
+          "0": 1,
+          "2": 80
+        },
+        "total_active_channels": 160,
+        "task": "D4_revptr_aff_shift",
+        "provs": 1
+      },
+      {
+        "open_attn_edges": 45,
+        "open_ffn_edges": 40,
+        "mean_rank": 1.98,
+        "rank_hist": {
+          "0": 1,
+          "2": 84
+        },
+        "total_active_channels": 168,
+        "task": "D5_revptr_xor_cswap",
+        "provs": 1
+      }
+    ],
+    "runtime": 82.1
+  },
+  {
+    "name": "CB_EarlyShrink",
+    "seed": 0,
+    "avg_acc": 0.7318,
+    "forgetting": 0.0,
+    "per_task": [
+      0.998,
+      0.9784,
+      0.9954,
+      0.9985,
+      0.1996,
+      0.2206
+    ],
+    "ep90": {
+      "0": 24,
+      "1": 80,
+      "2": 24,
+      "3": 14,
+      "4": null,
+      "5": null
+    },
+    "params": 584378,
+    "core_params": 421376,
+    "topo_params": 163002,
+    "core_counts": {
+      "attn_heads": 10,
+      "ffn_slices": 15
+    },
+    "provisions": 12,
+    "pruned_units": 3,
+    "task_bw": [
+      {
+        "open_attn_edges": 8,
+        "open_ffn_edges": 8,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 16
+        },
+        "total_active_channels": 0,
+        "task": "D0_ptr_xor_nsum",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 22,
+        "open_ffn_edges": 32,
+        "mean_rank": 2.17,
+        "rank_hist": {
+          "0": 28,
+          "1": 7,
+          "2": 3,
+          "3": 3,
+          "5": 1,
+          "7": 6,
+          "8": 6
+        },
+        "total_active_channels": 117,
+        "task": "D1_cswap_xor_nsum",
+        "provs": 4
+      },
+      {
+        "open_attn_edges": 25,
+        "open_ffn_edges": 28,
+        "mean_rank": 1.83,
+        "rank_hist": {
+          "0": 30,
+          "1": 6,
+          "2": 2,
+          "3": 3,
+          "4": 2,
+          "5": 1,
+          "6": 3,
+          "7": 1,
+          "8": 5
+        },
+        "total_active_channels": 97,
+        "task": "D2_ptr_xor_cswap",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 33,
+        "open_ffn_edges": 40,
+        "mean_rank": 2.4,
+        "rank_hist": {
+          "0": 36,
+          "1": 7,
+          "2": 4,
+          "3": 3,
+          "4": 3,
+          "5": 3,
+          "6": 3,
+          "7": 6,
+          "8": 8
+        },
+        "total_active_channels": 175,
+        "task": "D3_ptr_quad_cswap",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 30,
+        "open_ffn_edges": 27,
+        "mean_rank": 2.14,
+        "rank_hist": {
+          "0": 35,
+          "1": 2,
+          "3": 3,
+          "4": 3,
+          "5": 2,
+          "6": 2,
+          "7": 3,
+          "8": 7
+        },
+        "total_active_channels": 122,
+        "task": "D4_revptr_aff_shift",
+        "provs": 4
+      },
+      {
+        "open_attn_edges": 28,
+        "open_ffn_edges": 40,
+        "mean_rank": 1.79,
+        "rank_hist": {
+          "0": 39,
+          "1": 5,
+          "2": 6,
+          "3": 2,
+          "4": 4,
+          "5": 3,
+          "7": 4,
+          "8": 5
+        },
+        "total_active_channels": 122,
+        "task": "D5_revptr_xor_cswap",
+        "provs": 4
+      }
+    ],
+    "runtime": 142.1
+  },
+  {
+    "name": "CB_PostGrokCompress",
+    "seed": 0,
+    "avg_acc": 0.6076,
+    "forgetting": 0.0,
+    "per_task": [
+      0.998,
+      0.3461,
+      0.2389,
+      0.5593,
+      1.0,
+      0.5031
+    ],
+    "ep90": {
+      "0": 24,
+      "1": 80,
+      "2": 18,
+      "3": 14,
+      "4": 40,
+      "5": 10
+    },
+    "params": 421424,
+    "core_params": 320384,
+    "topo_params": 101040,
+    "core_counts": {
+      "attn_heads": 10,
+      "ffn_slices": 9
+    },
+    "provisions": 3,
+    "pruned_units": 0,
+    "task_bw": [
+      {
+        "open_attn_edges": 8,
+        "open_ffn_edges": 8,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 16
+        },
+        "total_active_channels": 0,
+        "task": "D0_ptr_xor_nsum",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 26,
+        "open_ffn_edges": 30,
+        "mean_rank": 1.88,
+        "rank_hist": {
+          "0": 22,
+          "1": 15,
+          "2": 4,
+          "3": 3,
+          "4": 2,
+          "5": 3,
+          "6": 1,
+          "7": 4,
+          "8": 2
+        },
+        "total_active_channels": 105,
+        "task": "D1_cswap_xor_nsum",
+        "provs": 1
+      },
+      {
+        "open_attn_edges": 36,
+        "open_ffn_edges": 31,
+        "mean_rank": 1.24,
+        "rank_hist": {
+          "0": 39,
+          "1": 11,
+          "2": 3,
+          "3": 5,
+          "4": 4,
+          "5": 1,
+          "7": 2,
+          "8": 2
+        },
+        "total_active_channels": 83,
+        "task": "D2_ptr_xor_cswap",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 33,
+        "open_ffn_edges": 32,
+        "mean_rank": 1.51,
+        "rank_hist": {
+          "0": 39,
+          "1": 6,
+          "2": 7,
+          "3": 1,
+          "4": 1,
+          "5": 3,
+          "6": 2,
+          "7": 4,
+          "8": 2
+        },
+        "total_active_channels": 98,
+        "task": "D3_ptr_quad_cswap",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 13,
+        "open_ffn_edges": 11,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 24
+        },
+        "total_active_channels": 0,
+        "task": "D4_revptr_aff_shift",
+        "provs": 2
+      },
+      {
+        "open_attn_edges": 33,
+        "open_ffn_edges": 35,
+        "mean_rank": 1.56,
+        "rank_hist": {
+          "0": 42,
+          "1": 5,
+          "2": 3,
+          "3": 4,
+          "4": 3,
+          "5": 2,
+          "6": 3,
+          "7": 5,
+          "8": 1
+        },
+        "total_active_channels": 106,
+        "task": "D5_revptr_xor_cswap",
+        "provs": 0
+      }
+    ],
+    "runtime": 105.6
+  },
+  {
+    "name": "FixedRank_r0",
+    "seed": 1,
+    "avg_acc": 0.9819,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9985,
+      0.9679,
+      0.9635,
+      0.9844,
+      0.9792,
+      0.9977
+    ],
+    "ep90": {
+      "0": 22,
+      "1": 64,
+      "2": 34,
+      "3": 30,
+      "4": 30,
+      "5": 26
+    },
+    "params": 388222,
+    "core_params": 387808,
+    "topo_params": 414,
+    "core_counts": {
+      "attn_heads": 13,
+      "ffn_slices": 10
+    },
+    "provisions": 7,
+    "pruned_units": 0,
+    "task_bw": [
+      {
+        "open_attn_edges": 8,
+        "open_ffn_edges": 8,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 16
+        },
+        "total_active_channels": 0,
+        "task": "D0_ptr_xor_nsum",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 34,
+        "open_ffn_edges": 33,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 67
+        },
+        "total_active_channels": 0,
+        "task": "D1_cswap_xor_nsum",
+        "provs": 3
+      },
+      {
+        "open_attn_edges": 41,
+        "open_ffn_edges": 36,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 77
+        },
+        "total_active_channels": 0,
+        "task": "D2_ptr_xor_cswap",
+        "provs": 1
+      },
+      {
+        "open_attn_edges": 45,
+        "open_ffn_edges": 36,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 81
+        },
+        "total_active_channels": 0,
+        "task": "D3_ptr_quad_cswap",
+        "provs": 1
+      },
+      {
+        "open_attn_edges": 49,
+        "open_ffn_edges": 35,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 84
+        },
+        "total_active_channels": 0,
+        "task": "D4_revptr_aff_shift",
+        "provs": 1
+      },
+      {
+        "open_attn_edges": 52,
+        "open_ffn_edges": 37,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 89
+        },
+        "total_active_channels": 0,
+        "task": "D5_revptr_xor_cswap",
+        "provs": 1
+      }
+    ],
+    "runtime": 112.5
+  },
+  {
+    "name": "FixedRank_r2",
+    "seed": 1,
+    "avg_acc": 0.9941,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9968,
+      0.9723,
+      0.999,
+      0.9999,
+      0.9993,
+      0.9974
+    ],
+    "ep90": {
+      "0": 20,
+      "1": 88,
+      "2": 34,
+      "3": 8,
+      "4": 36,
+      "5": 58
+    },
+    "params": 610632,
+    "core_params": 404608,
+    "topo_params": 206024,
+    "core_counts": {
+      "attn_heads": 12,
+      "ffn_slices": 12
+    },
+    "provisions": 8,
+    "pruned_units": 0,
+    "task_bw": [
+      {
+        "open_attn_edges": 8,
+        "open_ffn_edges": 8,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 16
+        },
+        "total_active_channels": 0,
+        "task": "D0_ptr_xor_nsum",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 34,
+        "open_ffn_edges": 34,
+        "mean_rank": 1.88,
+        "rank_hist": {
+          "0": 4,
+          "2": 64
+        },
+        "total_active_channels": 128,
+        "task": "D1_cswap_xor_nsum",
+        "provs": 4
+      },
+      {
+        "open_attn_edges": 41,
+        "open_ffn_edges": 40,
+        "mean_rank": 1.98,
+        "rank_hist": {
+          "0": 1,
+          "2": 80
+        },
+        "total_active_channels": 160,
+        "task": "D2_ptr_xor_cswap",
+        "provs": 1
+      },
+      {
+        "open_attn_edges": 44,
+        "open_ffn_edges": 40,
+        "mean_rank": 2.0,
+        "rank_hist": {
+          "2": 84
+        },
+        "total_active_channels": 168,
+        "task": "D3_ptr_quad_cswap",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 44,
+        "open_ffn_edges": 41,
+        "mean_rank": 1.98,
+        "rank_hist": {
+          "0": 1,
+          "2": 84
+        },
+        "total_active_channels": 168,
+        "task": "D4_revptr_aff_shift",
+        "provs": 1
+      },
+      {
+        "open_attn_edges": 45,
+        "open_ffn_edges": 45,
+        "mean_rank": 1.96,
+        "rank_hist": {
+          "0": 2,
+          "2": 88
+        },
+        "total_active_channels": 176,
+        "task": "D5_revptr_xor_cswap",
+        "provs": 2
+      }
+    ],
+    "runtime": 94.7
+  },
+  {
+    "name": "CB_EarlyShrink",
+    "seed": 1,
+    "avg_acc": 0.9778,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9963,
+      0.8838,
+      0.9958,
+      0.9993,
+      0.9952,
+      0.9962
+    ],
+    "ep90": {
+      "0": 20,
+      "1": null,
+      "2": 14,
+      "3": 12,
+      "4": 34,
+      "5": 40
+    },
+    "params": 552106,
+    "core_params": 370880,
+    "topo_params": 181226,
+    "core_counts": {
+      "attn_heads": 10,
+      "ffn_slices": 12
+    },
+    "provisions": 6,
+    "pruned_units": 0,
+    "task_bw": [
+      {
+        "open_attn_edges": 8,
+        "open_ffn_edges": 8,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 16
+        },
+        "total_active_channels": 0,
+        "task": "D0_ptr_xor_nsum",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 33,
+        "open_ffn_edges": 25,
+        "mean_rank": 2.48,
+        "rank_hist": {
+          "0": 27,
+          "1": 4,
+          "2": 4,
+          "3": 7,
+          "4": 2,
+          "5": 1,
+          "6": 2,
+          "7": 2,
+          "8": 9
+        },
+        "total_active_channels": 144,
+        "task": "D1_cswap_xor_nsum",
+        "provs": 3
+      },
+      {
+        "open_attn_edges": 22,
+        "open_ffn_edges": 30,
+        "mean_rank": 2.37,
+        "rank_hist": {
+          "0": 28,
+          "1": 2,
+          "2": 2,
+          "3": 3,
+          "4": 2,
+          "5": 4,
+          "6": 2,
+          "7": 4,
+          "8": 5
+        },
+        "total_active_channels": 123,
+        "task": "D2_ptr_xor_cswap",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 37,
+        "open_ffn_edges": 36,
+        "mean_rank": 2.92,
+        "rank_hist": {
+          "0": 31,
+          "1": 6,
+          "2": 6,
+          "3": 2,
+          "4": 6,
+          "5": 2,
+          "6": 1,
+          "7": 3,
+          "8": 16
+        },
+        "total_active_channels": 213,
+        "task": "D3_ptr_quad_cswap",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 16,
+        "open_ffn_edges": 28,
+        "mean_rank": 2.16,
+        "rank_hist": {
+          "0": 25,
+          "1": 1,
+          "2": 3,
+          "4": 3,
+          "5": 4,
+          "6": 4,
+          "8": 4
+        },
+        "total_active_channels": 95,
+        "task": "D4_revptr_aff_shift",
+        "provs": 1
+      },
+      {
+        "open_attn_edges": 22,
+        "open_ffn_edges": 33,
+        "mean_rank": 2.35,
+        "rank_hist": {
+          "0": 26,
+          "1": 6,
+          "2": 1,
+          "3": 6,
+          "4": 2,
+          "5": 2,
+          "6": 4,
+          "7": 3,
+          "8": 5
+        },
+        "total_active_channels": 129,
+        "task": "D5_revptr_xor_cswap",
+        "provs": 2
+      }
+    ],
+    "runtime": 109.3
+  },
+  {
+    "name": "CB_PostGrokCompress",
+    "seed": 1,
+    "avg_acc": 0.5917,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9963,
+      0.4834,
+      0.3011,
+      0.3512,
+      0.4454,
+      0.9728
+    ],
+    "ep90": {
+      "0": 20,
+      "1": 64,
+      "2": 14,
+      "3": 8,
+      "4": 18,
+      "5": 26
+    },
+    "params": 426470,
+    "core_params": 303552,
+    "topo_params": 122918,
+    "core_counts": {
+      "attn_heads": 10,
+      "ffn_slices": 8
+    },
+    "provisions": 2,
+    "pruned_units": 0,
+    "task_bw": [
+      {
+        "open_attn_edges": 8,
+        "open_ffn_edges": 8,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 16
+        },
+        "total_active_channels": 0,
+        "task": "D0_ptr_xor_nsum",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 31,
+        "open_ffn_edges": 32,
+        "mean_rank": 2.05,
+        "rank_hist": {
+          "0": 28,
+          "1": 9,
+          "2": 5,
+          "3": 5,
+          "4": 6,
+          "5": 2,
+          "7": 3,
+          "8": 5
+        },
+        "total_active_channels": 129,
+        "task": "D1_cswap_xor_nsum",
+        "provs": 1
+      },
+      {
+        "open_attn_edges": 33,
+        "open_ffn_edges": 31,
+        "mean_rank": 1.7,
+        "rank_hist": {
+          "0": 33,
+          "1": 4,
+          "2": 13,
+          "3": 1,
+          "4": 4,
+          "5": 1,
+          "6": 3,
+          "7": 3,
+          "8": 2
+        },
+        "total_active_channels": 109,
+        "task": "D2_ptr_xor_cswap",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 32,
+        "open_ffn_edges": 32,
+        "mean_rank": 1.75,
+        "rank_hist": {
+          "0": 36,
+          "1": 9,
+          "2": 1,
+          "3": 4,
+          "4": 2,
+          "5": 3,
+          "6": 2,
+          "7": 2,
+          "8": 5
+        },
+        "total_active_channels": 112,
+        "task": "D3_ptr_quad_cswap",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 30,
+        "open_ffn_edges": 32,
+        "mean_rank": 1.45,
+        "rank_hist": {
+          "0": 40,
+          "1": 3,
+          "2": 5,
+          "3": 2,
+          "4": 4,
+          "5": 1,
+          "6": 2,
+          "7": 2,
+          "8": 3
+        },
+        "total_active_channels": 90,
+        "task": "D4_revptr_aff_shift",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 30,
+        "open_ffn_edges": 30,
+        "mean_rank": 0.62,
+        "rank_hist": {
+          "0": 44,
+          "1": 9,
+          "2": 1,
+          "3": 3,
+          "4": 1,
+          "5": 1,
+          "8": 1
+        },
+        "total_active_channels": 37,
+        "task": "D5_revptr_xor_cswap",
+        "provs": 1
+      }
+    ],
+    "runtime": 98.6
+  },
+  {
+    "name": "FixedRank_r0",
+    "seed": 2,
+    "avg_acc": 0.8227,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9982,
+      0.7717,
+      0.9954,
+      0.9983,
+      0.9991,
+      0.1736
+    ],
+    "ep90": {
+      "0": 24,
+      "1": null,
+      "2": 84,
+      "3": 34,
+      "4": 64,
+      "5": null
+    },
+    "params": 489233,
+    "core_params": 488768,
+    "topo_params": 465,
+    "core_counts": {
+      "attn_heads": 12,
+      "ffn_slices": 17
+    },
+    "provisions": 16,
+    "pruned_units": 3,
+    "task_bw": [
+      {
+        "open_attn_edges": 8,
+        "open_ffn_edges": 8,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 16
+        },
+        "total_active_channels": 0,
+        "task": "D0_ptr_xor_nsum",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 34,
+        "open_ffn_edges": 34,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 68
+        },
+        "total_active_channels": 0,
+        "task": "D1_cswap_xor_nsum",
+        "provs": 4
+      },
+      {
+        "open_attn_edges": 41,
+        "open_ffn_edges": 42,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 83
+        },
+        "total_active_channels": 0,
+        "task": "D2_ptr_xor_cswap",
+        "provs": 3
+      },
+      {
+        "open_attn_edges": 44,
+        "open_ffn_edges": 49,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 93
+        },
+        "total_active_channels": 0,
+        "task": "D3_ptr_quad_cswap",
+        "provs": 1
+      },
+      {
+        "open_attn_edges": 45,
+        "open_ffn_edges": 53,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 98
+        },
+        "total_active_channels": 0,
+        "task": "D4_revptr_aff_shift",
+        "provs": 4
+      },
+      {
+        "open_attn_edges": 48,
+        "open_ffn_edges": 59,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 107
+        },
+        "total_active_channels": 0,
+        "task": "D5_revptr_xor_cswap",
+        "provs": 4
+      }
+    ],
+    "runtime": 109.1
+  },
+  {
+    "name": "FixedRank_r2",
+    "seed": 2,
+    "avg_acc": 0.9326,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9995,
+      0.9894,
+      0.9951,
+      0.9998,
+      0.9984,
+      0.6132
+    ],
+    "ep90": {
+      "0": 24,
+      "1": 78,
+      "2": 18,
+      "3": 12,
+      "4": 30,
+      "5": null
+    },
+    "params": 579379,
+    "core_params": 387776,
+    "topo_params": 191603,
+    "core_counts": {
+      "attn_heads": 12,
+      "ffn_slices": 11
+    },
+    "provisions": 7,
+    "pruned_units": 0,
+    "task_bw": [
+      {
+        "open_attn_edges": 8,
+        "open_ffn_edges": 8,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 16
+        },
+        "total_active_channels": 0,
+        "task": "D0_ptr_xor_nsum",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 34,
+        "open_ffn_edges": 33,
+        "mean_rank": 1.91,
+        "rank_hist": {
+          "0": 3,
+          "2": 64
+        },
+        "total_active_channels": 128,
+        "task": "D1_cswap_xor_nsum",
+        "provs": 3
+      },
+      {
+        "open_attn_edges": 40,
+        "open_ffn_edges": 36,
+        "mean_rank": 2.0,
+        "rank_hist": {
+          "2": 76
+        },
+        "total_active_channels": 152,
+        "task": "D2_ptr_xor_cswap",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 40,
+        "open_ffn_edges": 36,
+        "mean_rank": 2.0,
+        "rank_hist": {
+          "2": 76
+        },
+        "total_active_channels": 152,
+        "task": "D3_ptr_quad_cswap",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 40,
+        "open_ffn_edges": 37,
+        "mean_rank": 1.97,
+        "rank_hist": {
+          "0": 1,
+          "2": 76
+        },
+        "total_active_channels": 152,
+        "task": "D4_revptr_aff_shift",
+        "provs": 1
+      },
+      {
+        "open_attn_edges": 42,
+        "open_ffn_edges": 41,
+        "mean_rank": 1.93,
+        "rank_hist": {
+          "0": 3,
+          "2": 80
+        },
+        "total_active_channels": 160,
+        "task": "D5_revptr_xor_cswap",
+        "provs": 3
+      }
+    ],
+    "runtime": 101.3
+  },
+  {
+    "name": "CB_EarlyShrink",
+    "seed": 2,
+    "avg_acc": 0.9928,
+    "forgetting": 0.0,
+    "per_task": [
+      0.999,
+      0.97,
+      0.9951,
+      0.9991,
+      0.9996,
+      0.9941
+    ],
+    "ep90": {
+      "0": 46,
+      "1": 46,
+      "2": 24,
+      "3": 14,
+      "4": 30,
+      "5": 22
+    },
+    "params": 483729,
+    "core_params": 303552,
+    "topo_params": 180177,
+    "core_counts": {
+      "attn_heads": 10,
+      "ffn_slices": 8
+    },
+    "provisions": 2,
+    "pruned_units": 0,
+    "task_bw": [
+      {
+        "open_attn_edges": 8,
+        "open_ffn_edges": 8,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 16
+        },
+        "total_active_channels": 0,
+        "task": "D0_ptr_xor_nsum",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 28,
+        "open_ffn_edges": 31,
+        "mean_rank": 3.08,
+        "rank_hist": {
+          "0": 24,
+          "2": 3,
+          "3": 4,
+          "4": 7,
+          "5": 4,
+          "6": 8,
+          "7": 4,
+          "8": 5
+        },
+        "total_active_channels": 182,
+        "task": "D1_cswap_xor_nsum",
+        "provs": 1
+      },
+      {
+        "open_attn_edges": 23,
+        "open_ffn_edges": 27,
+        "mean_rank": 2.34,
+        "rank_hist": {
+          "0": 24,
+          "1": 6,
+          "2": 3,
+          "4": 5,
+          "5": 2,
+          "6": 1,
+          "7": 3,
+          "8": 6
+        },
+        "total_active_channels": 117,
+        "task": "D2_ptr_xor_cswap",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 33,
+        "open_ffn_edges": 29,
+        "mean_rank": 3.06,
+        "rank_hist": {
+          "0": 18,
+          "1": 9,
+          "2": 2,
+          "3": 5,
+          "4": 8,
+          "5": 6,
+          "6": 4,
+          "7": 4,
+          "8": 6
+        },
+        "total_active_channels": 190,
+        "task": "D3_ptr_quad_cswap",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 26,
+        "open_ffn_edges": 25,
+        "mean_rank": 2.69,
+        "rank_hist": {
+          "0": 23,
+          "1": 5,
+          "2": 4,
+          "3": 1,
+          "4": 1,
+          "5": 2,
+          "6": 5,
+          "7": 3,
+          "8": 7
+        },
+        "total_active_channels": 137,
+        "task": "D4_revptr_aff_shift",
+        "provs": 1
+      },
+      {
+        "open_attn_edges": 18,
+        "open_ffn_edges": 21,
+        "mean_rank": 1.9,
+        "rank_hist": {
+          "0": 25,
+          "1": 2,
+          "2": 2,
+          "3": 1,
+          "6": 2,
+          "7": 3,
+          "8": 4
+        },
+        "total_active_channels": 74,
+        "task": "D5_revptr_xor_cswap",
+        "provs": 0
+      }
+    ],
+    "runtime": 105.2
+  },
+  {
+    "name": "CB_PostGrokCompress",
+    "seed": 2,
+    "avg_acc": 0.7831,
+    "forgetting": 0.0,
+    "per_task": [
+      0.999,
+      0.8517,
+      0.4185,
+      0.7469,
+      0.9967,
+      0.6858
+    ],
+    "ep90": {
+      "0": 46,
+      "1": null,
+      "2": 18,
+      "3": 14,
+      "4": 32,
+      "5": 14
+    },
+    "params": 572633,
+    "core_params": 354080,
+    "topo_params": 218553,
+    "core_counts": {
+      "attn_heads": 11,
+      "ffn_slices": 10
+    },
+    "provisions": 5,
+    "pruned_units": 0,
+    "task_bw": [
+      {
+        "open_attn_edges": 8,
+        "open_ffn_edges": 8,
+        "mean_rank": 0.0,
+        "rank_hist": {
+          "0": 16
+        },
+        "total_active_channels": 0,
+        "task": "D0_ptr_xor_nsum",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 34,
+        "open_ffn_edges": 34,
+        "mean_rank": 7.53,
+        "rank_hist": {
+          "0": 4,
+          "8": 64
+        },
+        "total_active_channels": 512,
+        "task": "D1_cswap_xor_nsum",
+        "provs": 4
+      },
+      {
+        "open_attn_edges": 38,
+        "open_ffn_edges": 34,
+        "mean_rank": 1.5,
+        "rank_hist": {
+          "0": 39,
+          "1": 9,
+          "2": 4,
+          "3": 9,
+          "4": 2,
+          "5": 4,
+          "6": 1,
+          "7": 2,
+          "8": 2
+        },
+        "total_active_channels": 108,
+        "task": "D2_ptr_xor_cswap",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 31,
+        "open_ffn_edges": 37,
+        "mean_rank": 1.59,
+        "rank_hist": {
+          "0": 31,
+          "1": 18,
+          "2": 6,
+          "4": 3,
+          "5": 2,
+          "6": 2,
+          "7": 4,
+          "8": 2
+        },
+        "total_active_channels": 108,
+        "task": "D3_ptr_quad_cswap",
+        "provs": 0
+      },
+      {
+        "open_attn_edges": 31,
+        "open_ffn_edges": 31,
+        "mean_rank": 0.44,
+        "rank_hist": {
+          "0": 53,
+          "1": 3,
+          "2": 2,
+          "3": 2,
+          "6": 1,
+          "8": 1
+        },
+        "total_active_channels": 27,
+        "task": "D4_revptr_aff_shift",
+        "provs": 1
+      },
+      {
+        "open_attn_edges": 38,
+        "open_ffn_edges": 36,
+        "mean_rank": 1.27,
+        "rank_hist": {
+          "0": 43,
+          "1": 11,
+          "2": 6,
+          "3": 7,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 4
+        },
+        "total_active_channels": 94,
+        "task": "D5_revptr_xor_cswap",
+        "provs": 0
+      }
+    ],
+    "runtime": 109.9
+  }
+]

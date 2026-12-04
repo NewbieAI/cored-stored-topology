@@ -1,0 +1,1460 @@
+[
+  {
+    "name": "SharedDepth_AllOpen",
+    "seed": 0,
+    "avg_acc": 0.9959,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9991,
+      0.9801,
+      0.9985,
+      0.9999,
+      0.9996,
+      0.9984
+    ],
+    "ep90": {
+      "0": 24,
+      "1": 80,
+      "2": 18,
+      "3": 10,
+      "4": 28,
+      "5": 34
+    },
+    "params": 459930,
+    "core_params": 365312,
+    "topo_params": 94618,
+    "core_counts": {
+      "attn_heads": 12,
+      "ffn_slices": 10
+    },
+    "provisions": 6,
+    "core_growth": [
+      {
+        "task": 0,
+        "name": "D0_ptr_xor_nsum",
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "total_params": 267792
+      },
+      {
+        "task": 1,
+        "name": "D1_cswap_xor_nsum",
+        "provs": 4,
+        "heads": 10,
+        "slices": 10,
+        "total_params": 352660
+      },
+      {
+        "task": 2,
+        "name": "D2_ptr_xor_cswap",
+        "provs": 0,
+        "heads": 10,
+        "slices": 10,
+        "total_params": 371172
+      },
+      {
+        "task": 3,
+        "name": "D3_ptr_quad_cswap",
+        "provs": 0,
+        "heads": 10,
+        "slices": 10,
+        "total_params": 389684
+      },
+      {
+        "task": 4,
+        "name": "D4_revptr_aff_shift",
+        "provs": 1,
+        "heads": 11,
+        "slices": 10,
+        "total_params": 424805
+      },
+      {
+        "task": 5,
+        "name": "D5_revptr_xor_cswap",
+        "provs": 1,
+        "heads": 12,
+        "slices": 10,
+        "total_params": 459930
+      }
+    ],
+    "runtime": 28.4
+  },
+  {
+    "name": "SharedDepth_WarmupTop4",
+    "seed": 0,
+    "avg_acc": 0.9362,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9991,
+      0.6271,
+      0.9987,
+      0.9999,
+      0.9935,
+      0.9989
+    ],
+    "ep90": {
+      "0": 24,
+      "1": null,
+      "2": 64,
+      "3": 8,
+      "4": 54,
+      "5": 34
+    },
+    "params": 526074,
+    "core_params": 431680,
+    "topo_params": 94394,
+    "core_counts": {
+      "attn_heads": 14,
+      "ffn_slices": 12
+    },
+    "provisions": 10,
+    "core_growth": [
+      {
+        "task": 0,
+        "name": "D0_ptr_xor_nsum",
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "total_params": 267792
+      },
+      {
+        "task": 1,
+        "name": "D1_cswap_xor_nsum",
+        "provs": 4,
+        "heads": 10,
+        "slices": 10,
+        "total_params": 352628
+      },
+      {
+        "task": 2,
+        "name": "D2_ptr_xor_cswap",
+        "provs": 2,
+        "heads": 11,
+        "slices": 11,
+        "total_params": 404278
+      },
+      {
+        "task": 3,
+        "name": "D3_ptr_quad_cswap",
+        "provs": 0,
+        "heads": 11,
+        "slices": 11,
+        "total_params": 422742
+      },
+      {
+        "task": 4,
+        "name": "D4_revptr_aff_shift",
+        "provs": 3,
+        "heads": 13,
+        "slices": 12,
+        "total_params": 491001
+      },
+      {
+        "task": 5,
+        "name": "D5_revptr_xor_cswap",
+        "provs": 1,
+        "heads": 14,
+        "slices": 12,
+        "total_params": 526074
+      }
+    ],
+    "runtime": 38.0
+  },
+  {
+    "name": "SharedDepth_ST_Top4",
+    "seed": 0,
+    "avg_acc": 0.3679,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9991,
+      0.6078,
+      0.1278,
+      0.1274,
+      0.2072,
+      0.1382
+    ],
+    "ep90": {
+      "0": 24,
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+    },
+    "params": 691972,
+    "core_params": 597568,
+    "topo_params": 94404,
+    "core_counts": {
+      "attn_heads": 18,
+      "ffn_slices": 18
+    },
+    "provisions": 20,
+    "core_growth": [
+      {
+        "task": 0,
+        "name": "D0_ptr_xor_nsum",
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "total_params": 267792
+      },
+      {
+        "task": 1,
+        "name": "D1_cswap_xor_nsum",
+        "provs": 4,
+        "heads": 10,
+        "slices": 10,
+        "total_params": 352628
+      },
+      {
+        "task": 2,
+        "name": "D2_ptr_xor_cswap",
+        "provs": 4,
+        "heads": 12,
+        "slices": 12,
+        "total_params": 437464
+      },
+      {
+        "task": 3,
+        "name": "D3_ptr_quad_cswap",
+        "provs": 4,
+        "heads": 14,
+        "slices": 14,
+        "total_params": 522300
+      },
+      {
+        "task": 4,
+        "name": "D4_revptr_aff_shift",
+        "provs": 4,
+        "heads": 16,
+        "slices": 16,
+        "total_params": 607136
+      },
+      {
+        "task": 5,
+        "name": "D5_revptr_xor_cswap",
+        "provs": 4,
+        "heads": 18,
+        "slices": 18,
+        "total_params": 691972
+      }
+    ],
+    "runtime": 61.1
+  },
+  {
+    "name": "FusedEdge_WarmupTop4",
+    "seed": 0,
+    "avg_acc": 0.8407,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9991,
+      0.8434,
+      0.9976,
+      0.9995,
+      0.2043,
+      1.0
+    ],
+    "ep90": {
+      "0": 24,
+      "1": null,
+      "2": 18,
+      "3": 16,
+      "4": null,
+      "5": 60
+    },
+    "params": 531162,
+    "core_params": 431648,
+    "topo_params": 99514,
+    "core_counts": {
+      "attn_heads": 13,
+      "ffn_slices": 13
+    },
+    "provisions": 10,
+    "core_growth": [
+      {
+        "task": 0,
+        "name": "D0_ptr_xor_nsum",
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "total_params": 267792
+      },
+      {
+        "task": 1,
+        "name": "D1_cswap_xor_nsum",
+        "provs": 2,
+        "heads": 9,
+        "slices": 9,
+        "total_params": 320466
+      },
+      {
+        "task": 2,
+        "name": "D2_ptr_xor_cswap",
+        "provs": 0,
+        "heads": 9,
+        "slices": 9,
+        "total_params": 338930
+      },
+      {
+        "task": 3,
+        "name": "D3_ptr_quad_cswap",
+        "provs": 0,
+        "heads": 9,
+        "slices": 9,
+        "total_params": 357394
+      },
+      {
+        "task": 4,
+        "name": "D4_revptr_aff_shift",
+        "provs": 4,
+        "heads": 11,
+        "slices": 11,
+        "total_params": 444278
+      },
+      {
+        "task": 5,
+        "name": "D5_revptr_xor_cswap",
+        "provs": 4,
+        "heads": 13,
+        "slices": 13,
+        "total_params": 531162
+      }
+    ],
+    "runtime": 50.9
+  },
+  {
+    "name": "FusedEdge_ST_Top4",
+    "seed": 0,
+    "avg_acc": 0.4382,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9991,
+      0.7399,
+      0.233,
+      0.2014,
+      0.2314,
+      0.2242
+    ],
+    "ep90": {
+      "0": 24,
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+    },
+    "params": 685059,
+    "core_params": 580928,
+    "topo_params": 104131,
+    "core_counts": {
+      "attn_heads": 16,
+      "ffn_slices": 19
+    },
+    "provisions": 19,
+    "core_growth": [
+      {
+        "task": 0,
+        "name": "D0_ptr_xor_nsum",
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "total_params": 267792
+      },
+      {
+        "task": 1,
+        "name": "D1_cswap_xor_nsum",
+        "provs": 3,
+        "heads": 10,
+        "slices": 9,
+        "total_params": 337587
+      },
+      {
+        "task": 2,
+        "name": "D2_ptr_xor_cswap",
+        "provs": 4,
+        "heads": 12,
+        "slices": 11,
+        "total_params": 424471
+      },
+      {
+        "task": 3,
+        "name": "D3_ptr_quad_cswap",
+        "provs": 4,
+        "heads": 12,
+        "slices": 15,
+        "total_params": 511291
+      },
+      {
+        "task": 4,
+        "name": "D4_revptr_aff_shift",
+        "provs": 4,
+        "heads": 14,
+        "slices": 17,
+        "total_params": 598175
+      },
+      {
+        "task": 5,
+        "name": "D5_revptr_xor_cswap",
+        "provs": 4,
+        "heads": 16,
+        "slices": 19,
+        "total_params": 685059
+      }
+    ],
+    "runtime": 71.7
+  },
+  {
+    "name": "NoPipe_WarmupTop4",
+    "seed": 0,
+    "avg_acc": 0.7151,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9991,
+      0.8174,
+      0.2311,
+      0.9999,
+      0.9996,
+      0.2432
+    ],
+    "ep90": {
+      "0": 24,
+      "1": null,
+      "2": null,
+      "3": 44,
+      "4": 42,
+      "5": null
+    },
+    "params": 527103,
+    "core_params": 514624,
+    "topo_params": 12479,
+    "core_counts": {
+      "attn_heads": 16,
+      "ffn_slices": 15
+    },
+    "provisions": 15,
+    "core_growth": [
+      {
+        "task": 0,
+        "name": "D0_ptr_xor_nsum",
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "total_params": 267792
+      },
+      {
+        "task": 1,
+        "name": "D1_cswap_xor_nsum",
+        "provs": 3,
+        "heads": 10,
+        "slices": 9,
+        "total_params": 319667
+      },
+      {
+        "task": 2,
+        "name": "D2_ptr_xor_cswap",
+        "provs": 4,
+        "heads": 12,
+        "slices": 11,
+        "total_params": 388119
+      },
+      {
+        "task": 3,
+        "name": "D3_ptr_quad_cswap",
+        "provs": 2,
+        "heads": 13,
+        "slices": 12,
+        "total_params": 423385
+      },
+      {
+        "task": 4,
+        "name": "D4_revptr_aff_shift",
+        "provs": 2,
+        "heads": 14,
+        "slices": 13,
+        "total_params": 458651
+      },
+      {
+        "task": 5,
+        "name": "D5_revptr_xor_cswap",
+        "provs": 4,
+        "heads": 16,
+        "slices": 15,
+        "total_params": 527103
+      }
+    ],
+    "runtime": 36.3
+  },
+  {
+    "name": "SharedDepth_AllOpen",
+    "seed": 1,
+    "avg_acc": 0.8067,
+    "forgetting": 0.0,
+    "per_task": [
+      1.0,
+      0.9402,
+      0.9977,
+      1.0,
+      0.2012,
+      0.7009
+    ],
+    "ep90": {
+      "0": 48,
+      "1": 86,
+      "2": 32,
+      "3": 24,
+      "4": null,
+      "5": null
+    },
+    "params": 559488,
+    "core_params": 464864,
+    "topo_params": 94624,
+    "core_counts": {
+      "attn_heads": 15,
+      "ffn_slices": 13
+    },
+    "provisions": 12,
+    "core_growth": [
+      {
+        "task": 0,
+        "name": "D0_ptr_xor_nsum",
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "total_params": 267792
+      },
+      {
+        "task": 1,
+        "name": "D1_cswap_xor_nsum",
+        "provs": 2,
+        "heads": 9,
+        "slices": 9,
+        "total_params": 319474
+      },
+      {
+        "task": 2,
+        "name": "D2_ptr_xor_cswap",
+        "provs": 1,
+        "heads": 10,
+        "slices": 9,
+        "total_params": 354587
+      },
+      {
+        "task": 3,
+        "name": "D3_ptr_quad_cswap",
+        "provs": 1,
+        "heads": 11,
+        "slices": 9,
+        "total_params": 389704
+      },
+      {
+        "task": 4,
+        "name": "D4_revptr_aff_shift",
+        "provs": 4,
+        "heads": 13,
+        "slices": 11,
+        "total_params": 474588
+      },
+      {
+        "task": 5,
+        "name": "D5_revptr_xor_cswap",
+        "provs": 4,
+        "heads": 15,
+        "slices": 13,
+        "total_params": 559488
+      }
+    ],
+    "runtime": 43.2
+  },
+  {
+    "name": "SharedDepth_WarmupTop4",
+    "seed": 1,
+    "avg_acc": 0.311,
+    "forgetting": 0.0,
+    "per_task": [
+      1.0,
+      0.495,
+      0.1421,
+      0.1664,
+      0.0624,
+      0.0
+    ],
+    "ep90": {
+      "0": 48,
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+    },
+    "params": 625600,
+    "core_params": 531200,
+    "topo_params": 94400,
+    "core_counts": {
+      "attn_heads": 16,
+      "ffn_slices": 16
+    },
+    "provisions": 16,
+    "core_growth": [
+      {
+        "task": 0,
+        "name": "D0_ptr_xor_nsum",
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "total_params": 267792
+      },
+      {
+        "task": 1,
+        "name": "D1_cswap_xor_nsum",
+        "provs": 4,
+        "heads": 10,
+        "slices": 10,
+        "total_params": 352628
+      },
+      {
+        "task": 2,
+        "name": "D2_ptr_xor_cswap",
+        "provs": 4,
+        "heads": 12,
+        "slices": 12,
+        "total_params": 437464
+      },
+      {
+        "task": 3,
+        "name": "D3_ptr_quad_cswap",
+        "provs": 4,
+        "heads": 14,
+        "slices": 14,
+        "total_params": 522300
+      },
+      {
+        "task": 4,
+        "name": "D4_revptr_aff_shift",
+        "provs": 4,
+        "heads": 16,
+        "slices": 16,
+        "total_params": 607136
+      },
+      {
+        "task": 5,
+        "name": "D5_revptr_xor_cswap",
+        "provs": 0,
+        "heads": 16,
+        "slices": 16,
+        "total_params": 625600
+      }
+    ],
+    "runtime": 53.2
+  },
+  {
+    "name": "SharedDepth_ST_Top4",
+    "seed": 1,
+    "avg_acc": 0.2925,
+    "forgetting": 0.0,
+    "per_task": [
+      1.0,
+      0.092,
+      0.1489,
+      0.3101,
+      0.2039,
+      0.0
+    ],
+    "ep90": {
+      "0": 48,
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+    },
+    "params": 658786,
+    "core_params": 564384,
+    "topo_params": 94402,
+    "core_counts": {
+      "attn_heads": 17,
+      "ffn_slices": 17
+    },
+    "provisions": 18,
+    "core_growth": [
+      {
+        "task": 0,
+        "name": "D0_ptr_xor_nsum",
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "total_params": 267792
+      },
+      {
+        "task": 1,
+        "name": "D1_cswap_xor_nsum",
+        "provs": 4,
+        "heads": 10,
+        "slices": 10,
+        "total_params": 352628
+      },
+      {
+        "task": 2,
+        "name": "D2_ptr_xor_cswap",
+        "provs": 4,
+        "heads": 12,
+        "slices": 12,
+        "total_params": 437464
+      },
+      {
+        "task": 3,
+        "name": "D3_ptr_quad_cswap",
+        "provs": 4,
+        "heads": 14,
+        "slices": 14,
+        "total_params": 522300
+      },
+      {
+        "task": 4,
+        "name": "D4_revptr_aff_shift",
+        "provs": 4,
+        "heads": 16,
+        "slices": 16,
+        "total_params": 607136
+      },
+      {
+        "task": 5,
+        "name": "D5_revptr_xor_cswap",
+        "provs": 2,
+        "heads": 17,
+        "slices": 17,
+        "total_params": 658786
+      }
+    ],
+    "runtime": 62.1
+  },
+  {
+    "name": "FusedEdge_WarmupTop4",
+    "seed": 1,
+    "avg_acc": 0.8297,
+    "forgetting": 0.0,
+    "per_task": [
+      1.0,
+      0.8667,
+      0.9032,
+      0.9993,
+      0.2096,
+      0.9996
+    ],
+    "ep90": {
+      "0": 48,
+      "1": null,
+      "2": 82,
+      "3": 14,
+      "4": null,
+      "5": 36
+    },
+    "params": 582493,
+    "core_params": 481440,
+    "topo_params": 101053,
+    "core_counts": {
+      "attn_heads": 15,
+      "ffn_slices": 14
+    },
+    "provisions": 13,
+    "core_growth": [
+      {
+        "task": 0,
+        "name": "D0_ptr_xor_nsum",
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "total_params": 267792
+      },
+      {
+        "task": 1,
+        "name": "D1_cswap_xor_nsum",
+        "provs": 4,
+        "heads": 10,
+        "slices": 10,
+        "total_params": 354676
+      },
+      {
+        "task": 2,
+        "name": "D2_ptr_xor_cswap",
+        "provs": 3,
+        "heads": 12,
+        "slices": 11,
+        "total_params": 424471
+      },
+      {
+        "task": 3,
+        "name": "D3_ptr_quad_cswap",
+        "provs": 0,
+        "heads": 12,
+        "slices": 11,
+        "total_params": 442935
+      },
+      {
+        "task": 4,
+        "name": "D4_revptr_aff_shift",
+        "provs": 4,
+        "heads": 14,
+        "slices": 13,
+        "total_params": 529819
+      },
+      {
+        "task": 5,
+        "name": "D5_revptr_xor_cswap",
+        "provs": 2,
+        "heads": 15,
+        "slices": 14,
+        "total_params": 582493
+      }
+    ],
+    "runtime": 50.6
+  },
+  {
+    "name": "FusedEdge_ST_Top4",
+    "seed": 1,
+    "avg_acc": 0.424,
+    "forgetting": 0.0,
+    "per_task": [
+      1.0,
+      0.6021,
+      0.225,
+      0.3032,
+      0.1941,
+      0.2196
+    ],
+    "ep90": {
+      "0": 48,
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+    },
+    "params": 702180,
+    "core_params": 597536,
+    "topo_params": 104644,
+    "core_counts": {
+      "attn_heads": 17,
+      "ffn_slices": 19
+    },
+    "provisions": 20,
+    "core_growth": [
+      {
+        "task": 0,
+        "name": "D0_ptr_xor_nsum",
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "total_params": 267792
+      },
+      {
+        "task": 1,
+        "name": "D1_cswap_xor_nsum",
+        "provs": 4,
+        "heads": 10,
+        "slices": 10,
+        "total_params": 354676
+      },
+      {
+        "task": 2,
+        "name": "D2_ptr_xor_cswap",
+        "provs": 4,
+        "heads": 12,
+        "slices": 12,
+        "total_params": 441560
+      },
+      {
+        "task": 3,
+        "name": "D3_ptr_quad_cswap",
+        "provs": 4,
+        "heads": 13,
+        "slices": 15,
+        "total_params": 528412
+      },
+      {
+        "task": 4,
+        "name": "D4_revptr_aff_shift",
+        "provs": 4,
+        "heads": 15,
+        "slices": 17,
+        "total_params": 615296
+      },
+      {
+        "task": 5,
+        "name": "D5_revptr_xor_cswap",
+        "provs": 4,
+        "heads": 17,
+        "slices": 19,
+        "total_params": 702180
+      }
+    ],
+    "runtime": 73.9
+  },
+  {
+    "name": "NoPipe_WarmupTop4",
+    "seed": 1,
+    "avg_acc": 0.5782,
+    "forgetting": 0.0,
+    "per_task": [
+      1.0,
+      0.8219,
+      0.208,
+      1.0,
+      0.2156,
+      0.2238
+    ],
+    "ep90": {
+      "0": 48,
+      "1": null,
+      "2": null,
+      "3": 44,
+      "4": null,
+      "5": null
+    },
+    "params": 576866,
+    "core_params": 564384,
+    "topo_params": 12482,
+    "core_counts": {
+      "attn_heads": 17,
+      "ffn_slices": 17
+    },
+    "provisions": 18,
+    "core_growth": [
+      {
+        "task": 0,
+        "name": "D0_ptr_xor_nsum",
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "total_params": 267792
+      },
+      {
+        "task": 1,
+        "name": "D1_cswap_xor_nsum",
+        "provs": 4,
+        "heads": 10,
+        "slices": 10,
+        "total_params": 336244
+      },
+      {
+        "task": 2,
+        "name": "D2_ptr_xor_cswap",
+        "provs": 4,
+        "heads": 12,
+        "slices": 12,
+        "total_params": 404696
+      },
+      {
+        "task": 3,
+        "name": "D3_ptr_quad_cswap",
+        "provs": 2,
+        "heads": 13,
+        "slices": 13,
+        "total_params": 439962
+      },
+      {
+        "task": 4,
+        "name": "D4_revptr_aff_shift",
+        "provs": 4,
+        "heads": 15,
+        "slices": 15,
+        "total_params": 508414
+      },
+      {
+        "task": 5,
+        "name": "D5_revptr_xor_cswap",
+        "provs": 4,
+        "heads": 17,
+        "slices": 17,
+        "total_params": 576866
+      }
+    ],
+    "runtime": 41.9
+  },
+  {
+    "name": "SharedDepth_AllOpen",
+    "seed": 2,
+    "avg_acc": 0.9707,
+    "forgetting": 0.0,
+    "per_task": [
+      0.998,
+      0.8347,
+      0.9966,
+      1.0,
+      0.9976,
+      0.9973
+    ],
+    "ep90": {
+      "0": 20,
+      "1": null,
+      "2": 20,
+      "3": 8,
+      "4": 36,
+      "5": 34
+    },
+    "params": 459918,
+    "core_params": 365312,
+    "topo_params": 94606,
+    "core_counts": {
+      "attn_heads": 12,
+      "ffn_slices": 10
+    },
+    "provisions": 6,
+    "core_growth": [
+      {
+        "task": 0,
+        "name": "D0_ptr_xor_nsum",
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "total_params": 267792
+      },
+      {
+        "task": 1,
+        "name": "D1_cswap_xor_nsum",
+        "provs": 3,
+        "heads": 10,
+        "slices": 9,
+        "total_params": 336083
+      },
+      {
+        "task": 2,
+        "name": "D2_ptr_xor_cswap",
+        "provs": 0,
+        "heads": 10,
+        "slices": 9,
+        "total_params": 354591
+      },
+      {
+        "task": 3,
+        "name": "D3_ptr_quad_cswap",
+        "provs": 0,
+        "heads": 10,
+        "slices": 9,
+        "total_params": 373099
+      },
+      {
+        "task": 4,
+        "name": "D4_revptr_aff_shift",
+        "provs": 2,
+        "heads": 11,
+        "slices": 10,
+        "total_params": 424793
+      },
+      {
+        "task": 5,
+        "name": "D5_revptr_xor_cswap",
+        "provs": 1,
+        "heads": 12,
+        "slices": 10,
+        "total_params": 459918
+      }
+    ],
+    "runtime": 28.7
+  },
+  {
+    "name": "SharedDepth_WarmupTop4",
+    "seed": 2,
+    "avg_acc": 0.9645,
+    "forgetting": 0.0,
+    "per_task": [
+      0.998,
+      0.796,
+      0.9973,
+      1.0,
+      0.9978,
+      0.998
+    ],
+    "ep90": {
+      "0": 20,
+      "1": null,
+      "2": 14,
+      "3": 6,
+      "4": 60,
+      "5": 50
+    },
+    "params": 526042,
+    "core_params": 431648,
+    "topo_params": 94394,
+    "core_counts": {
+      "attn_heads": 13,
+      "ffn_slices": 13
+    },
+    "provisions": 10,
+    "core_growth": [
+      {
+        "task": 0,
+        "name": "D0_ptr_xor_nsum",
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "total_params": 267792
+      },
+      {
+        "task": 1,
+        "name": "D1_cswap_xor_nsum",
+        "provs": 4,
+        "heads": 10,
+        "slices": 10,
+        "total_params": 352628
+      },
+      {
+        "task": 2,
+        "name": "D2_ptr_xor_cswap",
+        "provs": 0,
+        "heads": 10,
+        "slices": 10,
+        "total_params": 371092
+      },
+      {
+        "task": 3,
+        "name": "D3_ptr_quad_cswap",
+        "provs": 0,
+        "heads": 10,
+        "slices": 10,
+        "total_params": 389556
+      },
+      {
+        "task": 4,
+        "name": "D4_revptr_aff_shift",
+        "provs": 4,
+        "heads": 12,
+        "slices": 12,
+        "total_params": 474392
+      },
+      {
+        "task": 5,
+        "name": "D5_revptr_xor_cswap",
+        "provs": 2,
+        "heads": 13,
+        "slices": 13,
+        "total_params": 526042
+      }
+    ],
+    "runtime": 29.5
+  },
+  {
+    "name": "SharedDepth_ST_Top4",
+    "seed": 2,
+    "avg_acc": 0.1927,
+    "forgetting": 0.0,
+    "per_task": [
+      0.998,
+      0.0956,
+      0.0,
+      0.0,
+      0.0629,
+      0.0
+    ],
+    "ep90": {
+      "0": 20,
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+    },
+    "params": 492792,
+    "core_params": 398400,
+    "topo_params": 94392,
+    "core_counts": {
+      "attn_heads": 10,
+      "ffn_slices": 14
+    },
+    "provisions": 8,
+    "core_growth": [
+      {
+        "task": 0,
+        "name": "D0_ptr_xor_nsum",
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "total_params": 267792
+      },
+      {
+        "task": 1,
+        "name": "D1_cswap_xor_nsum",
+        "provs": 4,
+        "heads": 8,
+        "slices": 12,
+        "total_params": 352564
+      },
+      {
+        "task": 2,
+        "name": "D2_ptr_xor_cswap",
+        "provs": 4,
+        "heads": 10,
+        "slices": 14,
+        "total_params": 437400
+      },
+      {
+        "task": 3,
+        "name": "D3_ptr_quad_cswap",
+        "provs": 0,
+        "heads": 10,
+        "slices": 14,
+        "total_params": 455864
+      },
+      {
+        "task": 4,
+        "name": "D4_revptr_aff_shift",
+        "provs": 0,
+        "heads": 10,
+        "slices": 14,
+        "total_params": 474328
+      },
+      {
+        "task": 5,
+        "name": "D5_revptr_xor_cswap",
+        "provs": 0,
+        "heads": 10,
+        "slices": 14,
+        "total_params": 492792
+      }
+    ],
+    "runtime": 62.4
+  },
+  {
+    "name": "FusedEdge_WarmupTop4",
+    "seed": 2,
+    "avg_acc": 0.9889,
+    "forgetting": 0.0,
+    "per_task": [
+      0.998,
+      0.9429,
+      0.9965,
+      1.0,
+      0.9996,
+      0.9967
+    ],
+    "ep90": {
+      "0": 20,
+      "1": 82,
+      "2": 16,
+      "3": 8,
+      "4": 34,
+      "5": 10
+    },
+    "params": 445653,
+    "core_params": 348704,
+    "topo_params": 96949,
+    "core_counts": {
+      "attn_heads": 11,
+      "ffn_slices": 10
+    },
+    "provisions": 5,
+    "core_growth": [
+      {
+        "task": 0,
+        "name": "D0_ptr_xor_nsum",
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "total_params": 267792
+      },
+      {
+        "task": 1,
+        "name": "D1_cswap_xor_nsum",
+        "provs": 3,
+        "heads": 10,
+        "slices": 9,
+        "total_params": 337587
+      },
+      {
+        "task": 2,
+        "name": "D2_ptr_xor_cswap",
+        "provs": 0,
+        "heads": 10,
+        "slices": 9,
+        "total_params": 356051
+      },
+      {
+        "task": 3,
+        "name": "D3_ptr_quad_cswap",
+        "provs": 0,
+        "heads": 10,
+        "slices": 9,
+        "total_params": 374515
+      },
+      {
+        "task": 4,
+        "name": "D4_revptr_aff_shift",
+        "provs": 2,
+        "heads": 11,
+        "slices": 10,
+        "total_params": 427189
+      },
+      {
+        "task": 5,
+        "name": "D5_revptr_xor_cswap",
+        "provs": 0,
+        "heads": 11,
+        "slices": 10,
+        "total_params": 445653
+      }
+    ],
+    "runtime": 32.9
+  },
+  {
+    "name": "FusedEdge_ST_Top4",
+    "seed": 2,
+    "avg_acc": 0.4693,
+    "forgetting": 0.0,
+    "per_task": [
+      0.998,
+      0.8796,
+      0.2375,
+      0.2793,
+      0.2061,
+      0.2152
+    ],
+    "ep90": {
+      "0": 20,
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+    },
+    "params": 685059,
+    "core_params": 580928,
+    "topo_params": 104131,
+    "core_counts": {
+      "attn_heads": 16,
+      "ffn_slices": 19
+    },
+    "provisions": 19,
+    "core_growth": [
+      {
+        "task": 0,
+        "name": "D0_ptr_xor_nsum",
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "total_params": 267792
+      },
+      {
+        "task": 1,
+        "name": "D1_cswap_xor_nsum",
+        "provs": 3,
+        "heads": 10,
+        "slices": 9,
+        "total_params": 337587
+      },
+      {
+        "task": 2,
+        "name": "D2_ptr_xor_cswap",
+        "provs": 4,
+        "heads": 12,
+        "slices": 11,
+        "total_params": 424471
+      },
+      {
+        "task": 3,
+        "name": "D3_ptr_quad_cswap",
+        "provs": 4,
+        "heads": 13,
+        "slices": 14,
+        "total_params": 511323
+      },
+      {
+        "task": 4,
+        "name": "D4_revptr_aff_shift",
+        "provs": 4,
+        "heads": 14,
+        "slices": 17,
+        "total_params": 598175
+      },
+      {
+        "task": 5,
+        "name": "D5_revptr_xor_cswap",
+        "provs": 4,
+        "heads": 16,
+        "slices": 19,
+        "total_params": 685059
+      }
+    ],
+    "runtime": 78.1
+  },
+  {
+    "name": "NoPipe_WarmupTop4",
+    "seed": 2,
+    "avg_acc": 0.9721,
+    "forgetting": 0.0,
+    "per_task": [
+      0.998,
+      0.8451,
+      0.9971,
+      0.9956,
+      0.9985,
+      0.9984
+    ],
+    "ep90": {
+      "0": 20,
+      "1": null,
+      "2": 66,
+      "3": 44,
+      "4": 58,
+      "5": 58
+    },
+    "params": 493885,
+    "core_params": 481408,
+    "topo_params": 12477,
+    "core_counts": {
+      "attn_heads": 14,
+      "ffn_slices": 15
+    },
+    "provisions": 13,
+    "core_growth": [
+      {
+        "task": 0,
+        "name": "D0_ptr_xor_nsum",
+        "provs": 0,
+        "heads": 8,
+        "slices": 8,
+        "total_params": 267792
+      },
+      {
+        "task": 1,
+        "name": "D1_cswap_xor_nsum",
+        "provs": 4,
+        "heads": 10,
+        "slices": 10,
+        "total_params": 336244
+      },
+      {
+        "task": 2,
+        "name": "D2_ptr_xor_cswap",
+        "provs": 2,
+        "heads": 11,
+        "slices": 11,
+        "total_params": 371510
+      },
+      {
+        "task": 3,
+        "name": "D3_ptr_quad_cswap",
+        "provs": 1,
+        "heads": 11,
+        "slices": 12,
+        "total_params": 390167
+      },
+      {
+        "task": 4,
+        "name": "D4_revptr_aff_shift",
+        "provs": 3,
+        "heads": 13,
+        "slices": 13,
+        "total_params": 442042
+      },
+      {
+        "task": 5,
+        "name": "D5_revptr_xor_cswap",
+        "provs": 3,
+        "heads": 14,
+        "slices": 15,
+        "total_params": 493885
+      }
+    ],
+    "runtime": 39.5
+  }
+]

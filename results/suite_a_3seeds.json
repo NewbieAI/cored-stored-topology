@@ -1,0 +1,2517 @@
+[
+  {
+    "name": "Standard-Seq",
+    "seed": 0,
+    "final_avg_acc": 0.1611480712890625,
+    "final_per_task": [
+      0.0658,
+      0.0562,
+      0.0341,
+      0.0564,
+      0.0616,
+      0.0647,
+      0.0646,
+      0.8859
+    ],
+    "peak_per_task": [
+      1.0,
+      0.9999,
+      0.9998,
+      1.0,
+      0.9985,
+      0.9974,
+      0.998,
+      0.8859
+    ],
+    "avg_forgetting": 0.9414760044642857,
+    "epochs_to_90": {
+      "0": 4,
+      "1": 10,
+      "2": 30,
+      "3": 14,
+      "4": 12,
+      "5": 22,
+      "6": 8,
+      "7": null
+    },
+    "active_params": 530176,
+    "runtime_sec": 11.7
+  },
+  {
+    "name": "EWC-Transformer",
+    "seed": 0,
+    "final_avg_acc": 0.1624755859375,
+    "final_per_task": [
+      0.0654,
+      0.0576,
+      0.0339,
+      0.0574,
+      0.0614,
+      0.0645,
+      0.0643,
+      0.8953
+    ],
+    "peak_per_task": [
+      1.0,
+      0.998,
+      0.9958,
+      0.9995,
+      0.9976,
+      0.9178,
+      0.9974,
+      0.8953
+    ],
+    "avg_forgetting": 0.9288155691964286,
+    "epochs_to_90": {
+      "0": 4,
+      "1": 8,
+      "2": 34,
+      "3": 20,
+      "4": 10,
+      "5": 38,
+      "6": 6,
+      "7": null
+    },
+    "active_params": 530176,
+    "runtime_sec": 29.34
+  },
+  {
+    "name": "SoftMoE-Seq",
+    "seed": 0,
+    "final_avg_acc": 0.174407958984375,
+    "final_per_task": [
+      0.0621,
+      0.058,
+      0.0304,
+      0.0531,
+      0.0638,
+      0.0643,
+      0.0687,
+      0.9948
+    ],
+    "peak_per_task": [
+      1.0,
+      0.9998,
+      0.1941,
+      0.298,
+      0.9994,
+      0.9999,
+      0.9991,
+      0.9948
+    ],
+    "avg_forgetting": 0.7271030970982143,
+    "epochs_to_90": {
+      "0": 6,
+      "1": 8,
+      "2": null,
+      "3": null,
+      "4": 4,
+      "5": 12,
+      "6": 6,
+      "7": 44
+    },
+    "active_params": 795520,
+    "runtime_sec": 77.05
+  },
+  {
+    "name": "Adapter-Frozen",
+    "seed": 0,
+    "final_avg_acc": 0.3099212646484375,
+    "final_per_task": [
+      1.0,
+      0.4137,
+      0.0742,
+      0.2075,
+      0.2904,
+      0.1228,
+      0.2694,
+      0.1013
+    ],
+    "peak_per_task": [
+      1.0,
+      0.4137,
+      0.0742,
+      0.2075,
+      0.2904,
+      0.1228,
+      0.2694,
+      0.1013
+    ],
+    "avg_forgetting": 0.0,
+    "epochs_to_90": {
+      "0": 4,
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null,
+      "6": null,
+      "7": null
+    },
+    "active_params": 759552,
+    "runtime_sec": 33.56
+  },
+  {
+    "name": "Adapter-Frozen-r32",
+    "seed": 0,
+    "final_avg_acc": 0.3240203857421875,
+    "final_per_task": [
+      1.0,
+      0.4379,
+      0.0879,
+      0.2294,
+      0.3304,
+      0.1195,
+      0.2843,
+      0.1028
+    ],
+    "peak_per_task": [
+      1.0,
+      0.4379,
+      0.0879,
+      0.2294,
+      0.3304,
+      0.1195,
+      0.2843,
+      0.1028
+    ],
+    "avg_forgetting": 0.0,
+    "epochs_to_90": {
+      "0": 4,
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null,
+      "6": null,
+      "7": null
+    },
+    "active_params": 988928,
+    "runtime_sec": 35.19
+  },
+  {
+    "name": "Independent-8x",
+    "seed": 0,
+    "final_avg_acc": 0.999725341796875,
+    "final_per_task": [
+      1.0,
+      1.0,
+      0.9999,
+      1.0,
+      1.0,
+      0.9996,
+      1.0,
+      0.9983
+    ],
+    "peak_per_task": [
+      1.0,
+      1.0,
+      0.9999,
+      1.0,
+      1.0,
+      0.9996,
+      1.0,
+      0.9983
+    ],
+    "avg_forgetting": 0.0,
+    "epochs_to_90": {
+      "0": 4,
+      "1": 4,
+      "2": 20,
+      "3": 34,
+      "4": 4,
+      "5": 40,
+      "6": 4,
+      "7": 34
+    },
+    "active_params": 4241408,
+    "runtime_sec": 8.5
+  },
+  {
+    "name": "DA-CST-NoDream",
+    "seed": 0,
+    "final_avg_acc": 0.8960418701171875,
+    "final_per_task": [
+      1.0,
+      0.9984,
+      0.998,
+      0.9998,
+      1.0,
+      0.9999,
+      0.999,
+      0.1732
+    ],
+    "peak_per_task": [
+      1.0,
+      0.9984,
+      0.998,
+      0.9998,
+      1.0,
+      0.9999,
+      0.999,
+      0.1732
+    ],
+    "avg_forgetting": 0.0,
+    "epochs_to_90": {
+      "0": 4,
+      "1": 16,
+      "2": 66,
+      "3": 34,
+      "4": 10,
+      "5": 26,
+      "6": 8,
+      "7": null
+    },
+    "active_params": 1521158,
+    "core_counts": {
+      "attn_used": 9,
+      "ffn_used": 7,
+      "attn_consolidated": 9,
+      "ffn_consolidated": 7
+    },
+    "dream_log": [
+      {
+        "task": 2,
+        "ep": 14,
+        "provisions": [
+          [
+            "ffn",
+            3,
+            3
+          ]
+        ],
+        "cur_acc": 0.0808
+      },
+      {
+        "task": 2,
+        "ep": 26,
+        "provisions": [
+          [
+            "attn",
+            0,
+            3
+          ]
+        ],
+        "cur_acc": 0.1134
+      },
+      {
+        "task": 2,
+        "ep": 38,
+        "provisions": [
+          [
+            "ffn",
+            0,
+            4
+          ]
+        ],
+        "cur_acc": 0.179
+      },
+      {
+        "task": 2,
+        "ep": 50,
+        "provisions": [
+          [
+            "attn",
+            1,
+            4
+          ]
+        ],
+        "cur_acc": 0.2173
+      },
+      {
+        "task": 3,
+        "ep": 28,
+        "provisions": [
+          [
+            "attn",
+            0,
+            5
+          ]
+        ],
+        "cur_acc": 0.4165
+      },
+      {
+        "task": 5,
+        "ep": 14,
+        "provisions": [
+          [
+            "attn",
+            0,
+            6
+          ]
+        ],
+        "cur_acc": 0.1635
+      },
+      {
+        "task": 7,
+        "ep": 14,
+        "provisions": [
+          [
+            "ffn",
+            3,
+            5
+          ]
+        ],
+        "cur_acc": 0.1394
+      },
+      {
+        "task": 7,
+        "ep": 26,
+        "provisions": [
+          [
+            "ffn",
+            0,
+            6
+          ]
+        ],
+        "cur_acc": 0.1647
+      },
+      {
+        "task": 7,
+        "ep": 38,
+        "provisions": [
+          [
+            "attn",
+            0,
+            7
+          ]
+        ],
+        "cur_acc": 0.156
+      },
+      {
+        "task": 7,
+        "ep": 50,
+        "provisions": [
+          [
+            "attn",
+            1,
+            8
+          ]
+        ],
+        "cur_acc": 0.1542
+      }
+    ],
+    "runtime_sec": 55.71
+  },
+  {
+    "name": "DA-CST-NoDedup",
+    "seed": 0,
+    "final_avg_acc": 0.99932861328125,
+    "final_per_task": [
+      1.0,
+      0.9999,
+      0.9979,
+      0.9994,
+      1.0,
+      0.999,
+      1.0,
+      0.9984
+    ],
+    "peak_per_task": [
+      1.0,
+      0.9999,
+      0.9979,
+      0.9994,
+      1.0,
+      0.999,
+      1.0,
+      0.9984
+    ],
+    "avg_forgetting": 0.0,
+    "epochs_to_90": {
+      "0": 4,
+      "1": 8,
+      "2": 64,
+      "3": 44,
+      "4": 6,
+      "5": 20,
+      "6": 8,
+      "7": 56
+    },
+    "active_params": 1516803,
+    "core_counts": {
+      "attn_used": 8,
+      "ffn_used": 9,
+      "attn_consolidated": 8,
+      "ffn_consolidated": 9
+    },
+    "dream_log": [
+      {
+        "task": 1,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 2,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 2,
+        "ep": 14,
+        "provisions": [
+          [
+            "ffn",
+            3,
+            3
+          ]
+        ],
+        "cur_acc": 0.0807
+      },
+      {
+        "task": 2,
+        "ep": 26,
+        "provisions": [
+          [
+            "ffn",
+            2,
+            4
+          ]
+        ],
+        "cur_acc": 0.1136
+      },
+      {
+        "task": 2,
+        "ep": 38,
+        "provisions": [
+          [
+            "attn",
+            0,
+            3
+          ]
+        ],
+        "cur_acc": 0.1522
+      },
+      {
+        "task": 2,
+        "ep": 50,
+        "provisions": [
+          [
+            "attn",
+            1,
+            4
+          ]
+        ],
+        "cur_acc": 0.2061
+      },
+      {
+        "task": 3,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 3,
+        "ep": 12,
+        "scouts": 4,
+        "grown": 0,
+        "pinched": 69,
+        "closed": 0,
+        "mitosis": [],
+        "merges": []
+      },
+      {
+        "task": 3,
+        "ep": 28,
+        "provisions": [
+          [
+            "ffn",
+            3,
+            5
+          ]
+        ],
+        "cur_acc": 0.3738
+      },
+      {
+        "task": 3,
+        "ep": 40,
+        "provisions": [
+          [
+            "ffn",
+            0,
+            6
+          ]
+        ],
+        "cur_acc": 0.7238
+      },
+      {
+        "task": 4,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 5,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 5,
+        "ep": 14,
+        "provisions": [
+          [
+            "attn",
+            0,
+            5
+          ]
+        ],
+        "cur_acc": 0.2494
+      },
+      {
+        "task": 6,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 7,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 7,
+        "ep": 14,
+        "provisions": [
+          [
+            "ffn",
+            3,
+            7
+          ]
+        ],
+        "cur_acc": 0.1531
+      },
+      {
+        "task": 7,
+        "ep": 26,
+        "provisions": [
+          [
+            "ffn",
+            2,
+            8
+          ]
+        ],
+        "cur_acc": 0.1436
+      },
+      {
+        "task": 7,
+        "ep": 38,
+        "provisions": [
+          [
+            "attn",
+            1,
+            6
+          ]
+        ],
+        "cur_acc": 0.1536
+      },
+      {
+        "task": 7,
+        "ep": 50,
+        "provisions": [
+          [
+            "attn",
+            0,
+            7
+          ]
+        ],
+        "cur_acc": 0.39
+      }
+    ],
+    "runtime_sec": 50.53
+  },
+  {
+    "name": "DA-CST-Full",
+    "seed": 0,
+    "final_avg_acc": 0.9207611083984375,
+    "final_per_task": [
+      1.0,
+      1.0,
+      0.9972,
+      1.0,
+      0.9985,
+      1.0,
+      0.9989,
+      0.3715
+    ],
+    "peak_per_task": [
+      1.0,
+      1.0,
+      0.9972,
+      1.0,
+      0.9985,
+      1.0,
+      0.9989,
+      0.3715
+    ],
+    "avg_forgetting": 0.0,
+    "epochs_to_90": {
+      "0": 4,
+      "1": 8,
+      "2": 62,
+      "3": 12,
+      "4": 10,
+      "5": 6,
+      "6": 12,
+      "7": null
+    },
+    "active_params": 897233,
+    "core_counts": {
+      "attn_used": 4,
+      "ffn_used": 4,
+      "attn_consolidated": 4,
+      "ffn_consolidated": 4
+    },
+    "dream_log": [
+      {
+        "task": 0,
+        "event": "end_consolidate",
+        "merges": [],
+        "pruned": [
+          [
+            "attn",
+            1
+          ],
+          [
+            "attn",
+            2
+          ],
+          [
+            "ffn",
+            1
+          ],
+          [
+            "ffn",
+            2
+          ]
+        ]
+      },
+      {
+        "task": 1,
+        "event": "bootstrap",
+        "scouts": 8
+      },
+      {
+        "task": 2,
+        "event": "bootstrap",
+        "scouts": 8
+      },
+      {
+        "task": 2,
+        "ep": 14,
+        "provisions": [
+          [
+            "ffn",
+            3,
+            1
+          ]
+        ],
+        "cur_acc": 0.0826
+      },
+      {
+        "task": 2,
+        "ep": 26,
+        "provisions": [
+          [
+            "attn",
+            0,
+            1
+          ]
+        ],
+        "cur_acc": 0.1176
+      },
+      {
+        "task": 2,
+        "ep": 38,
+        "provisions": [
+          [
+            "attn",
+            1,
+            2
+          ]
+        ],
+        "cur_acc": 0.1714
+      },
+      {
+        "task": 2,
+        "ep": 50,
+        "provisions": [
+          [
+            "ffn",
+            0,
+            2
+          ]
+        ],
+        "cur_acc": 0.2394
+      },
+      {
+        "task": 2,
+        "event": "end_consolidate",
+        "merges": [],
+        "pruned": [
+          [
+            "ffn",
+            1
+          ]
+        ]
+      },
+      {
+        "task": 3,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 4,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 5,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 6,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 7,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 7,
+        "ep": 14,
+        "provisions": [
+          [
+            "attn",
+            0,
+            3
+          ]
+        ],
+        "cur_acc": 0.1327
+      },
+      {
+        "task": 7,
+        "ep": 26,
+        "provisions": [
+          [
+            "ffn",
+            3,
+            1
+          ]
+        ],
+        "cur_acc": 0.1643
+      },
+      {
+        "task": 7,
+        "ep": 38,
+        "provisions": [
+          [
+            "attn",
+            1,
+            4
+          ]
+        ],
+        "cur_acc": 0.1531
+      },
+      {
+        "task": 7,
+        "ep": 50,
+        "provisions": [
+          [
+            "ffn",
+            2,
+            3
+          ]
+        ],
+        "cur_acc": 0.1631
+      },
+      {
+        "task": 7,
+        "event": "end_consolidate",
+        "merges": [],
+        "pruned": [
+          [
+            "attn",
+            4
+          ]
+        ]
+      }
+    ],
+    "runtime_sec": 42.92
+  },
+  {
+    "name": "Standard-Seq",
+    "seed": 1,
+    "final_avg_acc": 0.09033203125,
+    "final_per_task": [
+      0.0634,
+      0.0563,
+      0.061,
+      0.0521,
+      0.0654,
+      0.0612,
+      0.0681,
+      0.2952
+    ],
+    "peak_per_task": [
+      1.0,
+      1.0,
+      0.9993,
+      1.0,
+      0.9998,
+      0.9551,
+      0.9988,
+      0.2952
+    ],
+    "avg_forgetting": 0.9321986607142857,
+    "epochs_to_90": {
+      "0": 4,
+      "1": 6,
+      "2": 36,
+      "3": 18,
+      "4": 8,
+      "5": 28,
+      "6": 12,
+      "7": null
+    },
+    "active_params": 530176,
+    "runtime_sec": 15.83
+  },
+  {
+    "name": "EWC-Transformer",
+    "seed": 1,
+    "final_avg_acc": 0.1399078369140625,
+    "final_per_task": [
+      0.0688,
+      0.0558,
+      0.0406,
+      0.0543,
+      0.0618,
+      0.0635,
+      0.0658,
+      0.7086
+    ],
+    "peak_per_task": [
+      1.0,
+      1.0,
+      0.9998,
+      0.998,
+      0.9998,
+      0.9829,
+      1.0,
+      0.7086
+    ],
+    "avg_forgetting": 0.9385463169642857,
+    "epochs_to_90": {
+      "0": 4,
+      "1": 6,
+      "2": 50,
+      "3": 28,
+      "4": 6,
+      "5": 42,
+      "6": 6,
+      "7": null
+    },
+    "active_params": 530176,
+    "runtime_sec": 32.06
+  },
+  {
+    "name": "SoftMoE-Seq",
+    "seed": 1,
+    "final_avg_acc": 0.173614501953125,
+    "final_per_task": [
+      0.0647,
+      0.0588,
+      0.0345,
+      0.0526,
+      0.0651,
+      0.0646,
+      0.066,
+      0.9825
+    ],
+    "peak_per_task": [
+      1.0,
+      0.9985,
+      0.1497,
+      0.8187,
+      0.9982,
+      0.9951,
+      0.9972,
+      0.9825
+    ],
+    "avg_forgetting": 0.7930036272321429,
+    "epochs_to_90": {
+      "0": 6,
+      "1": 10,
+      "2": null,
+      "3": null,
+      "4": 6,
+      "5": 24,
+      "6": 6,
+      "7": 54
+    },
+    "active_params": 795520,
+    "runtime_sec": 89.04
+  },
+  {
+    "name": "Adapter-Frozen",
+    "seed": 1,
+    "final_avg_acc": 0.30633544921875,
+    "final_per_task": [
+      1.0,
+      0.4056,
+      0.0845,
+      0.1968,
+      0.3125,
+      0.1199,
+      0.2408,
+      0.0906
+    ],
+    "peak_per_task": [
+      1.0,
+      0.4056,
+      0.0845,
+      0.1968,
+      0.3125,
+      0.1199,
+      0.2408,
+      0.0906
+    ],
+    "avg_forgetting": 0.0,
+    "epochs_to_90": {
+      "0": 4,
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null,
+      "6": null,
+      "7": null
+    },
+    "active_params": 759552,
+    "runtime_sec": 38.41
+  },
+  {
+    "name": "Adapter-Frozen-r32",
+    "seed": 1,
+    "final_avg_acc": 0.3155975341796875,
+    "final_per_task": [
+      1.0,
+      0.4308,
+      0.0724,
+      0.226,
+      0.3163,
+      0.121,
+      0.2526,
+      0.1058
+    ],
+    "peak_per_task": [
+      1.0,
+      0.4308,
+      0.0724,
+      0.226,
+      0.3163,
+      0.121,
+      0.2526,
+      0.1058
+    ],
+    "avg_forgetting": 0.0,
+    "epochs_to_90": {
+      "0": 4,
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null,
+      "6": null,
+      "7": null
+    },
+    "active_params": 988928,
+    "runtime_sec": 37.62
+  },
+  {
+    "name": "Independent-8x",
+    "seed": 1,
+    "final_avg_acc": 0.9995880126953125,
+    "final_per_task": [
+      1.0,
+      1.0,
+      0.9989,
+      0.9998,
+      1.0,
+      0.999,
+      1.0,
+      0.999
+    ],
+    "peak_per_task": [
+      1.0,
+      1.0,
+      0.9989,
+      0.9998,
+      1.0,
+      0.999,
+      1.0,
+      0.999
+    ],
+    "avg_forgetting": 0.0,
+    "epochs_to_90": {
+      "0": 4,
+      "1": 4,
+      "2": 56,
+      "3": 32,
+      "4": 4,
+      "5": 26,
+      "6": 4,
+      "7": 32
+    },
+    "active_params": 4241408,
+    "runtime_sec": 9.51
+  },
+  {
+    "name": "DA-CST-NoDream",
+    "seed": 1,
+    "final_avg_acc": 0.9996795654296875,
+    "final_per_task": [
+      1.0,
+      1.0,
+      0.9994,
+      0.9988,
+      1.0,
+      0.9995,
+      0.9999,
+      0.9999
+    ],
+    "peak_per_task": [
+      1.0,
+      1.0,
+      0.9994,
+      0.9988,
+      1.0,
+      0.9995,
+      0.9999,
+      0.9999
+    ],
+    "avg_forgetting": 0.0,
+    "epochs_to_90": {
+      "0": 4,
+      "1": 8,
+      "2": 70,
+      "3": 34,
+      "4": 8,
+      "5": 20,
+      "6": 10,
+      "7": 58
+    },
+    "active_params": 1521158,
+    "core_counts": {
+      "attn_used": 9,
+      "ffn_used": 7,
+      "attn_consolidated": 9,
+      "ffn_consolidated": 7
+    },
+    "dream_log": [
+      {
+        "task": 2,
+        "ep": 14,
+        "provisions": [
+          [
+            "ffn",
+            3,
+            3
+          ]
+        ],
+        "cur_acc": 0.0824
+      },
+      {
+        "task": 2,
+        "ep": 26,
+        "provisions": [
+          [
+            "attn",
+            0,
+            3
+          ]
+        ],
+        "cur_acc": 0.1224
+      },
+      {
+        "task": 2,
+        "ep": 38,
+        "provisions": [
+          [
+            "ffn",
+            0,
+            4
+          ]
+        ],
+        "cur_acc": 0.17
+      },
+      {
+        "task": 2,
+        "ep": 50,
+        "provisions": [
+          [
+            "attn",
+            1,
+            4
+          ]
+        ],
+        "cur_acc": 0.226
+      },
+      {
+        "task": 3,
+        "ep": 28,
+        "provisions": [
+          [
+            "attn",
+            0,
+            5
+          ]
+        ],
+        "cur_acc": 0.4065
+      },
+      {
+        "task": 5,
+        "ep": 14,
+        "provisions": [
+          [
+            "attn",
+            0,
+            6
+          ]
+        ],
+        "cur_acc": 0.1678
+      },
+      {
+        "task": 7,
+        "ep": 14,
+        "provisions": [
+          [
+            "attn",
+            0,
+            7
+          ]
+        ],
+        "cur_acc": 0.1912
+      },
+      {
+        "task": 7,
+        "ep": 26,
+        "provisions": [
+          [
+            "ffn",
+            0,
+            5
+          ]
+        ],
+        "cur_acc": 0.2917
+      },
+      {
+        "task": 7,
+        "ep": 38,
+        "provisions": [
+          [
+            "ffn",
+            3,
+            6
+          ]
+        ],
+        "cur_acc": 0.5258
+      },
+      {
+        "task": 7,
+        "ep": 50,
+        "provisions": [
+          [
+            "attn",
+            1,
+            8
+          ]
+        ],
+        "cur_acc": 0.548
+      }
+    ],
+    "runtime_sec": 47.05
+  },
+  {
+    "name": "DA-CST-NoDedup",
+    "seed": 1,
+    "final_avg_acc": 0.99884033203125,
+    "final_per_task": [
+      1.0,
+      0.9989,
+      0.9957,
+      0.9996,
+      0.9999,
+      0.9988,
+      0.9999,
+      0.9979
+    ],
+    "peak_per_task": [
+      1.0,
+      0.9989,
+      0.9957,
+      0.9996,
+      0.9999,
+      0.9988,
+      0.9999,
+      0.9979
+    ],
+    "avg_forgetting": 0.0,
+    "epochs_to_90": {
+      "0": 4,
+      "1": 10,
+      "2": 64,
+      "3": 10,
+      "4": 6,
+      "5": 44,
+      "6": 8,
+      "7": 46
+    },
+    "active_params": 1386373,
+    "core_counts": {
+      "attn_used": 7,
+      "ffn_used": 8,
+      "attn_consolidated": 7,
+      "ffn_consolidated": 8
+    },
+    "dream_log": [
+      {
+        "task": 1,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 2,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 2,
+        "ep": 14,
+        "provisions": [
+          [
+            "ffn",
+            3,
+            3
+          ]
+        ],
+        "cur_acc": 0.0828
+      },
+      {
+        "task": 2,
+        "ep": 26,
+        "provisions": [
+          [
+            "attn",
+            0,
+            3
+          ]
+        ],
+        "cur_acc": 0.1208
+      },
+      {
+        "task": 2,
+        "ep": 38,
+        "provisions": [
+          [
+            "ffn",
+            2,
+            4
+          ]
+        ],
+        "cur_acc": 0.1754
+      },
+      {
+        "task": 2,
+        "ep": 50,
+        "provisions": [
+          [
+            "attn",
+            1,
+            4
+          ]
+        ],
+        "cur_acc": 0.2115
+      },
+      {
+        "task": 3,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 4,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 5,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 5,
+        "ep": 14,
+        "provisions": [
+          [
+            "attn",
+            0,
+            5
+          ]
+        ],
+        "cur_acc": 0.1974
+      },
+      {
+        "task": 5,
+        "ep": 26,
+        "provisions": [
+          [
+            "ffn",
+            3,
+            5
+          ]
+        ],
+        "cur_acc": 0.2314
+      },
+      {
+        "task": 5,
+        "ep": 38,
+        "provisions": [
+          [
+            "ffn",
+            0,
+            6
+          ]
+        ],
+        "cur_acc": 0.2699
+      },
+      {
+        "task": 6,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 7,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 7,
+        "ep": 12,
+        "scouts": 4,
+        "grown": 0,
+        "pinched": 51,
+        "closed": 0,
+        "mitosis": [],
+        "merges": []
+      },
+      {
+        "task": 7,
+        "ep": 28,
+        "provisions": [
+          [
+            "ffn",
+            3,
+            7
+          ]
+        ],
+        "cur_acc": 0.3044
+      },
+      {
+        "task": 7,
+        "ep": 40,
+        "provisions": [
+          [
+            "attn",
+            0,
+            6
+          ]
+        ],
+        "cur_acc": 0.652
+      }
+    ],
+    "runtime_sec": 49.05
+  },
+  {
+    "name": "DA-CST-Full",
+    "seed": 1,
+    "final_avg_acc": 0.9993743896484375,
+    "final_per_task": [
+      0.9999,
+      0.9974,
+      0.9987,
+      1.0,
+      0.9999,
+      1.0,
+      1.0,
+      0.9991
+    ],
+    "peak_per_task": [
+      0.9999,
+      0.9974,
+      0.9987,
+      1.0,
+      0.9999,
+      1.0,
+      1.0,
+      0.9991
+    ],
+    "avg_forgetting": 0.0,
+    "epochs_to_90": {
+      "0": 4,
+      "1": 10,
+      "2": 52,
+      "3": 18,
+      "4": 10,
+      "5": 6,
+      "6": 14,
+      "7": 90
+    },
+    "active_params": 903016,
+    "core_counts": {
+      "attn_used": 3,
+      "ffn_used": 5,
+      "attn_consolidated": 3,
+      "ffn_consolidated": 5
+    },
+    "dream_log": [
+      {
+        "task": 0,
+        "event": "end_consolidate",
+        "merges": [],
+        "pruned": [
+          [
+            "attn",
+            1
+          ],
+          [
+            "attn",
+            2
+          ],
+          [
+            "ffn",
+            1
+          ],
+          [
+            "ffn",
+            2
+          ]
+        ]
+      },
+      {
+        "task": 1,
+        "event": "bootstrap",
+        "scouts": 8
+      },
+      {
+        "task": 2,
+        "event": "bootstrap",
+        "scouts": 8
+      },
+      {
+        "task": 2,
+        "ep": 14,
+        "provisions": [
+          [
+            "attn",
+            0,
+            1
+          ]
+        ],
+        "cur_acc": 0.0836
+      },
+      {
+        "task": 2,
+        "ep": 26,
+        "provisions": [
+          [
+            "ffn",
+            0,
+            1
+          ]
+        ],
+        "cur_acc": 0.156
+      },
+      {
+        "task": 2,
+        "ep": 38,
+        "provisions": [
+          [
+            "attn",
+            1,
+            2
+          ]
+        ],
+        "cur_acc": 0.2041
+      },
+      {
+        "task": 2,
+        "ep": 50,
+        "provisions": [
+          [
+            "ffn",
+            3,
+            2
+          ]
+        ],
+        "cur_acc": 0.8976
+      },
+      {
+        "task": 3,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 4,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 5,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 6,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 7,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 7,
+        "ep": 28,
+        "provisions": [
+          [
+            "attn",
+            0,
+            3
+          ]
+        ],
+        "cur_acc": 0.5117
+      },
+      {
+        "task": 7,
+        "ep": 40,
+        "provisions": [
+          [
+            "ffn",
+            0,
+            3
+          ]
+        ],
+        "cur_acc": 0.5225
+      },
+      {
+        "task": 7,
+        "ep": 52,
+        "provisions": [
+          [
+            "attn",
+            1,
+            4
+          ]
+        ],
+        "cur_acc": 0.5242
+      },
+      {
+        "task": 7,
+        "ep": 64,
+        "provisions": [
+          [
+            "ffn",
+            3,
+            4
+          ]
+        ],
+        "cur_acc": 0.5269
+      },
+      {
+        "task": 7,
+        "event": "end_consolidate",
+        "merges": [],
+        "pruned": [
+          [
+            "attn",
+            3
+          ],
+          [
+            "attn",
+            4
+          ]
+        ]
+      }
+    ],
+    "runtime_sec": 43.85
+  },
+  {
+    "name": "Standard-Seq",
+    "seed": 2,
+    "final_avg_acc": 0.1613311767578125,
+    "final_per_task": [
+      0.0668,
+      0.053,
+      0.0328,
+      0.0559,
+      0.0654,
+      0.0635,
+      0.0626,
+      0.8906
+    ],
+    "peak_per_task": [
+      1.0,
+      0.999,
+      0.9996,
+      1.0,
+      0.9991,
+      0.9994,
+      0.9984,
+      0.8906
+    ],
+    "avg_forgetting": 0.9422258649553571,
+    "epochs_to_90": {
+      "0": 4,
+      "1": 8,
+      "2": 30,
+      "3": 14,
+      "4": 12,
+      "5": 36,
+      "6": 10,
+      "7": null
+    },
+    "active_params": 530176,
+    "runtime_sec": 12.85
+  },
+  {
+    "name": "EWC-Transformer",
+    "seed": 2,
+    "final_avg_acc": 0.13153076171875,
+    "final_per_task": [
+      0.0668,
+      0.0555,
+      0.0554,
+      0.0574,
+      0.0629,
+      0.0646,
+      0.067,
+      0.6227
+    ],
+    "peak_per_task": [
+      1.0,
+      1.0,
+      1.0,
+      0.9999,
+      0.9995,
+      0.999,
+      0.9985,
+      0.6227
+    ],
+    "avg_forgetting": 0.9381975446428571,
+    "epochs_to_90": {
+      "0": 4,
+      "1": 8,
+      "2": 30,
+      "3": 10,
+      "4": 12,
+      "5": 22,
+      "6": 14,
+      "7": null
+    },
+    "active_params": 530176,
+    "runtime_sec": 22.33
+  },
+  {
+    "name": "SoftMoE-Seq",
+    "seed": 2,
+    "final_avg_acc": 0.172454833984375,
+    "final_per_task": [
+      0.0682,
+      0.053,
+      0.0321,
+      0.054,
+      0.0635,
+      0.0645,
+      0.0629,
+      0.9816
+    ],
+    "peak_per_task": [
+      1.0,
+      0.9999,
+      0.2211,
+      0.3636,
+      0.9993,
+      0.9991,
+      0.9994,
+      0.9816
+    ],
+    "avg_forgetting": 0.7406180245535714,
+    "epochs_to_90": {
+      "0": 6,
+      "1": 8,
+      "2": null,
+      "3": null,
+      "4": 4,
+      "5": 10,
+      "6": 4,
+      "7": 50
+    },
+    "active_params": 795520,
+    "runtime_sec": 79.96
+  },
+  {
+    "name": "Adapter-Frozen",
+    "seed": 2,
+    "final_avg_acc": 0.295562744140625,
+    "final_per_task": [
+      1.0,
+      0.366,
+      0.0745,
+      0.1901,
+      0.2697,
+      0.1201,
+      0.2539,
+      0.0903
+    ],
+    "peak_per_task": [
+      1.0,
+      0.366,
+      0.0745,
+      0.1901,
+      0.2697,
+      0.1201,
+      0.2539,
+      0.0903
+    ],
+    "avg_forgetting": 0.0,
+    "epochs_to_90": {
+      "0": 4,
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null,
+      "6": null,
+      "7": null
+    },
+    "active_params": 759552,
+    "runtime_sec": 37.78
+  },
+  {
+    "name": "Adapter-Frozen-r32",
+    "seed": 2,
+    "final_avg_acc": 0.305084228515625,
+    "final_per_task": [
+      1.0,
+      0.3854,
+      0.0815,
+      0.218,
+      0.2832,
+      0.119,
+      0.2617,
+      0.0918
+    ],
+    "peak_per_task": [
+      1.0,
+      0.3854,
+      0.0815,
+      0.218,
+      0.2832,
+      0.119,
+      0.2617,
+      0.0918
+    ],
+    "avg_forgetting": 0.0,
+    "epochs_to_90": {
+      "0": 4,
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null,
+      "6": null,
+      "7": null
+    },
+    "active_params": 988928,
+    "runtime_sec": 38.06
+  },
+  {
+    "name": "Independent-8x",
+    "seed": 2,
+    "final_avg_acc": 0.9995880126953125,
+    "final_per_task": [
+      1.0,
+      1.0,
+      0.9985,
+      0.9995,
+      1.0,
+      0.9988,
+      1.0,
+      0.9999
+    ],
+    "peak_per_task": [
+      1.0,
+      1.0,
+      0.9985,
+      0.9995,
+      1.0,
+      0.9988,
+      1.0,
+      0.9999
+    ],
+    "avg_forgetting": 0.0,
+    "epochs_to_90": {
+      "0": 4,
+      "1": 4,
+      "2": 18,
+      "3": 34,
+      "4": 4,
+      "5": 58,
+      "6": 4,
+      "7": 56
+    },
+    "active_params": 4241408,
+    "runtime_sec": 10.85
+  },
+  {
+    "name": "DA-CST-NoDream",
+    "seed": 2,
+    "final_avg_acc": 0.9994354248046875,
+    "final_per_task": [
+      1.0,
+      0.999,
+      0.9983,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.9982
+    ],
+    "peak_per_task": [
+      1.0,
+      0.999,
+      0.9983,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.9982
+    ],
+    "avg_forgetting": 0.0,
+    "epochs_to_90": {
+      "0": 4,
+      "1": 12,
+      "2": 94,
+      "3": 38,
+      "4": 8,
+      "5": 24,
+      "6": 10,
+      "7": 68
+    },
+    "active_params": 1521158,
+    "core_counts": {
+      "attn_used": 9,
+      "ffn_used": 7,
+      "attn_consolidated": 9,
+      "ffn_consolidated": 7
+    },
+    "dream_log": [
+      {
+        "task": 2,
+        "ep": 14,
+        "provisions": [
+          [
+            "ffn",
+            3,
+            3
+          ]
+        ],
+        "cur_acc": 0.0763
+      },
+      {
+        "task": 2,
+        "ep": 26,
+        "provisions": [
+          [
+            "ffn",
+            2,
+            4
+          ]
+        ],
+        "cur_acc": 0.0819
+      },
+      {
+        "task": 2,
+        "ep": 38,
+        "provisions": [
+          [
+            "attn",
+            0,
+            3
+          ]
+        ],
+        "cur_acc": 0.0975
+      },
+      {
+        "task": 2,
+        "ep": 50,
+        "provisions": [
+          [
+            "attn",
+            1,
+            4
+          ]
+        ],
+        "cur_acc": 0.1648
+      },
+      {
+        "task": 3,
+        "ep": 28,
+        "provisions": [
+          [
+            "attn",
+            0,
+            5
+          ]
+        ],
+        "cur_acc": 0.3253
+      },
+      {
+        "task": 5,
+        "ep": 14,
+        "provisions": [
+          [
+            "attn",
+            0,
+            6
+          ]
+        ],
+        "cur_acc": 0.1597
+      },
+      {
+        "task": 7,
+        "ep": 14,
+        "provisions": [
+          [
+            "ffn",
+            0,
+            5
+          ]
+        ],
+        "cur_acc": 0.1582
+      },
+      {
+        "task": 7,
+        "ep": 26,
+        "provisions": [
+          [
+            "ffn",
+            3,
+            6
+          ]
+        ],
+        "cur_acc": 0.1711
+      },
+      {
+        "task": 7,
+        "ep": 38,
+        "provisions": [
+          [
+            "attn",
+            0,
+            7
+          ]
+        ],
+        "cur_acc": 0.1807
+      },
+      {
+        "task": 7,
+        "ep": 50,
+        "provisions": [
+          [
+            "attn",
+            1,
+            8
+          ]
+        ],
+        "cur_acc": 0.4484
+      }
+    ],
+    "runtime_sec": 59.03
+  },
+  {
+    "name": "DA-CST-NoDedup",
+    "seed": 2,
+    "final_avg_acc": 0.9990081787109375,
+    "final_per_task": [
+      1.0,
+      0.9994,
+      0.9978,
+      0.9999,
+      0.9999,
+      0.9999,
+      1.0,
+      0.9952
+    ],
+    "peak_per_task": [
+      1.0,
+      0.9994,
+      0.9978,
+      0.9999,
+      0.9999,
+      0.9999,
+      1.0,
+      0.9952
+    ],
+    "avg_forgetting": 0.0,
+    "epochs_to_90": {
+      "0": 4,
+      "1": 8,
+      "2": 64,
+      "3": 28,
+      "4": 6,
+      "5": 54,
+      "6": 8,
+      "7": 62
+    },
+    "active_params": 1708143,
+    "core_counts": {
+      "attn_used": 10,
+      "ffn_used": 10,
+      "attn_consolidated": 10,
+      "ffn_consolidated": 10
+    },
+    "dream_log": [
+      {
+        "task": 1,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 2,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 2,
+        "ep": 14,
+        "provisions": [
+          [
+            "ffn",
+            3,
+            3
+          ]
+        ],
+        "cur_acc": 0.0881
+      },
+      {
+        "task": 2,
+        "ep": 26,
+        "provisions": [
+          [
+            "attn",
+            0,
+            3
+          ]
+        ],
+        "cur_acc": 0.1351
+      },
+      {
+        "task": 2,
+        "ep": 38,
+        "provisions": [
+          [
+            "ffn",
+            2,
+            4
+          ]
+        ],
+        "cur_acc": 0.1975
+      },
+      {
+        "task": 2,
+        "ep": 50,
+        "provisions": [
+          [
+            "attn",
+            1,
+            4
+          ]
+        ],
+        "cur_acc": 0.2339
+      },
+      {
+        "task": 3,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 3,
+        "ep": 12,
+        "scouts": 4,
+        "grown": 0,
+        "pinched": 60,
+        "closed": 0,
+        "mitosis": [],
+        "merges": []
+      },
+      {
+        "task": 3,
+        "ep": 14,
+        "provisions": [
+          [
+            "ffn",
+            3,
+            5
+          ]
+        ],
+        "cur_acc": 0.2162
+      },
+      {
+        "task": 3,
+        "ep": 26,
+        "provisions": [
+          [
+            "attn",
+            0,
+            5
+          ]
+        ],
+        "cur_acc": 0.6299
+      },
+      {
+        "task": 4,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 5,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 5,
+        "ep": 14,
+        "provisions": [
+          [
+            "attn",
+            0,
+            6
+          ]
+        ],
+        "cur_acc": 0.2131
+      },
+      {
+        "task": 5,
+        "ep": 26,
+        "provisions": [
+          [
+            "ffn",
+            3,
+            6
+          ]
+        ],
+        "cur_acc": 0.2448
+      },
+      {
+        "task": 5,
+        "ep": 38,
+        "provisions": [
+          [
+            "ffn",
+            2,
+            7
+          ]
+        ],
+        "cur_acc": 0.2488
+      },
+      {
+        "task": 5,
+        "ep": 50,
+        "provisions": [
+          [
+            "attn",
+            1,
+            7
+          ]
+        ],
+        "cur_acc": 0.5774
+      },
+      {
+        "task": 6,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 7,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 7,
+        "ep": 14,
+        "provisions": [
+          [
+            "ffn",
+            3,
+            8
+          ]
+        ],
+        "cur_acc": 0.1667
+      },
+      {
+        "task": 7,
+        "ep": 26,
+        "provisions": [
+          [
+            "ffn",
+            2,
+            9
+          ]
+        ],
+        "cur_acc": 0.1775
+      },
+      {
+        "task": 7,
+        "ep": 38,
+        "provisions": [
+          [
+            "attn",
+            1,
+            8
+          ]
+        ],
+        "cur_acc": 0.1732
+      },
+      {
+        "task": 7,
+        "ep": 50,
+        "provisions": [
+          [
+            "attn",
+            0,
+            9
+          ]
+        ],
+        "cur_acc": 0.2268
+      }
+    ],
+    "runtime_sec": 58.32
+  },
+  {
+    "name": "DA-CST-Full",
+    "seed": 2,
+    "final_avg_acc": 0.9980926513671875,
+    "final_per_task": [
+      0.9999,
+      0.9978,
+      0.9994,
+      1.0,
+      0.9994,
+      1.0,
+      1.0,
+      0.9883
+    ],
+    "peak_per_task": [
+      0.9999,
+      0.9978,
+      0.9994,
+      1.0,
+      0.9994,
+      1.0,
+      1.0,
+      0.9883
+    ],
+    "avg_forgetting": 0.0,
+    "epochs_to_90": {
+      "0": 4,
+      "1": 8,
+      "2": 68,
+      "3": 14,
+      "4": 8,
+      "5": 4,
+      "6": 8,
+      "7": 68
+    },
+    "active_params": 836965,
+    "core_counts": {
+      "attn_used": 4,
+      "ffn_used": 3,
+      "attn_consolidated": 4,
+      "ffn_consolidated": 3
+    },
+    "dream_log": [
+      {
+        "task": 0,
+        "event": "end_consolidate",
+        "merges": [],
+        "pruned": [
+          [
+            "attn",
+            1
+          ],
+          [
+            "attn",
+            2
+          ],
+          [
+            "ffn",
+            1
+          ],
+          [
+            "ffn",
+            2
+          ]
+        ]
+      },
+      {
+        "task": 1,
+        "event": "bootstrap",
+        "scouts": 8
+      },
+      {
+        "task": 2,
+        "event": "bootstrap",
+        "scouts": 8
+      },
+      {
+        "task": 2,
+        "ep": 14,
+        "provisions": [
+          [
+            "ffn",
+            3,
+            1
+          ]
+        ],
+        "cur_acc": 0.0929
+      },
+      {
+        "task": 2,
+        "ep": 26,
+        "provisions": [
+          [
+            "attn",
+            0,
+            1
+          ]
+        ],
+        "cur_acc": 0.1304
+      },
+      {
+        "task": 2,
+        "ep": 38,
+        "provisions": [
+          [
+            "attn",
+            1,
+            2
+          ]
+        ],
+        "cur_acc": 0.1624
+      },
+      {
+        "task": 2,
+        "ep": 50,
+        "provisions": [
+          [
+            "ffn",
+            0,
+            2
+          ]
+        ],
+        "cur_acc": 0.209
+      },
+      {
+        "task": 3,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 4,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 5,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 6,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 7,
+        "event": "bootstrap",
+        "scouts": 16
+      },
+      {
+        "task": 7,
+        "ep": 28,
+        "provisions": [
+          [
+            "attn",
+            0,
+            3
+          ]
+        ],
+        "cur_acc": 0.2913
+      },
+      {
+        "task": 7,
+        "ep": 40,
+        "provisions": [
+          [
+            "ffn",
+            0,
+            1
+          ]
+        ],
+        "cur_acc": 0.5282
+      },
+      {
+        "task": 7,
+        "ep": 52,
+        "provisions": [
+          [
+            "attn",
+            1,
+            4
+          ]
+        ],
+        "cur_acc": 0.5365
+      },
+      {
+        "task": 7,
+        "ep": 64,
+        "provisions": [
+          [
+            "ffn",
+            3,
+            3
+          ]
+        ],
+        "cur_acc": 0.826
+      },
+      {
+        "task": 7,
+        "event": "end_consolidate",
+        "merges": [],
+        "pruned": [
+          [
+            "attn",
+            3
+          ],
+          [
+            "ffn",
+            3
+          ]
+        ]
+      }
+    ],
+    "runtime_sec": 36.1
+  }
+]

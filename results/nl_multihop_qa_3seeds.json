@@ -1,0 +1,254 @@
+[
+  {
+    "trainable_params": 2379264,
+    "eval": {
+      "per_k": {
+        "4": 0.6188,
+        "8": 0.2719,
+        "12": 0.1938,
+        "16": 0.175,
+        "20": 0.1844
+      },
+      "mean": 0.2888
+    },
+    "runtime_s": 110.0,
+    "name": "DistilGPT2-LoRA-r32-6L",
+    "seed": 0,
+    "wt2_ppl_after": 66.552
+  },
+  {
+    "trainable_params": 42528768,
+    "eval": {
+      "per_k": {
+        "4": 0.7656,
+        "8": 0.3219,
+        "12": 0.2344,
+        "16": 0.1875,
+        "20": 0.1938
+      },
+      "mean": 0.3406
+    },
+    "runtime_s": 122.6,
+    "name": "DistilGPT2-FullFT-6L",
+    "seed": 0,
+    "wt2_ppl_after": 103211.558
+  },
+  {
+    "trainable_params": 2397720,
+    "eval": {
+      "per_k": {
+        "4": 0.9938,
+        "8": 0.6531,
+        "12": 0.3344,
+        "16": 0.2188,
+        "20": 0.1969
+      },
+      "mean": 0.4794
+    },
+    "runtime_s": 183.6,
+    "name": "CST-DepthExt-12L-LoRA-r16",
+    "seed": 0,
+    "wt2_ppl_after": 66.559
+  },
+  {
+    "trainable_params": 2268708,
+    "eval": {
+      "per_k": {
+        "4": 0.9844,
+        "8": 0.6344,
+        "12": 0.3375,
+        "16": 0.2125,
+        "20": 0.1812
+      },
+      "mean": 0.47
+    },
+    "runtime_s": 247.8,
+    "name": "CST-DepthExt-18L-LoRA-r10",
+    "seed": 0,
+    "wt2_ppl_after": 66.559
+  },
+  {
+    "trainable_params": 2397720,
+    "eval": {
+      "per_k": {
+        "4": 0.2781,
+        "8": 0.2,
+        "12": 0.2344,
+        "16": 0.2094,
+        "20": 0.1562
+      },
+      "mean": 0.2156
+    },
+    "runtime_s": 178.7,
+    "name": "CST-DepthExt-12L-RandomCore",
+    "seed": 0
+  },
+  {
+    "trainable_params": 2379264,
+    "eval": {
+      "per_k": {
+        "4": 0.7312,
+        "8": 0.2625,
+        "12": 0.2156,
+        "16": 0.1812,
+        "20": 0.175
+      },
+      "mean": 0.3131
+    },
+    "runtime_s": 108.2,
+    "name": "DistilGPT2-LoRA-r32-6L",
+    "seed": 1,
+    "wt2_ppl_after": 66.552
+  },
+  {
+    "trainable_params": 42528768,
+    "eval": {
+      "per_k": {
+        "4": 0.8313,
+        "8": 0.2969,
+        "12": 0.2188,
+        "16": 0.1906,
+        "20": 0.2156
+      },
+      "mean": 0.3506
+    },
+    "runtime_s": 121.9,
+    "name": "DistilGPT2-FullFT-6L",
+    "seed": 1,
+    "wt2_ppl_after": 8929.292
+  },
+  {
+    "trainable_params": 2397720,
+    "eval": {
+      "per_k": {
+        "4": 0.95,
+        "8": 0.5219,
+        "12": 0.3219,
+        "16": 0.2062,
+        "20": 0.2
+      },
+      "mean": 0.44
+    },
+    "runtime_s": 179.7,
+    "name": "CST-DepthExt-12L-LoRA-r16",
+    "seed": 1,
+    "wt2_ppl_after": 66.559
+  },
+  {
+    "trainable_params": 2268708,
+    "eval": {
+      "per_k": {
+        "4": 0.9875,
+        "8": 0.6781,
+        "12": 0.3781,
+        "16": 0.2437,
+        "20": 0.1812
+      },
+      "mean": 0.4937
+    },
+    "runtime_s": 244.6,
+    "name": "CST-DepthExt-18L-LoRA-r10",
+    "seed": 1,
+    "wt2_ppl_after": 66.559
+  },
+  {
+    "trainable_params": 2397720,
+    "eval": {
+      "per_k": {
+        "4": 0.2375,
+        "8": 0.2094,
+        "12": 0.2219,
+        "16": 0.1469,
+        "20": 0.1875
+      },
+      "mean": 0.2006
+    },
+    "runtime_s": 179.0,
+    "name": "CST-DepthExt-12L-RandomCore",
+    "seed": 1
+  },
+  {
+    "trainable_params": 2379264,
+    "eval": {
+      "per_k": {
+        "4": 0.8125,
+        "8": 0.2906,
+        "12": 0.2188,
+        "16": 0.1875,
+        "20": 0.1812
+      },
+      "mean": 0.3381
+    },
+    "runtime_s": 108.1,
+    "name": "DistilGPT2-LoRA-r32-6L",
+    "seed": 2,
+    "wt2_ppl_after": 66.552
+  },
+  {
+    "trainable_params": 42528768,
+    "eval": {
+      "per_k": {
+        "4": 0.6875,
+        "8": 0.2906,
+        "12": 0.2156,
+        "16": 0.175,
+        "20": 0.2094
+      },
+      "mean": 0.3156
+    },
+    "runtime_s": 121.6,
+    "name": "DistilGPT2-FullFT-6L",
+    "seed": 2,
+    "wt2_ppl_after": 28444.123
+  },
+  {
+    "trainable_params": 2397720,
+    "eval": {
+      "per_k": {
+        "4": 0.9938,
+        "8": 0.6219,
+        "12": 0.2969,
+        "16": 0.1969,
+        "20": 0.2281
+      },
+      "mean": 0.4675
+    },
+    "runtime_s": 178.7,
+    "name": "CST-DepthExt-12L-LoRA-r16",
+    "seed": 2,
+    "wt2_ppl_after": 66.559
+  },
+  {
+    "trainable_params": 2268708,
+    "eval": {
+      "per_k": {
+        "4": 0.9938,
+        "8": 0.5938,
+        "12": 0.2625,
+        "16": 0.1938,
+        "20": 0.2062
+      },
+      "mean": 0.45
+    },
+    "runtime_s": 244.5,
+    "name": "CST-DepthExt-18L-LoRA-r10",
+    "seed": 2,
+    "wt2_ppl_after": 66.559
+  },
+  {
+    "trainable_params": 2397720,
+    "eval": {
+      "per_k": {
+        "4": 0.2531,
+        "8": 0.2,
+        "12": 0.1688,
+        "16": 0.2188,
+        "20": 0.225
+      },
+      "mean": 0.2131
+    },
+    "runtime_s": 179.3,
+    "name": "CST-DepthExt-12L-RandomCore",
+    "seed": 2
+  }
+]

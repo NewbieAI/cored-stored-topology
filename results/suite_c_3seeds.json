@@ -1,0 +1,158 @@
+[
+  {
+    "name": "Standard-4L",
+    "seed": 0,
+    "best_val_acc": 0.9967,
+    "final_val_acc": 0.9967,
+    "active_params": 530176,
+    "runtime_sec": 7.4,
+    "mitosis_splits": 0,
+    "merges": 0
+  },
+  {
+    "name": "Standard-4L",
+    "seed": 1,
+    "best_val_acc": 0.9971,
+    "final_val_acc": 0.9968,
+    "active_params": 530176,
+    "runtime_sec": 5.77,
+    "mitosis_splits": 0,
+    "merges": 0
+  },
+  {
+    "name": "Standard-4L",
+    "seed": 2,
+    "best_val_acc": 0.9987,
+    "final_val_acc": 0.9987,
+    "active_params": 530176,
+    "runtime_sec": 5.71,
+    "mitosis_splits": 0,
+    "merges": 0
+  },
+  {
+    "name": "Looped-1x4",
+    "seed": 0,
+    "best_val_acc": 0.9316,
+    "final_val_acc": 0.9299,
+    "active_params": 133248,
+    "runtime_sec": 6.35,
+    "mitosis_splits": 0,
+    "merges": 0
+  },
+  {
+    "name": "Looped-1x4",
+    "seed": 1,
+    "best_val_acc": 0.7017,
+    "final_val_acc": 0.7017,
+    "active_params": 133248,
+    "runtime_sec": 6.52,
+    "mitosis_splits": 0,
+    "merges": 0
+  },
+  {
+    "name": "Looped-1x4",
+    "seed": 2,
+    "best_val_acc": 0.9951,
+    "final_val_acc": 0.9948,
+    "active_params": 133248,
+    "runtime_sec": 6.27,
+    "mitosis_splits": 0,
+    "merges": 0
+  },
+  {
+    "name": "DA-CST-SharedStart",
+    "seed": 0,
+    "best_val_acc": 0.9487,
+    "final_val_acc": 0.9487,
+    "active_params": 600891,
+    "runtime_sec": 12.06,
+    "mitosis_splits": 5,
+    "merges": 0,
+    "core_counts": {
+      "attn_used": 5,
+      "ffn_used": 4,
+      "attn_consolidated": 0,
+      "ffn_consolidated": 0
+    }
+  },
+  {
+    "name": "DA-CST-SharedStart",
+    "seed": 1,
+    "best_val_acc": 0.9855,
+    "final_val_acc": 0.9855,
+    "active_params": 265240,
+    "runtime_sec": 7.68,
+    "mitosis_splits": 0,
+    "merges": 0,
+    "core_counts": {
+      "attn_used": 2,
+      "ffn_used": 2,
+      "attn_consolidated": 0,
+      "ffn_consolidated": 0
+    }
+  },
+  {
+    "name": "DA-CST-SharedStart",
+    "seed": 2,
+    "best_val_acc": 0.9988,
+    "final_val_acc": 0.9987,
+    "active_params": 265240,
+    "runtime_sec": 7.55,
+    "mitosis_splits": 0,
+    "merges": 0,
+    "core_counts": {
+      "attn_used": 2,
+      "ffn_used": 2,
+      "attn_consolidated": 0,
+      "ffn_consolidated": 0
+    }
+  },
+  {
+    "name": "DA-CST-DiagStart",
+    "seed": 0,
+    "best_val_acc": 0.9987,
+    "final_val_acc": 0.9987,
+    "active_params": 664362,
+    "runtime_sec": 11.36,
+    "mitosis_splits": 2,
+    "merges": 0,
+    "core_counts": {
+      "attn_used": 6,
+      "ffn_used": 4,
+      "attn_consolidated": 0,
+      "ffn_consolidated": 0
+    }
+  },
+  {
+    "name": "DA-CST-DiagStart",
+    "seed": 1,
+    "best_val_acc": 0.9996,
+    "final_val_acc": 0.9996,
+    "active_params": 669771,
+    "runtime_sec": 14.62,
+    "mitosis_splits": 3,
+    "merges": 1,
+    "core_counts": {
+      "attn_used": 6,
+      "ffn_used": 4,
+      "attn_consolidated": 0,
+      "ffn_consolidated": 0
+    }
+  },
+  {
+    "name": "DA-CST-DiagStart",
+    "seed": 2,
+    "best_val_acc": 0.9969,
+    "final_val_acc": 0.9968,
+    "active_params": 670542,
+    "runtime_sec": 15.43,
+    "mitosis_splits": 3,
+    "merges": 1,
+    "core_counts": {
+      "attn_used": 6,
+      "ffn_used": 4,
+      "attn_consolidated": 0,
+      "ffn_consolidated": 0
+    }
+  }
+]

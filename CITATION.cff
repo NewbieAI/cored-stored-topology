@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "Cored Stored Topology: Decoupling Atomic Transformer Primitives from Mutable Cross-Depth Execution Graphs"
+message: "If you use this software, architecture, or empirical benchmarks in your work, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Tian
+    given-names: Mingzhi
+version: "1.0.0-preprint"
+date-released: "2026-12-03"
+license: Apache-2.0
+repository-code: "https://github.com/NewbieAI/cored-stored-topology"
+url: "https://github.com/NewbieAI/cored-stored-topology"
+keywords:
+  - transformers
+  - continual-learning
+  - parameter-efficient-fine-tuning
+  - model-compression
+  - looped-transformers
+  - cored-stored-topology
+  - calling-convention-pipes
+  - depth-extension
+  - core-folding
+abstract: >-
+  Cored Stored Topology (CST) decouples a compact, depth-agnostic Core of atomic
+  attention and feed-forward primitives from lightweight, mutable Stored Topologies
+  with algebraically fused calling-convention pipes. Enables zero-forgetting continual
+  learning, bit-exact lossless conversion of pretrained LLMs (GPT-2, DistilGPT-2,
+  Qwen2.5-1.5B), post-hoc 50%--75% Core Folding, and zero-weight latent depth extension.

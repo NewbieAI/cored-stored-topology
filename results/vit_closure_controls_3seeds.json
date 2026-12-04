@@ -1,0 +1,290 @@
+[
+  {
+    "name": "LoRA-Frozen-ViT-r2",
+    "seed": 0,
+    "til_avg_acc": 0.6812,
+    "til_per_task": [
+      0.724,
+      0.628,
+      0.62,
+      0.644,
+      0.69,
+      0.695,
+      0.679,
+      0.712,
+      0.686,
+      0.734
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.2341,
+    "task_route_acc": 0.2598,
+    "params": 2072740,
+    "runtime": 63.9
+  },
+  {
+    "name": "LoRA-Frozen-ViT-r4",
+    "seed": 0,
+    "til_avg_acc": 0.6909,
+    "til_per_task": [
+      0.724,
+      0.635,
+      0.64,
+      0.671,
+      0.71,
+      0.69,
+      0.68,
+      0.721,
+      0.697,
+      0.741
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.2345,
+    "task_route_acc": 0.2634,
+    "params": 2321572,
+    "runtime": 63.0
+  },
+  {
+    "name": "CST-ViT-Fused-r4-WarmupSparse",
+    "seed": 0,
+    "til_avg_acc": 0.6878,
+    "til_per_task": [
+      0.711,
+      0.612,
+      0.642,
+      0.653,
+      0.699,
+      0.712,
+      0.678,
+      0.717,
+      0.707,
+      0.747
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.2434,
+    "task_route_acc": 0.2696,
+    "params": 1978384,
+    "core_counts": {
+      "attn_heads": 18,
+      "ffn_slices": 18
+    },
+    "runtime": 226.5
+  },
+  {
+    "name": "CST-ViT-Shared-r8-WarmupSparse",
+    "seed": 0,
+    "til_avg_acc": 0.6922,
+    "til_per_task": [
+      0.711,
+      0.613,
+      0.662,
+      0.67,
+      0.707,
+      0.71,
+      0.694,
+      0.714,
+      0.703,
+      0.738
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.2283,
+    "task_route_acc": 0.2559,
+    "params": 1314832,
+    "core_counts": {
+      "attn_heads": 18,
+      "ffn_slices": 18
+    },
+    "runtime": 177.0
+  },
+  {
+    "name": "LoRA-Frozen-ViT-r2",
+    "seed": 1,
+    "til_avg_acc": 0.6849,
+    "til_per_task": [
+      0.712,
+      0.619,
+      0.656,
+      0.672,
+      0.697,
+      0.692,
+      0.69,
+      0.704,
+      0.666,
+      0.741
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.2314,
+    "task_route_acc": 0.2609,
+    "params": 2072740,
+    "runtime": 64.2
+  },
+  {
+    "name": "LoRA-Frozen-ViT-r4",
+    "seed": 1,
+    "til_avg_acc": 0.6885,
+    "til_per_task": [
+      0.712,
+      0.623,
+      0.655,
+      0.658,
+      0.702,
+      0.712,
+      0.695,
+      0.711,
+      0.683,
+      0.734
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.2325,
+    "task_route_acc": 0.2596,
+    "params": 2321572,
+    "runtime": 64.8
+  },
+  {
+    "name": "CST-ViT-Fused-r4-WarmupSparse",
+    "seed": 1,
+    "til_avg_acc": 0.7006,
+    "til_per_task": [
+      0.732,
+      0.648,
+      0.64,
+      0.678,
+      0.709,
+      0.708,
+      0.687,
+      0.721,
+      0.722,
+      0.761
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.2437,
+    "task_route_acc": 0.2704,
+    "params": 1978384,
+    "core_counts": {
+      "attn_heads": 18,
+      "ffn_slices": 18
+    },
+    "runtime": 227.0
+  },
+  {
+    "name": "CST-ViT-Shared-r8-WarmupSparse",
+    "seed": 1,
+    "til_avg_acc": 0.694,
+    "til_per_task": [
+      0.732,
+      0.621,
+      0.652,
+      0.654,
+      0.711,
+      0.693,
+      0.703,
+      0.705,
+      0.7,
+      0.769
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.2349,
+    "task_route_acc": 0.2612,
+    "params": 1314832,
+    "core_counts": {
+      "attn_heads": 18,
+      "ffn_slices": 18
+    },
+    "runtime": 175.9
+  },
+  {
+    "name": "LoRA-Frozen-ViT-r2",
+    "seed": 2,
+    "til_avg_acc": 0.6953,
+    "til_per_task": [
+      0.708,
+      0.634,
+      0.65,
+      0.663,
+      0.709,
+      0.704,
+      0.692,
+      0.728,
+      0.703,
+      0.762
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.234,
+    "task_route_acc": 0.2597,
+    "params": 2072740,
+    "runtime": 63.9
+  },
+  {
+    "name": "LoRA-Frozen-ViT-r4",
+    "seed": 2,
+    "til_avg_acc": 0.7028,
+    "til_per_task": [
+      0.708,
+      0.641,
+      0.659,
+      0.686,
+      0.713,
+      0.704,
+      0.694,
+      0.735,
+      0.72,
+      0.768
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.2326,
+    "task_route_acc": 0.2581,
+    "params": 2321572,
+    "runtime": 63.6
+  },
+  {
+    "name": "CST-ViT-Fused-r4-WarmupSparse",
+    "seed": 2,
+    "til_avg_acc": 0.7091,
+    "til_per_task": [
+      0.732,
+      0.655,
+      0.672,
+      0.688,
+      0.729,
+      0.72,
+      0.704,
+      0.739,
+      0.7,
+      0.752
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.2404,
+    "task_route_acc": 0.2657,
+    "params": 1978384,
+    "core_counts": {
+      "attn_heads": 18,
+      "ffn_slices": 18
+    },
+    "runtime": 227.1
+  },
+  {
+    "name": "CST-ViT-Shared-r8-WarmupSparse",
+    "seed": 2,
+    "til_avg_acc": 0.6951,
+    "til_per_task": [
+      0.732,
+      0.649,
+      0.646,
+      0.68,
+      0.719,
+      0.676,
+      0.689,
+      0.71,
+      0.699,
+      0.751
+    ],
+    "forgetting": 0.0,
+    "cil_100way_acc": 0.2385,
+    "task_route_acc": 0.2625,
+    "params": 1314832,
+    "core_counts": {
+      "attn_heads": 18,
+      "ffn_slices": 18
+    },
+    "runtime": 177.1
+  }
+]

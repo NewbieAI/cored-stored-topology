@@ -1,0 +1,683 @@
+[
+  {
+    "name": "TaskCond-Standard",
+    "avg_acc": 0.1824,
+    "forgetting": 0.9262,
+    "per_task": [
+      0.0692,
+      0.0544,
+      0.0566,
+      0.0588,
+      0.0588,
+      0.0726,
+      0.0902,
+      0.9988
+    ],
+    "ep90": {
+      "0": 4,
+      "1": 6,
+      "2": 52,
+      "3": 12,
+      "4": 6,
+      "5": 22,
+      "6": 4,
+      "7": 34
+    },
+    "params": 530176,
+    "t": 12.0
+  },
+  {
+    "name": "TaskCond-EWC",
+    "avg_acc": 0.1821,
+    "forgetting": 0.9341,
+    "per_task": [
+      0.0687,
+      0.0437,
+      0.0509,
+      0.0271,
+      0.0745,
+      0.0692,
+      0.1257,
+      0.9972
+    ],
+    "ep90": {
+      "0": 4,
+      "1": 6,
+      "2": 50,
+      "3": 14,
+      "4": 4,
+      "5": 10,
+      "6": 4,
+      "7": 30
+    },
+    "params": 530176,
+    "t": 15.2
+  },
+  {
+    "name": "LoRA-Frozen-r8",
+    "avg_acc": 0.587,
+    "forgetting": 0.0,
+    "per_task": [
+      1.0,
+      0.9999,
+      0.0858,
+      0.3381,
+      1.0,
+      0.1815,
+      0.9955,
+      0.0951
+    ],
+    "ep90": {
+      "0": 4,
+      "1": 28,
+      "2": null,
+      "3": null,
+      "4": 24,
+      "5": null,
+      "6": 54,
+      "7": null
+    },
+    "params": 874240,
+    "t": 33.6
+  },
+  {
+    "name": "LoRA-Frozen-r16",
+    "avg_acc": 0.588,
+    "forgetting": 0.0,
+    "per_task": [
+      1.0,
+      1.0,
+      0.0903,
+      0.3282,
+      0.9572,
+      0.1824,
+      0.999,
+      0.1466
+    ],
+    "ep90": {
+      "0": 4,
+      "1": 28,
+      "2": null,
+      "3": null,
+      "4": 30,
+      "5": null,
+      "6": 42,
+      "7": null
+    },
+    "params": 1218304,
+    "t": 36.5
+  },
+  {
+    "name": "PairedAdapter-Frozen-r8",
+    "avg_acc": 0.5953,
+    "forgetting": 0.0,
+    "per_task": [
+      1.0,
+      1.0,
+      0.0861,
+      0.3481,
+      0.9998,
+      0.2214,
+      0.944,
+      0.1633
+    ],
+    "ep90": {
+      "0": 4,
+      "1": 10,
+      "2": null,
+      "3": null,
+      "4": 12,
+      "5": null,
+      "6": 16,
+      "7": null
+    },
+    "params": 760616,
+    "t": 50.1
+  },
+  {
+    "name": "RandomFrozenCore-4x4-r8",
+    "avg_acc": 0.5953,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9988,
+      0.996,
+      0.1321,
+      0.333,
+      0.9987,
+      0.1722,
+      0.9963,
+      0.135
+    ],
+    "ep90": {
+      "0": 40,
+      "1": 56,
+      "2": null,
+      "3": null,
+      "4": 38,
+      "5": null,
+      "6": 70,
+      "7": null
+    },
+    "params": 1056896,
+    "t": 95.3
+  },
+  {
+    "name": "DA-CST-Full-r0",
+    "avg_acc": 0.9005,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9999,
+      1.0,
+      0.2146,
+      0.9949,
+      0.9993,
+      0.9974,
+      1.0,
+      0.9982
+    ],
+    "ep90": {
+      "0": 4,
+      "1": 18,
+      "2": null,
+      "3": 30,
+      "4": 22,
+      "5": 22,
+      "6": 16,
+      "7": 82
+    },
+    "params": 928262,
+    "core": {
+      "attn_used": 9,
+      "ffn_used": 5,
+      "attn_consolidated": 9,
+      "ffn_consolidated": 5
+    },
+    "t": 37.6
+  },
+  {
+    "name": "DA-CST-Full-r2",
+    "avg_acc": 0.9994,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9999,
+      1.0,
+      0.9965,
+      1.0,
+      1.0,
+      0.9998,
+      1.0,
+      0.9987
+    ],
+    "ep90": {
+      "0": 4,
+      "1": 32,
+      "2": 74,
+      "3": 34,
+      "4": 32,
+      "5": 12,
+      "6": 30,
+      "7": 66
+    },
+    "params": 1031289,
+    "core": {
+      "attn_used": 9,
+      "ffn_used": 5,
+      "attn_consolidated": 9,
+      "ffn_consolidated": 5
+    },
+    "t": 51.7
+  },
+  {
+    "name": "DA-CST-Full-r4",
+    "avg_acc": 0.895,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9999,
+      1.0,
+      0.9984,
+      0.9972,
+      0.9982,
+      1.0,
+      0.9989,
+      0.1676
+    ],
+    "ep90": {
+      "0": 4,
+      "1": 14,
+      "2": 60,
+      "3": 64,
+      "4": 16,
+      "5": 18,
+      "6": 12,
+      "7": null
+    },
+    "params": 991954,
+    "core": {
+      "attn_used": 7,
+      "ffn_used": 5,
+      "attn_consolidated": 7,
+      "ffn_consolidated": 5
+    },
+    "t": 53.5
+  },
+  {
+    "name": "DA-CST-Full-r8",
+    "avg_acc": 0.9997,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9999,
+      0.9999,
+      0.9993,
+      0.9995,
+      0.9999,
+      0.9999,
+      0.9999,
+      0.9989
+    ],
+    "ep90": {
+      "0": 4,
+      "1": 28,
+      "2": 54,
+      "3": 26,
+      "4": 8,
+      "5": 8,
+      "6": 6,
+      "7": 84
+    },
+    "params": 895264,
+    "core": {
+      "attn_used": 6,
+      "ffn_used": 3,
+      "attn_consolidated": 6,
+      "ffn_consolidated": 3
+    },
+    "t": 36.6,
+    "topo_diffs": [
+      {
+        "task": "T0_shift_aff_swap",
+        "init_n": [
+          4,
+          4
+        ],
+        "final_n": [
+          2,
+          2
+        ],
+        "added_a": [],
+        "removed_a": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "added_f": [],
+        "removed_f": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "mean_direct_gamma_ratio": 1.0
+      },
+      {
+        "task": "T1_rev_quad_shift",
+        "init_n": [
+          4,
+          4
+        ],
+        "final_n": [
+          5,
+          4
+        ],
+        "added_a": [
+          [
+            0,
+            1
+          ]
+        ],
+        "removed_a": [],
+        "added_f": [],
+        "removed_f": [],
+        "mean_direct_gamma_ratio": 0.417
+      },
+      {
+        "task": "T2_ptr_xor_nsum",
+        "init_n": [
+          8,
+          4
+        ],
+        "final_n": [
+          10,
+          4
+        ],
+        "added_a": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "removed_a": [],
+        "added_f": [],
+        "removed_f": [],
+        "mean_direct_gamma_ratio": 0.546
+      },
+      {
+        "task": "T3_swap_quad_ptr",
+        "init_n": [
+          8,
+          4
+        ],
+        "final_n": [
+          10,
+          4
+        ],
+        "added_a": [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "removed_a": [],
+        "added_f": [],
+        "removed_f": [],
+        "mean_direct_gamma_ratio": 0.617
+      },
+      {
+        "task": "T4_rev_xor_swap",
+        "init_n": [
+          8,
+          4
+        ],
+        "final_n": [
+          8,
+          4
+        ],
+        "added_a": [],
+        "removed_a": [],
+        "added_f": [],
+        "removed_f": [],
+        "mean_direct_gamma_ratio": 0.512
+      },
+      {
+        "task": "T5_ptr_aff_rev",
+        "init_n": [
+          8,
+          4
+        ],
+        "final_n": [
+          8,
+          4
+        ],
+        "added_a": [],
+        "removed_a": [],
+        "added_f": [],
+        "removed_f": [],
+        "mean_direct_gamma_ratio": 0.439
+      },
+      {
+        "task": "T6_shift_cubic_rev",
+        "init_n": [
+          8,
+          4
+        ],
+        "final_n": [
+          8,
+          4
+        ],
+        "added_a": [],
+        "removed_a": [],
+        "added_f": [],
+        "removed_f": [],
+        "mean_direct_gamma_ratio": 0.522
+      },
+      {
+        "task": "T7_ptr_cubic_nsum",
+        "init_n": [
+          8,
+          4
+        ],
+        "final_n": [
+          10,
+          6
+        ],
+        "added_a": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "removed_a": [],
+        "added_f": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "removed_f": [],
+        "mean_direct_gamma_ratio": 0.574
+      }
+    ]
+  },
+  {
+    "name": "FrozenTopo-1to1-NoProv",
+    "avg_acc": 0.7902,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9999,
+      1.0,
+      0.1565,
+      0.9999,
+      1.0,
+      0.9995,
+      1.0,
+      0.1654
+    ],
+    "ep90": {
+      "0": 4,
+      "1": 10,
+      "2": null,
+      "3": 56,
+      "4": 10,
+      "5": 24,
+      "6": 12,
+      "7": null
+    },
+    "params": 363188,
+    "core": {
+      "attn_used": 1,
+      "ffn_used": 1,
+      "attn_consolidated": 1,
+      "ffn_consolidated": 1
+    },
+    "t": 35.1
+  },
+  {
+    "name": "FrozenTopo-1to1-WithProv",
+    "avg_acc": 0.9544,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9999,
+      1.0,
+      0.9998,
+      0.9999,
+      0.9995,
+      0.999,
+      0.9999,
+      0.6373
+    ],
+    "ep90": {
+      "0": 4,
+      "1": 10,
+      "2": 88,
+      "3": 34,
+      "4": 20,
+      "5": 26,
+      "6": 20,
+      "7": null
+    },
+    "params": 959567,
+    "core": {
+      "attn_used": 7,
+      "ffn_used": 4,
+      "attn_consolidated": 7,
+      "ffn_consolidated": 4
+    },
+    "t": 34.7
+  },
+  {
+    "name": "FrozenTopo-Rand2-WithProv",
+    "avg_acc": 0.9403,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9999,
+      1.0,
+      0.9998,
+      0.9996,
+      1.0,
+      1.0,
+      0.9998,
+      0.5233
+    ],
+    "ep90": {
+      "0": 4,
+      "1": 10,
+      "2": 88,
+      "3": 32,
+      "4": 10,
+      "5": 20,
+      "6": 16,
+      "7": null
+    },
+    "params": 1124167,
+    "core": {
+      "attn_used": 7,
+      "ffn_used": 4,
+      "attn_consolidated": 7,
+      "ffn_consolidated": 4
+    },
+    "t": 45.7
+  },
+  {
+    "name": "FrozenTopo-AllOpen-WithProv",
+    "avg_acc": 0.9783,
+    "forgetting": 0.0,
+    "per_task": [
+      0.9999,
+      1.0,
+      0.9998,
+      0.9999,
+      1.0,
+      1.0,
+      1.0,
+      0.8268
+    ],
+    "ep90": {
+      "0": 4,
+      "1": 10,
+      "2": 88,
+      "3": 60,
+      "4": 14,
+      "5": 14,
+      "6": 8,
+      "7": null
+    },
+    "params": 1420319,
+    "core": {
+      "attn_used": 6,
+      "ffn_used": 5,
+      "attn_consolidated": 6,
+      "ffn_consolidated": 5
+    },
+    "t": 71.0
+  },
+  {
+    "name": "InitTopo-K1-SharedStart",
+    "avg_acc": 0.9993,
+    "forgetting": 0.0,
+    "per_task": [
+      1.0,
+      1.0,
+      0.9994,
+      0.9998,
+      1.0,
+      0.9999,
+      0.9998,
+      0.9956
+    ],
+    "ep90": {
+      "0": 6,
+      "1": 10,
+      "2": 68,
+      "3": 8,
+      "4": 6,
+      "5": 4,
+      "6": 8,
+      "7": 48
+    },
+    "params": 775553,
+    "core": {
+      "attn_used": 3,
+      "ffn_used": 3,
+      "attn_consolidated": 3,
+      "ffn_consolidated": 3
+    },
+    "t": 26.4
+  },
+  {
+    "name": "InitTopo-K4-NoT0Prune",
+    "avg_acc": 0.9991,
+    "forgetting": 0.0,
+    "per_task": [
+      1.0,
+      0.9984,
+      0.9996,
+      0.9988,
+      1.0,
+      0.9998,
+      1.0,
+      0.9965
+    ],
+    "ep90": {
+      "0": 4,
+      "1": 12,
+      "2": 64,
+      "3": 58,
+      "4": 6,
+      "5": 32,
+      "6": 8,
+      "7": 58
+    },
+    "params": 1753493,
+    "core": {
+      "attn_used": 10,
+      "ffn_used": 11,
+      "attn_consolidated": 10,
+      "ffn_consolidated": 11
+    },
+    "t": 52.4
+  }
+]
