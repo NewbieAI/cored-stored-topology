@@ -74,7 +74,7 @@ def main() -> None:
     w = 0.27
     ax.bar(x - w, dcos_a, width=w, color="#d62728", edgecolor="black", linewidth=0.6, label="ΔCos(P_in(H), H_core) Attn (%)")
     ax.bar(x, dcos_f, width=w, color="#ff7f0e", edgecolor="black", linewidth=0.6, label="ΔCos(P_in(H), H_core) FFN (%)")
-    ax.bar(x + w, flips, width=w, color="#2ca02c", edgecolor="black", linewidth=0.6, label="GELU Gate Flip Rate (%)")
+    ax.bar(x + w, flips, width=w, color="#2ca02c", edgecolor="black", linewidth=0.6, label="GELU Sign-Crossing Rate (%)")
     ax.axhline(0.0, color="black", linewidth=0.9)
     ax.set_xticks(x)
     ax.set_xticklabels(pairs, fontsize=8.5)
@@ -83,8 +83,8 @@ def main() -> None:
     ax.set_title("B. Trained Pipes Steer Away from H_core (All 6/6 Layers)", fontsize=10, fontweight="bold")
     ax.set_ylim(-3.4, 5.5)
     ax.legend(fontsize=7.5, loc="upper left")
-    ax.text(0.02, 0.04, "r_eff = 13.9–14.9 / 16\nSkew frac = 0.71 (≈1/√2)", transform=ax.transAxes,
-            ha="left", va="bottom", fontsize=8, bbox={"boxstyle": "round,pad=0.3", "facecolor": "#f5f5f5", "alpha": 0.92})
+    ax.text(0.02, 0.04, "SV-matched rand: 185 PPL (3.0% cross)\nTop-4 SVD dirs: 85% gain (93.9→49.7)", transform=ax.transAxes,
+            ha="left", va="bottom", fontsize=7.5, bbox={"boxstyle": "round,pad=0.3", "facecolor": "#f5f5f5", "alpha": 0.92})
     ax.grid(True, axis="y", alpha=0.3)
 
     # ---- Panel C: 3-Seed Mechanistic Decomposition (DistilGPT-2 12L S5, 3k steps, matched ~2.36M) ----

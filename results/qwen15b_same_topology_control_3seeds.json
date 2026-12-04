@@ -1,0 +1,334 @@
+{
+  "kept_14": [
+    0,
+    1,
+    4,
+    6,
+    7,
+    9,
+    11,
+    14,
+    17,
+    19,
+    21,
+    22,
+    25,
+    27
+  ],
+  "map_14to28": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    10,
+    10,
+    11,
+    11,
+    12,
+    12,
+    12,
+    13
+  ],
+  "val_lr_sweep_seed0": {
+    "SameTopo-28D-PerDepthLoRA-r9": {
+      "0.0005": {
+        "val_ppl": 34.807,
+        "test_ppl": 34.243,
+        "body_params": 665643576,
+        "trainable_params": 10474040,
+        "lr": 0.0005,
+        "runtime_s": 153.3,
+        "prefill_ms": 72.68
+      },
+      "0.001": {
+        "val_ppl": 32.195,
+        "test_ppl": 31.724,
+        "body_params": 665643576,
+        "trainable_params": 10474040,
+        "lr": 0.001,
+        "runtime_s": 153.3,
+        "prefill_ms": 75.48
+      },
+      "0.002": {
+        "val_ppl": 30.949,
+        "test_ppl": 30.548,
+        "body_params": 665643576,
+        "trainable_params": 10474040,
+        "lr": 0.002,
+        "runtime_s": 154.8,
+        "prefill_ms": 74.78
+      }
+    },
+    "SameTopo-28D-Paired-r32": {
+      "0.0005": {
+        "val_ppl": 35.213,
+        "test_ppl": 34.714,
+        "body_params": 666267192,
+        "trainable_params": 11097656,
+        "lr": 0.0005,
+        "runtime_s": 128.8,
+        "prefill_ms": 63.23
+      },
+      "0.001": {
+        "val_ppl": 32.436,
+        "test_ppl": 31.971,
+        "body_params": 666267192,
+        "trainable_params": 11097656,
+        "lr": 0.001,
+        "runtime_s": 130.1,
+        "prefill_ms": 62.65
+      },
+      "0.002": {
+        "val_ppl": 31.255,
+        "test_ppl": 30.762,
+        "body_params": 666267192,
+        "trainable_params": 11097656,
+        "lr": 0.002,
+        "runtime_s": 130.2,
+        "prefill_ms": 64.14
+      }
+    },
+    "SameTopo-28D-DecoupledQKV-r21": {
+      "0.0005": {
+        "val_ppl": 36.201,
+        "test_ppl": 35.774,
+        "body_params": 666095160,
+        "trainable_params": 10925624,
+        "lr": 0.0005,
+        "runtime_s": 134.2,
+        "prefill_ms": 64.04
+      },
+      "0.001": {
+        "val_ppl": 33.254,
+        "test_ppl": 32.827,
+        "body_params": 666095160,
+        "trainable_params": 10925624,
+        "lr": 0.001,
+        "runtime_s": 134.0,
+        "prefill_ms": 64.55
+      },
+      "0.002": {
+        "val_ppl": 32.098,
+        "test_ppl": 31.699,
+        "body_params": 666095160,
+        "trainable_params": 10925624,
+        "lr": 0.002,
+        "runtime_s": 134.7,
+        "prefill_ms": 65.44
+      }
+    }
+  },
+  "selected_best_lr": {
+    "SameTopo-28D-PerDepthLoRA-r9": 0.002,
+    "SameTopo-28D-Paired-r32": 0.002,
+    "SameTopo-28D-DecoupledQKV-r21": 0.002
+  },
+  "runs_3seeds": [
+    {
+      "val_ppl": 30.949,
+      "test_ppl": 30.548,
+      "body_params": 665643576,
+      "trainable_params": 10474040,
+      "lr": 0.002,
+      "runtime_s": 154.8,
+      "prefill_ms": 74.78,
+      "name": "SameTopo-28D-PerDepthLoRA-r9",
+      "seed": 0
+    },
+    {
+      "val_ppl": 31.255,
+      "test_ppl": 30.762,
+      "body_params": 666267192,
+      "trainable_params": 11097656,
+      "lr": 0.002,
+      "runtime_s": 130.2,
+      "prefill_ms": 64.14,
+      "name": "SameTopo-28D-Paired-r32",
+      "seed": 0
+    },
+    {
+      "val_ppl": 32.098,
+      "test_ppl": 31.699,
+      "body_params": 666095160,
+      "trainable_params": 10925624,
+      "lr": 0.002,
+      "runtime_s": 134.7,
+      "prefill_ms": 65.44,
+      "name": "SameTopo-28D-DecoupledQKV-r21",
+      "seed": 0
+    },
+    {
+      "val_ppl": 32.169,
+      "test_ppl": 31.586,
+      "body_params": 671772216,
+      "trainable_params": 16602680,
+      "lr": 0.002,
+      "runtime_s": 134.9,
+      "prefill_ms": 65.18,
+      "name": "SameTopo-28D-DecoupledQKV-r32",
+      "seed": 0
+    },
+    {
+      "val_ppl": 11.156,
+      "test_ppl": 10.654,
+      "body_params": 1320813112,
+      "trainable_params": 10474040,
+      "lr": 0.001,
+      "runtime_s": 156.0,
+      "prefill_ms": 74.88,
+      "name": "Uncompressed-28L-LoRA-r9",
+      "seed": 0
+    },
+    {
+      "val_ppl": 30.989,
+      "test_ppl": 30.643,
+      "body_params": 665643576,
+      "trainable_params": 10474040,
+      "lr": 0.002,
+      "runtime_s": 156.6,
+      "prefill_ms": 76.04,
+      "name": "SameTopo-28D-PerDepthLoRA-r9",
+      "seed": 1
+    },
+    {
+      "val_ppl": 31.217,
+      "test_ppl": 30.802,
+      "body_params": 666267192,
+      "trainable_params": 11097656,
+      "lr": 0.002,
+      "runtime_s": 127.4,
+      "prefill_ms": 64.03,
+      "name": "SameTopo-28D-Paired-r32",
+      "seed": 1
+    },
+    {
+      "val_ppl": 32.181,
+      "test_ppl": 31.757,
+      "body_params": 666095160,
+      "trainable_params": 10925624,
+      "lr": 0.002,
+      "runtime_s": 131.3,
+      "prefill_ms": 62.62,
+      "name": "SameTopo-28D-DecoupledQKV-r21",
+      "seed": 1
+    },
+    {
+      "val_ppl": 31.337,
+      "test_ppl": 30.952,
+      "body_params": 671772216,
+      "trainable_params": 16602680,
+      "lr": 0.002,
+      "runtime_s": 128.4,
+      "prefill_ms": 61.72,
+      "name": "SameTopo-28D-DecoupledQKV-r32",
+      "seed": 1
+    },
+    {
+      "val_ppl": 11.15,
+      "test_ppl": 10.649,
+      "body_params": 1320813112,
+      "trainable_params": 10474040,
+      "lr": 0.001,
+      "runtime_s": 147.7,
+      "prefill_ms": 71.85,
+      "name": "Uncompressed-28L-LoRA-r9",
+      "seed": 1
+    },
+    {
+      "val_ppl": 30.965,
+      "test_ppl": 30.576,
+      "body_params": 665643576,
+      "trainable_params": 10474040,
+      "lr": 0.002,
+      "runtime_s": 148.1,
+      "prefill_ms": 71.88,
+      "name": "SameTopo-28D-PerDepthLoRA-r9",
+      "seed": 2
+    },
+    {
+      "val_ppl": 31.197,
+      "test_ppl": 30.907,
+      "body_params": 666267192,
+      "trainable_params": 11097656,
+      "lr": 0.002,
+      "runtime_s": 128.5,
+      "prefill_ms": 63.55,
+      "name": "SameTopo-28D-Paired-r32",
+      "seed": 2
+    },
+    {
+      "val_ppl": 32.335,
+      "test_ppl": 31.835,
+      "body_params": 666095160,
+      "trainable_params": 10925624,
+      "lr": 0.002,
+      "runtime_s": 133.8,
+      "prefill_ms": 62.76,
+      "name": "SameTopo-28D-DecoupledQKV-r21",
+      "seed": 2
+    },
+    {
+      "val_ppl": 33.517,
+      "test_ppl": 33.138,
+      "body_params": 671772216,
+      "trainable_params": 16602680,
+      "lr": 0.002,
+      "runtime_s": 129.0,
+      "prefill_ms": 63.02,
+      "name": "SameTopo-28D-DecoupledQKV-r32",
+      "seed": 2
+    },
+    {
+      "val_ppl": 11.156,
+      "test_ppl": 10.662,
+      "body_params": 1320813112,
+      "trainable_params": 10474040,
+      "lr": 0.001,
+      "runtime_s": 148.4,
+      "prefill_ms": 72.61,
+      "name": "Uncompressed-28L-LoRA-r9",
+      "seed": 2
+    }
+  ],
+  "cached_decode_benchmark": {
+    "tied_embeddings": true,
+    "embed_params": 233373696,
+    "Uncompressed-28L": {
+      "total_params": 1543800376,
+      "stored_weight_mb_bf16": 2944.6,
+      "peak_vram_mb": 2964.2,
+      "kv_cache_mb_256tok": 7.0,
+      "decode_tok_s_b1": 137.3
+    },
+    "LayerDrop-14L": {
+      "total_params": 888587804,
+      "stored_weight_mb_bf16": 1694.8,
+      "peak_vram_mb": 1712.7,
+      "kv_cache_mb_256tok": 3.5,
+      "decode_tok_s_b1": 241.0
+    },
+    "CoreFold-14to28-Paired-r32": {
+      "total_params": 899640888,
+      "stored_weight_mb_bf16": 1715.9,
+      "peak_vram_mb": 1735.5,
+      "kv_cache_mb_256tok": 7.0,
+      "decode_tok_s_b1": 104.1
+    }
+  }
+}

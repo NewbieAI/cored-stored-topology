@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Tian
     given-names: Mingzhi
-version: "2.0.0-preprint"
+version: "2.1.0-preprint"
 doi: "10.5281/zenodo.24813478"
 date-released: "2026-12-04"
 license: Apache-2.0
@@ -22,8 +22,10 @@ keywords:
   - depth-extension
   - core-folding
 abstract: >-
-  Cored Stored Topology (CST) decouples a compact, depth-agnostic Core of atomic
+  Cored Stored Topology (CST) decouples a compact, depth-agnostic Core of
   attention and feed-forward primitives from lightweight, mutable Stored Topologies
-  with algebraically fused calling-convention pipes. Enables zero-forgetting continual
-  learning, bit-exact lossless conversion of pretrained LLMs (GPT-2, DistilGPT-2,
-  Qwen2.5-1.5B), post-hoc 50%--75% Core Folding, and zero-weight latent depth extension.
+  equipped with algebraically fused calling-convention interfaces. Across atomic
+  from-scratch continual learning and whole-block pretrained LLM reuse (GPT-2,
+  DistilGPT-2, Qwen2.5-1.5B), CST delivers zero task-known forgetting, post-hoc
+  Core Folding with 41.5% VRAM reduction, and zero-Core-weight latent depth
+  extension with preserved base-path retention.

@@ -1,0 +1,67 @@
+{
+  "trained_ppl": 42.12,
+  "mc_random_r16_in_R768": {
+    "mean_principal_cos": 0.1218,
+    "std_principal_cos": 0.0059,
+    "max_principal_cos": 0.2655,
+    "skew_frac": 0.7066
+  },
+  "trained_principal_angles": [
+    {
+      "pair": "1->2",
+      "attn_mean_cos": 0.1236,
+      "attn_max_cos": 0.2785,
+      "ffn_mean_cos": 0.1116,
+      "ffn_max_cos": 0.2549
+    },
+    {
+      "pair": "3->4",
+      "attn_mean_cos": 0.1171,
+      "attn_max_cos": 0.2543,
+      "ffn_mean_cos": 0.1214,
+      "ffn_max_cos": 0.246
+    },
+    {
+      "pair": "5->6",
+      "attn_mean_cos": 0.1196,
+      "attn_max_cos": 0.2548,
+      "ffn_mean_cos": 0.1195,
+      "ffn_max_cos": 0.2716
+    },
+    {
+      "pair": "7->6",
+      "attn_mean_cos": 0.1256,
+      "attn_max_cos": 0.2747,
+      "ffn_mean_cos": 0.1188,
+      "ffn_max_cos": 0.2817
+    },
+    {
+      "pair": "8->9",
+      "attn_mean_cos": 0.1218,
+      "attn_max_cos": 0.2673,
+      "ffn_mean_cos": 0.123,
+      "ffn_max_cos": 0.3
+    },
+    {
+      "pair": "10->9",
+      "attn_mean_cos": 0.1332,
+      "attn_max_cos": 0.2698,
+      "ffn_mean_cos": 0.1256,
+      "ffn_max_cos": 0.2787
+    }
+  ],
+  "svd_truncation_curve_ppl": {
+    "k0": 93.91,
+    "k2": 61.89,
+    "k4": 49.73,
+    "k8": 44.46,
+    "k12": 42.8,
+    "k16": 42.12
+  },
+  "trained_gelu_sign_crossing_mean": 0.0361,
+  "random_sv_matched_control": {
+    "ppl_mean": 184.6,
+    "ppl_std": 29.91,
+    "gelu_sign_crossing_mean": 0.03
+  }
+}
