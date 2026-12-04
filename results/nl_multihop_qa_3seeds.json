@@ -250,5 +250,107 @@
     "runtime_s": 179.3,
     "name": "CST-DepthExt-12L-RandomCore",
     "seed": 2
+  },
+  {
+    "trainable_params": 2360856,
+    "eval": {
+      "per_k": {
+        "4": 0.725,
+        "8": 0.2812,
+        "12": 0.2594,
+        "16": 0.1781,
+        "20": 0.2125
+      },
+      "mean": 0.3312
+    },
+    "runtime_s": 175.4,
+    "name": "CST-DepthExt-12L-DecoupledPipes-r21",
+    "seed": 0,
+    "wt2_ppl_after": 66.559
+  },
+  {
+    "trainable_params": 2379300,
+    "eval": {
+      "per_k": {
+        "4": 0.9781,
+        "8": 0.5531,
+        "12": 0.3344,
+        "16": 0.2,
+        "20": 0.1781
+      },
+      "mean": 0.4487
+    },
+    "runtime_s": 239.2,
+    "name": "CST-DepthExt-18L-DecoupledPipes-r14",
+    "seed": 0,
+    "wt2_ppl_after": 66.559
+  },
+  {
+    "trainable_params": 2360856,
+    "eval": {
+      "per_k": {
+        "4": 1.0,
+        "8": 0.7531,
+        "12": 0.4094,
+        "16": 0.2375,
+        "20": 0.2094
+      },
+      "mean": 0.5219
+    },
+    "runtime_s": 173.9,
+    "name": "CST-DepthExt-12L-DecoupledPipes-r21",
+    "seed": 1,
+    "wt2_ppl_after": 66.559
+  },
+  {
+    "trainable_params": 2379300,
+    "eval": {
+      "per_k": {
+        "4": 0.9875,
+        "8": 0.6781,
+        "12": 0.3219,
+        "16": 0.2531,
+        "20": 0.2219
+      },
+      "mean": 0.4925
+    },
+    "runtime_s": 238.0,
+    "name": "CST-DepthExt-18L-DecoupledPipes-r14",
+    "seed": 1,
+    "wt2_ppl_after": 66.559
+  },
+  {
+    "trainable_params": 2360856,
+    "eval": {
+      "per_k": {
+        "4": 0.9656,
+        "8": 0.5687,
+        "12": 0.3344,
+        "16": 0.2531,
+        "20": 0.1969
+      },
+      "mean": 0.4637
+    },
+    "runtime_s": 173.2,
+    "name": "CST-DepthExt-12L-DecoupledPipes-r21",
+    "seed": 2,
+    "wt2_ppl_after": 66.559
+  },
+  {
+    "trainable_params": 2379300,
+    "eval": {
+      "per_k": {
+        "4": 0.9875,
+        "8": 0.75,
+        "12": 0.4531,
+        "16": 0.2469,
+        "20": 0.175
+      },
+      "mean": 0.5225
+    },
+    "runtime_s": 238.5,
+    "name": "CST-DepthExt-18L-DecoupledPipes-r14",
+    "seed": 2,
+    "wt2_ppl_after": 66.559
   }
 ]

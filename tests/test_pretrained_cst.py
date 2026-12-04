@@ -144,3 +144,37 @@ def test_depth_extension_zero_init_and_zero_forgetting():
     with torch.no_grad():
         base_after = cst(x, topology="base")
     assert (base_before - base_after).abs().max().item() == 0.0
+
+
+def test_decoupled_qkv_pipe_algebraic_fusion():
+    """Verify exact post-LN algebraic fusion for Decoupled Calling-Convention Pipes (P_Q, P_K, P_V)."""
+    torch.manual_seed(3)
+    B, T, d, r = 2, 16, 64, 8
+    h = torch.randn(B, T, d, dtype=torch.float64)
+    W_qkv = torch.randn(d, 3 * d, dtype=torch.float64)
+    b_qkv = torch.randn(3 * d, dtype=torch.float64)
+    W_q, W_k, W_v = W_qkv.split(d, dim=1)
+    b_q, b_k, b_v = b_qkv.split(d, dim=0)
+
+    U_q, V_q = torch.randn(d, r, dtype=torch.float64) * 0.1, torch.randn(d, r, dtype=torch.float64) * 0.1
+    U_k, V_k = torch.randn(d, r, dtype=torch.float64) * 0.1, torch.randn(d, r, dtype=torch.float64) * 0.1
+    U_v, V_v = torch.randn(d, r, dtype=torch.float64) * 0.1, torch.randn(d, r, dtype=torch.float64) * 0.1
+
+    # Explicit residual-space input pipes: (h + (h V_*) U_*^T) W_* + b_*
+    q_exp = (h + (h @ V_q) @ U_q.T) @ W_q + b_q
+    k_exp = (h + (h @ V_k) @ U_k.T) @ W_k + b_k
+    v_exp = (h + (h @ V_v) @ U_v.T) @ W_v + b_v
+    qkv_exp = torch.cat([q_exp, k_exp, v_exp], dim=-1)
+
+    # Algebraically fused: h W_qkv + b_qkv + cat[(h V_*) (U_*^T W_*)]
+    qkv_fused = h @ W_qkv + b_qkv + torch.cat(
+        [
+            (h @ V_q) @ (U_q.T @ W_q),
+            (h @ V_k) @ (U_k.T @ W_k),
+            (h @ V_v) @ (U_v.T @ W_v),
+        ],
+        dim=-1,
+    )
+
+    rel = (qkv_fused - qkv_exp).abs().max().item() / (qkv_exp.abs().max().item() + 1e-8)
+    assert rel < 1e-11, f"Decoupled QKV pipe algebraic fusion mismatch: rel={rel}"

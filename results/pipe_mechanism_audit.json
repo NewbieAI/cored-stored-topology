@@ -1,0 +1,241 @@
+{
+  "gpt2": {
+    "pairs_geometry": [
+      {
+        "pair": "1->2",
+        "raw_cos": 0.8015,
+        "cka": 0.9685,
+        "procrustes_r2": 0.5287,
+        "ridge_r16_r2": 0.9065,
+        "ridge_r32_r2": 0.9126,
+        "ridge_r64_r2": 0.9207
+      },
+      {
+        "pair": "3->4",
+        "raw_cos": 0.9685,
+        "cka": 0.9939,
+        "procrustes_r2": 0.8787,
+        "ridge_r16_r2": 0.8786,
+        "ridge_r32_r2": 0.8844,
+        "ridge_r64_r2": 0.8947
+      },
+      {
+        "pair": "5->6",
+        "raw_cos": 0.9696,
+        "cka": 0.9948,
+        "procrustes_r2": 0.9156,
+        "ridge_r16_r2": 0.8823,
+        "ridge_r32_r2": 0.8868,
+        "ridge_r64_r2": 0.8964
+      },
+      {
+        "pair": "7->6",
+        "raw_cos": 0.9711,
+        "cka": 0.9946,
+        "procrustes_r2": 0.9241,
+        "ridge_r16_r2": 0.8998,
+        "ridge_r32_r2": 0.904,
+        "ridge_r64_r2": 0.9112
+      },
+      {
+        "pair": "8->9",
+        "raw_cos": 0.9514,
+        "cka": 0.9578,
+        "procrustes_r2": 0.8956,
+        "ridge_r16_r2": 0.8649,
+        "ridge_r32_r2": 0.8705,
+        "ridge_r64_r2": 0.8818
+      },
+      {
+        "pair": "10->9",
+        "raw_cos": 0.9465,
+        "cka": 0.9378,
+        "procrustes_r2": 0.8881,
+        "ridge_r16_r2": 0.8614,
+        "ridge_r32_r2": 0.869,
+        "ridge_r64_r2": 0.8797
+      }
+    ],
+    "zero_backprop": {
+      "uncompressed_ppl": 43.32,
+      "folded_nopin_0step_ppl": 254.83,
+      "analytical": {
+        "r16": {
+          "pin_ppl": 259.06,
+          "paired_ppl": 1225.44
+        },
+        "r32": {
+          "pin_ppl": 248.58,
+          "paired_ppl": 427.79
+        },
+        "r64": {
+          "pin_ppl": 253.0,
+          "paired_ppl": 355.34
+        },
+        "r128": {
+          "pin_ppl": 223.02,
+          "paired_ppl": 240.97
+        }
+      }
+    },
+    "trained_paired_r16_ppl": 42.12,
+    "trained_pipe_anatomy": [
+      {
+        "pair": "1->2",
+        "attn_eff_rank": 14.37,
+        "attn_skew_frac": 0.706,
+        "attn_cos_to_core_before": 0.8015,
+        "attn_cos_to_core_after": 0.7989,
+        "attn_rel_shift": 0.083,
+        "ffn_eff_rank": 14.76,
+        "ffn_skew_frac": 0.706,
+        "ffn_cos_to_core_before": 0.9009,
+        "ffn_cos_to_core_after": 0.8951,
+        "ffn_rel_shift": 0.117,
+        "gelu_sign_flip_rate": 0.0292,
+        "gelu_postact_cos": 0.986
+      },
+      {
+        "pair": "3->4",
+        "attn_eff_rank": 14.86,
+        "attn_skew_frac": 0.707,
+        "attn_cos_to_core_before": 0.9685,
+        "attn_cos_to_core_after": 0.9669,
+        "attn_rel_shift": 0.062,
+        "ffn_eff_rank": 14.96,
+        "ffn_skew_frac": 0.706,
+        "ffn_cos_to_core_before": 0.928,
+        "ffn_cos_to_core_after": 0.9166,
+        "ffn_rel_shift": 0.152,
+        "gelu_sign_flip_rate": 0.0312,
+        "gelu_postact_cos": 0.9683
+      },
+      {
+        "pair": "5->6",
+        "attn_eff_rank": 13.88,
+        "attn_skew_frac": 0.706,
+        "attn_cos_to_core_before": 0.9696,
+        "attn_cos_to_core_after": 0.9656,
+        "attn_rel_shift": 0.094,
+        "ffn_eff_rank": 14.67,
+        "ffn_skew_frac": 0.707,
+        "ffn_cos_to_core_before": 0.9519,
+        "ffn_cos_to_core_after": 0.9324,
+        "ffn_rel_shift": 0.201,
+        "gelu_sign_flip_rate": 0.0394,
+        "gelu_postact_cos": 0.9533
+      },
+      {
+        "pair": "7->6",
+        "attn_eff_rank": 14.01,
+        "attn_skew_frac": 0.706,
+        "attn_cos_to_core_before": 0.9711,
+        "attn_cos_to_core_after": 0.9649,
+        "attn_rel_shift": 0.112,
+        "ffn_eff_rank": 14.91,
+        "ffn_skew_frac": 0.707,
+        "ffn_cos_to_core_before": 0.9365,
+        "ffn_cos_to_core_after": 0.9194,
+        "ffn_rel_shift": 0.191,
+        "gelu_sign_flip_rate": 0.038,
+        "gelu_postact_cos": 0.9653
+      },
+      {
+        "pair": "8->9",
+        "attn_eff_rank": 14.3,
+        "attn_skew_frac": 0.705,
+        "attn_cos_to_core_before": 0.9514,
+        "attn_cos_to_core_after": 0.9434,
+        "attn_rel_shift": 0.134,
+        "ffn_eff_rank": 15.03,
+        "ffn_skew_frac": 0.706,
+        "ffn_cos_to_core_before": 0.9354,
+        "ffn_cos_to_core_after": 0.914,
+        "ffn_rel_shift": 0.221,
+        "gelu_sign_flip_rate": 0.0352,
+        "gelu_postact_cos": 0.9587
+      },
+      {
+        "pair": "10->9",
+        "attn_eff_rank": 14.13,
+        "attn_skew_frac": 0.707,
+        "attn_cos_to_core_before": 0.9465,
+        "attn_cos_to_core_after": 0.9358,
+        "attn_rel_shift": 0.155,
+        "ffn_eff_rank": 14.69,
+        "ffn_skew_frac": 0.707,
+        "ffn_cos_to_core_before": 0.9276,
+        "ffn_cos_to_core_after": 0.9021,
+        "ffn_rel_shift": 0.241,
+        "gelu_sign_flip_rate": 0.0428,
+        "gelu_postact_cos": 0.9572
+      }
+    ]
+  },
+  "qwen25_15b": {
+    "pairs_geometry": [
+      {
+        "pair": "2->1",
+        "raw_cos": 0.4845,
+        "cka": 0.9228,
+        "procrustes_r2": 0.1322,
+        "ridge_r32_r2": -0.3106,
+        "ridge_r64_r2": -0.1431
+      },
+      {
+        "pair": "6->5",
+        "raw_cos": 0.8808,
+        "cka": 0.9351,
+        "procrustes_r2": 0.8165,
+        "ridge_r32_r2": 0.6892,
+        "ridge_r64_r2": 0.714
+      },
+      {
+        "pair": "12->11",
+        "raw_cos": 0.86,
+        "cka": 0.9606,
+        "procrustes_r2": 0.8342,
+        "ridge_r32_r2": 0.6435,
+        "ridge_r64_r2": 0.6815
+      },
+      {
+        "pair": "18->17",
+        "raw_cos": 0.8853,
+        "cka": 0.9816,
+        "procrustes_r2": 0.886,
+        "ridge_r32_r2": 0.7539,
+        "ridge_r64_r2": 0.7786
+      },
+      {
+        "pair": "22->21",
+        "raw_cos": 0.8795,
+        "cka": 0.963,
+        "procrustes_r2": 0.8736,
+        "ridge_r32_r2": 0.7543,
+        "ridge_r64_r2": 0.7766
+      },
+      {
+        "pair": "26->24",
+        "raw_cos": 0.901,
+        "cka": 0.9402,
+        "procrustes_r2": 0.8789,
+        "ridge_r32_r2": 0.8089,
+        "ridge_r64_r2": 0.8345
+      }
+    ],
+    "zero_backprop": {
+      "uncompressed_ppl": 15.1,
+      "folded_nopin_0step_ppl": 47592.07,
+      "analytical": {
+        "r32": {
+          "pin_ppl": 28241.68,
+          "paired_ppl": 7669.16
+        },
+        "r64": {
+          "pin_ppl": 26044.14,
+          "paired_ppl": 3192.44
+        }
+      }
+    }
+  }
+}

@@ -180,6 +180,7 @@ def main() -> None:
     parser.add_argument("--steps", type=int, default=4500)
     parser.add_argument("--k-max", type=int, default=20)
     parser.add_argument("--out", type=str, default="results/nl_multihop_qa_3seeds.json")
+    parser.add_argument("--only-pipes", action="store_true", help="Run only Decoupled-QKV & Paired pipes and merge into --out")
     args = parser.parse_args()
 
     tok = AutoTokenizer.from_pretrained("distilgpt2")
@@ -206,6 +207,14 @@ def main() -> None:
     mask_18 = [False, False, False, False, False] + [True] * 12 + [False]
 
     results: List[Dict] = []
+    if args.only_pipes and Path(args.out).exists():
+        old = json.loads(Path(args.out).read_text())
+        replace_names = {
+            "CST-DepthExt-12L-Paired-r32",
+            "CST-DepthExt-12L-DecoupledPipes-r21",
+            "CST-DepthExt-18L-DecoupledPipes-r14",
+        }
+        results = [r for r in old if not (r["name"] in replace_names and r["seed"] in args.seeds)]
 
     for seed in args.seeds:
         print(f"\n================ SEED {seed} ================")
@@ -219,46 +228,59 @@ def main() -> None:
             pk = res["eval"]["per_k"]
             ks_str = " ".join(f"K{k}={100*pk[str(k)]:5.1f}%" for k in eval_ks)
             ws = f"WT2={res['wt2_ppl_after']}" if "wt2_ppl_after" in res else "WT2=n/a"
-            print(f"{name:28s} | tr={res['trainable_params']/1e6:5.2f}M | mean={100*res['eval']['mean']:5.1f}% | {ks_str} | {ws} | t={res['runtime_s']}s")
+            print(f"{name:35s} | tr={res['trainable_params']/1e6:5.2f}M | mean={100*res['eval']['mean']:5.1f}% | {ks_str} | {ws} | t={res['runtime_s']}s", flush=True)
 
-        # 1) LoRA-r32-6L (2.38M, L=6)
-        m = inject_gpt2_lora(hf_base, rank=32, alpha=64.0, include_mlp=True, train_ln=True)
-        record("DistilGPT2-LoRA-r32-6L", train_nl_qa(m, True, gen, val_sets, args.k_max, args.steps, lr=5e-4, seed=seed), wt_base)
-        del m; torch.cuda.empty_cache()
+        if not args.only_pipes:
+            # 1) LoRA-r32-6L (2.38M, L=6)
+            m = inject_gpt2_lora(hf_base, rank=32, alpha=64.0, include_mlp=True, train_ln=True)
+            record("DistilGPT2-LoRA-r32-6L", train_nl_qa(m, True, gen, val_sets, args.k_max, args.steps, lr=5e-4, seed=seed), wt_base)
+            del m; torch.cuda.empty_cache()
 
-        # 2) FullFT-6L (42.53M, L=6)
-        m = copy.deepcopy(hf_base)
-        m.transformer.wte.weight.requires_grad = False
-        m.transformer.wpe.weight.requires_grad = False
-        res = train_nl_qa(m, True, gen, val_sets, args.k_max, args.steps, lr=2e-4, seed=seed)
-        wt_ft = eval_wt2_logits_fn(lambda x: m(x).logits, wt_blocks)
-        record("DistilGPT2-FullFT-6L", res, wt_ft)
-        del m; torch.cuda.empty_cache()
+            # 2) FullFT-6L (42.53M, L=6)
+            m = copy.deepcopy(hf_base)
+            m.transformer.wte.weight.requires_grad = False
+            m.transformer.wpe.weight.requires_grad = False
+            res = train_nl_qa(m, True, gen, val_sets, args.k_max, args.steps, lr=2e-4, seed=seed)
+            wt_ft = eval_wt2_logits_fn(lambda x: m(x).logits, wt_blocks)
+            record("DistilGPT2-FullFT-6L", res, wt_ft)
+            del m; torch.cuda.empty_cache()
 
-        # 3) CST-DepthExt-12L-LoRA-r16 (2.40M, L'=12)
-        m = FastDepthExtCST(hf_base, sched_12, mask_12, adapter_mode="per_depth_lora", rank=16, alpha=32.0, init_extra_gate=0.1)
+            # 3) CST-DepthExt-12L-LoRA-r16 (2.40M, L'=12)
+            m = FastDepthExtCST(hf_base, sched_12, mask_12, adapter_mode="per_depth_lora", rank=16, alpha=32.0, init_extra_gate=0.1)
+            res = train_nl_qa(m, False, gen, val_sets, args.k_max, args.steps, lr=5e-4, seed=seed)
+            record("CST-DepthExt-12L-LoRA-r16", res, eval_wt2_logits_fn(m.forward_base, wt_blocks))
+            del m; torch.cuda.empty_cache()
+
+            # 4) CST-DepthExt-18L-LoRA-r10 (2.27M, L'=18, FEWER params than LoRA-r32!)
+            m = FastDepthExtCST(hf_base, sched_18, mask_18, adapter_mode="per_depth_lora", rank=10, alpha=20.0, init_extra_gate=0.1)
+            res = train_nl_qa(m, False, gen, val_sets, args.k_max, args.steps, lr=5e-4, seed=seed)
+            record("CST-DepthExt-18L-LoRA-r10", res, eval_wt2_logits_fn(m.forward_base, wt_blocks))
+            del m; torch.cuda.empty_cache()
+
+            # 5) Control: RandomCore 12L
+            hf_rand = copy.deepcopy(hf_base)
+            g = torch.Generator().manual_seed(999 + seed)
+            with torch.no_grad():
+                for blk in hf_rand.transformer.h:
+                    for p in blk.parameters():
+                        if p.ndim >= 2:
+                            p.normal_(0.0, max(float(p.std().item()), 0.02), generator=g)
+                        else:
+                            p.zero_()
+            m = FastDepthExtCST(hf_rand, sched_12, mask_12, adapter_mode="per_depth_lora", rank=16, alpha=32.0, init_extra_gate=0.1)
+            record("CST-DepthExt-12L-RandomCore", train_nl_qa(m, False, gen, val_sets, args.k_max, args.steps, lr=5e-4, seed=seed), None)
+            del m; torch.cuda.empty_cache()
+
+        # 6) CST-DepthExt-12L-DecoupledPipes-r21 (2.36M, 100% pure calling pipes!)
+        m = FastDepthExtCST(hf_base, sched_12, mask_12, adapter_mode="decoupled_qkv_pipes", rank=21, init_extra_gate=0.1)
         res = train_nl_qa(m, False, gen, val_sets, args.k_max, args.steps, lr=5e-4, seed=seed)
-        record("CST-DepthExt-12L-LoRA-r16", res, eval_wt2_logits_fn(m.forward_base, wt_blocks))
+        record("CST-DepthExt-12L-DecoupledPipes-r21", res, eval_wt2_logits_fn(m.forward_base, wt_blocks))
         del m; torch.cuda.empty_cache()
 
-        # 4) CST-DepthExt-18L-LoRA-r10 (2.27M, L'=18, FEWER params than LoRA-r32!)
-        m = FastDepthExtCST(hf_base, sched_18, mask_18, adapter_mode="per_depth_lora", rank=10, alpha=20.0, init_extra_gate=0.1)
+        # 7) CST-DepthExt-18L-DecoupledPipes-r14 (2.34M < LoRA-r32, 100% pure calling pipes!)
+        m = FastDepthExtCST(hf_base, sched_18, mask_18, adapter_mode="decoupled_qkv_pipes", rank=14, init_extra_gate=0.1)
         res = train_nl_qa(m, False, gen, val_sets, args.k_max, args.steps, lr=5e-4, seed=seed)
-        record("CST-DepthExt-18L-LoRA-r10", res, eval_wt2_logits_fn(m.forward_base, wt_blocks))
-        del m; torch.cuda.empty_cache()
-
-        # 5) X-Ray Control: RandomCore 12L
-        hf_rand = copy.deepcopy(hf_base)
-        g = torch.Generator().manual_seed(999 + seed)
-        with torch.no_grad():
-            for blk in hf_rand.transformer.h:
-                for p in blk.parameters():
-                    if p.ndim >= 2:
-                        p.normal_(0.0, max(float(p.std().item()), 0.02), generator=g)
-                    else:
-                        p.zero_()
-        m = FastDepthExtCST(hf_rand, sched_12, mask_12, adapter_mode="per_depth_lora", rank=16, alpha=32.0, init_extra_gate=0.1)
-        record("CST-DepthExt-12L-RandomCore", train_nl_qa(m, False, gen, val_sets, args.k_max, args.steps, lr=5e-4, seed=seed), None)
+        record("CST-DepthExt-18L-DecoupledPipes-r14", res, eval_wt2_logits_fn(m.forward_base, wt_blocks))
         del m; torch.cuda.empty_cache()
 
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)

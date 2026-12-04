@@ -34,6 +34,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from transformers import AutoModelForCausalLM
+from transformers.models.qwen2.modeling_qwen2 import apply_rotary_pos_emb
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -127,7 +128,11 @@ class Qwen25CST(nn.Module):
                     slot.register_parameter("a_in_V", nn.Parameter(torch.randn(d, pipe_rank, dtype=torch.bfloat16) * std))
                     slot.register_parameter("f_in_U", nn.Parameter(torch.zeros(d, pipe_rank, dtype=torch.bfloat16)))
                     slot.register_parameter("f_in_V", nn.Parameter(torch.randn(d, pipe_rank, dtype=torch.bfloat16) * std))
-                if pipe_mode in ("pout", "paired"):
+                elif pipe_mode == "decoupled_qkv":
+                    for k in ("q_in", "k_in", "v_in", "f_in"):
+                        slot.register_parameter(f"{k}_U", nn.Parameter(torch.zeros(d, pipe_rank, dtype=torch.bfloat16)))
+                        slot.register_parameter(f"{k}_V", nn.Parameter(torch.randn(d, pipe_rank, dtype=torch.bfloat16) * std))
+                if pipe_mode in ("pout", "paired", "decoupled_qkv"):
                     slot.register_parameter("a_out_U", nn.Parameter(torch.zeros(d, pipe_rank, dtype=torch.bfloat16)))
                     slot.register_parameter("a_out_V", nn.Parameter(torch.randn(d, pipe_rank, dtype=torch.bfloat16) * std))
                     slot.register_parameter("f_out_U", nn.Parameter(torch.zeros(d, pipe_rank, dtype=torch.bfloat16)))
@@ -147,18 +152,35 @@ class Qwen25CST(nn.Module):
         for core_idx, slot in zip(self.depth_to_core_idx, self.slots):
             blk = self.core_layers[core_idx]
             h1 = slot["in_norm"](x)
-            if self.pipe_rank > 0 and self.pipe_mode in ("pin", "paired"):
-                h1 = h1 + (h1 @ slot.a_in_V) @ slot.a_in_U.T
-            y_a, _ = blk.self_attn(hidden_states=h1, position_embeddings=pos_emb, attention_mask=None)
-            if self.pipe_rank > 0 and self.pipe_mode in ("pout", "paired"):
+            if self.pipe_rank > 0 and self.pipe_mode == "decoupled_qkv":
+                # Exact algebraically fused decoupled Q/K/V calling-convention pipes for GQA + RoPE
+                sa = blk.self_attn
+                input_shape = h1.shape[:-1]
+                hidden_shape = (*input_shape, -1, sa.head_dim)
+                q = sa.q_proj(h1) + (h1 @ slot.q_in_V) @ (slot.q_in_U.T @ sa.q_proj.weight.T)
+                k = sa.k_proj(h1) + (h1 @ slot.k_in_V) @ (slot.k_in_U.T @ sa.k_proj.weight.T)
+                v = sa.v_proj(h1) + (h1 @ slot.v_in_V) @ (slot.v_in_U.T @ sa.v_proj.weight.T)
+                q = q.view(hidden_shape).transpose(1, 2)
+                k = k.view(hidden_shape).transpose(1, 2)
+                v = v.view(hidden_shape).transpose(1, 2)
+                cos, sin = pos_emb
+                q, k = apply_rotary_pos_emb(q, k, cos, sin)
+                ao = F.scaled_dot_product_attention(q, k, v, is_causal=True, enable_gqa=True)
+                ao = ao.transpose(1, 2).reshape(*input_shape, -1).contiguous()
+                y_a = sa.o_proj(ao)
+            else:
+                if self.pipe_rank > 0 and self.pipe_mode in ("pin", "paired"):
+                    h1 = h1 + (h1 @ slot.a_in_V) @ slot.a_in_U.T
+                y_a, _ = blk.self_attn(hidden_states=h1, position_embeddings=pos_emb, attention_mask=None)
+            if self.pipe_rank > 0 and self.pipe_mode in ("pout", "paired", "decoupled_qkv"):
                 y_a = y_a + (y_a @ slot.a_out_V) @ slot.a_out_U.T
             x = x + slot.g_a * y_a
 
             h2 = slot["post_norm"](x)
-            if self.pipe_rank > 0 and self.pipe_mode in ("pin", "paired"):
+            if self.pipe_rank > 0 and self.pipe_mode in ("pin", "paired", "decoupled_qkv"):
                 h2 = h2 + (h2 @ slot.f_in_V) @ slot.f_in_U.T
             y_f = blk.mlp(h2)
-            if self.pipe_rank > 0 and self.pipe_mode in ("pout", "paired"):
+            if self.pipe_rank > 0 and self.pipe_mode in ("pout", "paired", "decoupled_qkv"):
                 y_f = y_f + (y_f @ slot.f_out_V) @ slot.f_out_U.T
             x = x + slot.g_f * y_f
 
@@ -325,6 +347,7 @@ def main() -> None:
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     parser.add_argument("--steps", type=int, default=400)
     parser.add_argument("--out", type=str, default="results/qwen15b_core_folding_3seeds.json")
+    parser.add_argument("--only-decoupled", action="store_true", help="Run only DecoupledQKV-r21 (50% & 64%) and merge into --out")
     args = parser.parse_args()
 
     blocks = load_qwen_wt2()
@@ -357,17 +380,22 @@ def main() -> None:
     print(f"ProtEnds 14L: {kept_14}")
     print(f"ProtEnds 10L: {kept_10}")
 
-    results: List[Dict] = [
-        {
-            "name": "Qwen2.5-1.5B-ZeroShot-28L",
-            "group": "ref",
-            "seed": -1,
-            "val_ppl": round(zs_val, 3),
-            "test_ppl": round(zs_test, 3),
-            "body_params": full_body,
-            "trainable_params": 0,
-        }
-    ]
+    if args.only_decoupled and Path(args.out).exists():
+        old = json.loads(Path(args.out).read_text())
+        rep = {"Frozen-CoreFold-14to28-DecoupledQKV-r21", "Frozen-CoreFold-10to28-DecoupledQKV-r21"}
+        results = [r for r in old if not (r["name"] in rep and r["seed"] in args.seeds)]
+    else:
+        results: List[Dict] = [
+            {
+                "name": "Qwen2.5-1.5B-ZeroShot-28L",
+                "group": "ref",
+                "seed": -1,
+                "val_ppl": round(zs_val, 3),
+                "test_ppl": round(zs_test, 3),
+                "body_params": full_body,
+                "trainable_params": 0,
+            }
+        ]
 
     for seed in args.seeds:
         print(f"\n================ SEED {seed} ================")
@@ -379,25 +407,30 @@ def main() -> None:
             res["seed"] = seed
             results.append(res)
             print(
-                f"[{group:5s}] {name:34s} | body={res['body_params']/1e6:6.1f}M tr={res['trainable_params']/1e6:5.2f}M "
-                f"| pre={res['ppl_before']:8.2f} -> test={res['test_ppl']:6.2f} (val={res['val_ppl']:6.2f}) | inf={res['inf_ms']:5.1f}ms | t={res['runtime_s']}s"
+                f"[{group:5s}] {name:38s} | body={res['body_params']/1e6:6.1f}M tr={res['trainable_params']/1e6:5.2f}M "
+                f"| pre={res['ppl_before']:8.2f} -> test={res['test_ppl']:6.2f} (val={res['val_ppl']:6.2f}) | inf={res['inf_ms']:5.1f}ms | t={res['runtime_s']}s",
+                flush=True,
             )
             del m
             torch.cuda.empty_cache()
 
-        # ---- 50% Frozen-Core Compression (14 Core Layers = 655M body) ----
-        run_one("Frozen-LayerDrop-ShortGPT-14L", "50pct", Qwen25CST(hf, shortgpt_14, list(range(14)), shortgpt_14), lr=2e-3)
-        run_one("Frozen-LayerDrop-Matched14L", "50pct", Qwen25CST(hf, kept_14, list(range(14)), kept_14), lr=2e-3)
-        run_one("Frozen-LayerDrop-Matched14L-LoRA", "50pct", Qwen25CST(hf, kept_14, list(range(14)), kept_14, lora_rank=19), lr=1e-3)
-        run_one("Frozen-CoreFold-14to28-NoPin", "50pct", Qwen25CST(hf, kept_14, map_14to28, list(range(28))), lr=2e-3)
-        run_one("Frozen-CoreFold-14to28-Pin-r64", "50pct", Qwen25CST(hf, kept_14, map_14to28, list(range(28)), pipe_mode="pin", pipe_rank=64), lr=1.5e-3)
-        run_one("Frozen-CoreFold-14to28-Pout-r64", "50pct", Qwen25CST(hf, kept_14, map_14to28, list(range(28)), pipe_mode="pout", pipe_rank=64), lr=1.5e-3)
-        run_one("Frozen-CoreFold-14to28-Paired-r32", "50pct", Qwen25CST(hf, kept_14, map_14to28, list(range(28)), pipe_mode="paired", pipe_rank=32), lr=1.5e-3)
+        if not args.only_decoupled:
+            # ---- 50% Frozen-Core Compression (14 Core Layers = 655M body) ----
+            run_one("Frozen-LayerDrop-ShortGPT-14L", "50pct", Qwen25CST(hf, shortgpt_14, list(range(14)), shortgpt_14), lr=2e-3)
+            run_one("Frozen-LayerDrop-Matched14L", "50pct", Qwen25CST(hf, kept_14, list(range(14)), kept_14), lr=2e-3)
+            run_one("Frozen-LayerDrop-Matched14L-LoRA", "50pct", Qwen25CST(hf, kept_14, list(range(14)), kept_14, lora_rank=19), lr=1e-3)
+            run_one("Frozen-CoreFold-14to28-NoPin", "50pct", Qwen25CST(hf, kept_14, map_14to28, list(range(28))), lr=2e-3)
+            run_one("Frozen-CoreFold-14to28-Pin-r64", "50pct", Qwen25CST(hf, kept_14, map_14to28, list(range(28)), pipe_mode="pin", pipe_rank=64), lr=1.5e-3)
+            run_one("Frozen-CoreFold-14to28-Pout-r64", "50pct", Qwen25CST(hf, kept_14, map_14to28, list(range(28)), pipe_mode="pout", pipe_rank=64), lr=1.5e-3)
+            run_one("Frozen-CoreFold-14to28-Paired-r32", "50pct", Qwen25CST(hf, kept_14, map_14to28, list(range(28)), pipe_mode="paired", pipe_rank=32), lr=1.5e-3)
+        run_one("Frozen-CoreFold-14to28-DecoupledQKV-r21", "50pct", Qwen25CST(hf, kept_14, map_14to28, list(range(28)), pipe_mode="decoupled_qkv", pipe_rank=21), lr=1.5e-3)
 
-        # ---- 64% Extreme Frozen-Core Compression (10 Core Layers = 468M body) ----
-        run_one("Frozen-LayerDrop-Matched10L-LoRA", "64pct", Qwen25CST(hf, kept_10, list(range(10)), kept_10, lora_rank=27), lr=1e-3)
-        run_one("Frozen-CoreFold-10to28-NoPin", "64pct", Qwen25CST(hf, kept_10, map_10to28, list(range(28))), lr=2e-3)
-        run_one("Frozen-CoreFold-10to28-Paired-r32", "64pct", Qwen25CST(hf, kept_10, map_10to28, list(range(28)), pipe_mode="paired", pipe_rank=32), lr=1.5e-3)
+        if not args.only_decoupled:
+            # ---- 64% Extreme Frozen-Core Compression (10 Core Layers = 468M body) ----
+            run_one("Frozen-LayerDrop-Matched10L-LoRA", "64pct", Qwen25CST(hf, kept_10, list(range(10)), kept_10, lora_rank=27), lr=1e-3)
+            run_one("Frozen-CoreFold-10to28-NoPin", "64pct", Qwen25CST(hf, kept_10, map_10to28, list(range(28))), lr=2e-3)
+            run_one("Frozen-CoreFold-10to28-Paired-r32", "64pct", Qwen25CST(hf, kept_10, map_10to28, list(range(28)), pipe_mode="paired", pipe_rank=32), lr=1.5e-3)
+        run_one("Frozen-CoreFold-10to28-DecoupledQKV-r21", "64pct", Qwen25CST(hf, kept_10, map_10to28, list(range(28)), pipe_mode="decoupled_qkv", pipe_rank=21), lr=1.5e-3)
 
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         with open(args.out, "w") as f:

@@ -114,11 +114,12 @@ def plot_depth_ext(json_path: Path, out_png: Path) -> None:
     ax = axes[0]
     steps = np.arange(1, 33)
     curve_specs = [
-        ("CST-DepthExt-18L-LoRA-r10", "CST-DepthExt 18L (2.27M)", "#2ca02c", "-", 2.4),
-        ("CST-DepthExt-12L-LoRA-r16", "CST-DepthExt 12L (2.40M)", "#17becf", "-", 2.1),
+        ("CST-DepthExt-18L-DecoupledPipes-r14", "CST-18L DecoupledPipes (2.38M)", "#1b7837", "-", 2.5),
+        ("CST-DepthExt-18L-LoRA-r10", "CST-18L LoRA-r10 (2.27M)", "#2ca02c", "-.", 2.0),
+        ("CST-DepthExt-12L-DecoupledPipes-r21", "CST-12L DecoupledPipes (2.36M)", "#17becf", "-", 2.2),
+        ("CST-DepthExt-12L-Paired-r32", "CST-12L Paired Pipes (2.40M)", "#9467bd", ":", 1.8),
         ("DistilGPT2-FullFT-6L", "FullFT 6L (42.53M, forgets!)", "#d62728", "--", 1.9),
         ("DistilGPT2-LoRA-r32-6L", "LoRA-r32 6L (2.38M)", "#ff7f0e", "--", 1.9),
-        ("CST-DepthExt-12L-Paired-r32", "CST-12L Residual Paired", "#9467bd", ":", 1.6),
         ("CST-DepthExt-12L-RandomCore", "RandomCore 12L (Control)", "#7f7f7f", ":", 1.6),
     ]
     for key, lbl, col, ls, lw in curve_specs:
@@ -141,11 +142,12 @@ def plot_depth_ext(json_path: Path, out_png: Path) -> None:
     bar_specs = [
         ("CST-DepthExt-12L-RandomCore", "RandomCore\n12L"),
         ("CST-DepthExt-12L-NoPin", "CST-12L\nNoPin"),
-        ("CST-DepthExt-12L-Paired-r32", "CST-12L\nPaired"),
         ("DistilGPT2-LoRA-r32-6L", "LoRA-r32\n6L (2.38M)"),
         ("DistilGPT2-FullFT-6L", "FullFT\n6L (42.5M)"),
-        ("CST-DepthExt-12L-LoRA-r16", "CST-12L\n(2.40M)"),
-        ("CST-DepthExt-18L-LoRA-r10", "CST-18L\n(2.27M)"),
+        ("CST-DepthExt-12L-Paired-r32", "CST-12L\nPaired"),
+        ("CST-DepthExt-12L-LoRA-r16", "CST-12L\nLoRA-r16"),
+        ("CST-DepthExt-12L-DecoupledPipes-r21", "CST-12L\nDecoupled"),
+        ("CST-DepthExt-18L-DecoupledPipes-r14", "CST-18L\nDecoupled"),
     ]
     x = np.arange(len(bar_specs))
     w = 0.36
@@ -169,11 +171,11 @@ def plot_depth_ext(json_path: Path, out_png: Path) -> None:
     ax = axes[2]
     scatter_specs = [
         ("DistilGPT2-FullFT-6L", "FullFT-6L\n(42.5M train)", "#d62728", "o", 110, (1.5e5, 60.5)),
-        ("DistilGPT2-LoRA-r32-6L", "LoRA-r32-6L (2.38M)", "#ff7f0e", "o", 110, (180, 52.5)),
+        ("DistilGPT2-LoRA-r32-6L", "LoRA-r32-6L (2.38M)", "#ff7f0e", "o", 110, (180, 51.5)),
         ("CST-DepthExt-12L-NoPin", "CST-12L-NoPin", "#7f7f7f", "o", 90, (180, 41.5)),
-        ("CST-DepthExt-12L-Paired-r32", "CST-12L-Paired", "#9467bd", "o", 95, (180, 47.5)),
-        ("CST-DepthExt-12L-LoRA-r16", "CST-12L (2.40M)", "#17becf", "*", 230, (180, 63.0)),
-        ("CST-DepthExt-18L-LoRA-r10", "CST-18L (2.27M)", "#2ca02c", "*", 260, (180, 70.0)),
+        ("CST-DepthExt-12L-Paired-r32", "CST-12L-Paired (2.40M)", "#9467bd", "o", 100, (180, 59.5)),
+        ("CST-DepthExt-12L-DecoupledPipes-r21", "CST-12L-Decoupled (2.36M)", "#17becf", "*", 230, (180, 65.5)),
+        ("CST-DepthExt-18L-DecoupledPipes-r14", "CST-18L-Decoupled (2.38M)", "#2ca02c", "*", 270, (180, 71.0)),
     ]
     for key, lbl, col, mk, sz, (tx, ty) in scatter_specs:
         wt = np.mean([r["wt2_ppl_after"] for r in by[key]])

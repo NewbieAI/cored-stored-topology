@@ -2,6 +2,7 @@
 
 **Decoupling Atomic Transformer Primitives from Mutable Cross-Depth Execution Graphs**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24813478.svg)](https://doi.org/10.5281/zenodo.24813478)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.10+-ee4c2c.svg)](https://pytorch.org/)
@@ -66,28 +67,32 @@ Every existing pretrained Pre-LN Transformer—including modern GQA + RoPE + RMS
 | `Qwen2.5-1.5B` (Ref) | *Uncompressed 28L Zero-Shot* | 1,310.4M | 0 | 15.12 |
 | `Qwen2.5-1.5B` 50% Frozen | `Frozen-CoreFold-14to28-NoPin` | 655.3M | 0.09M | 93.14 ± 0.19 |
 | `Qwen2.5-1.5B` 50% Frozen | `Frozen-LayerDrop-Matched14L-LoRA` *(7 matrices, r=19)* | 666.2M | 11.01M | 32.07 ± 0.03 |
-| `Qwen2.5-1.5B` 50% Frozen | **`Frozen-CoreFold-14to28-Paired-r32`** *(residual pipes only)* | 666.3M | 11.10M | **31.26 ± 0.20** |
-| `Qwen2.5-1.5B` 64% Frozen | `Frozen-CoreFold-10to28-NoPin` / `Matched10L-LoRA` | 468M / 479M | 0.09M / 11.16M | 182.29 / 41.90 |
-| `Qwen2.5-1.5B` 64% Frozen | **`Frozen-CoreFold-10to28-Paired-r32`** *(10 Core layers)* | 479.1M | **11.10M** | **41.04 ± 0.17** |
+| `Qwen2.5-1.5B` 50% Frozen | `Frozen-CoreFold-14to28-DecoupledQKV-r21` | 666.1M | 10.93M | 31.78 ± 0.05 |
+| `Qwen2.5-1.5B` 50% Frozen | **`Frozen-CoreFold-14to28-Paired-r32`** *(residual pipes only)* | 666.3M | 11.10M | **31.27 ± 0.20** |
+| `Qwen2.5-1.5B` 64% Frozen | `Frozen-CoreFold-10to28-NoPin` / `Matched10L-LoRA` / `DecoupledQKV` | 468–479M | 0.09–11.16M | 182.30 / 41.90 / 41.95 |
+| `Qwen2.5-1.5B` 64% Frozen | **`Frozen-CoreFold-10to28-Paired-r32`** *(10 Core layers)* | 479.1M | **11.10M** | **41.03 ± 0.17** |
 
 ### 4. Zero-Core-Weight Depth Extension on Frozen `DistilGPT-2` ($6\text{L} \to 12\text{L} / 18\text{L}$)
 ![DistilGPT-2 Zero-Core-Weight Depth Extension](results/fig4_distilgpt2_depth_ext.png)
 ![Qwen2.5-1.5B Core Folding & NL Multi-Hop QA](results/fig5_qwen15b_and_nl_multihop.png)
 
-| Method (`DistilGPT-2` 6L Frozen Core) | Depth $L'$ | Trainable | $S_5$ Overall | $S_5$ Steps 9–16 | $S_5$ Steps 17–24 | NL QA $K=4$ | NL QA $K=8$ | Base WT2 PPL ($\mathcal{T}_0$) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `CST-DepthExt-12L-RandomCore` *(Control)* | 12 | 2.40M | 35.5% ± 1.7% | 24.1% | 20.3% | 25.6% | 20.3% | n/a |
-| `CST-DepthExt-12L-NoPin` | 12 | 0.04M | 42.1% ± 0.4% | 34.8% | 20.5% | — | — | 66.56 |
-| `CST-DepthExt-12L-Paired-r32` | 12 | 2.40M | 48.7% ± 1.6% | 53.4% | 22.9% | — | — | 66.56 |
-| `DistilGPT2-LoRA-r32-6L` | 6 | 2.38M | 52.7% ± 0.4% | 65.1% | 24.9% | 72.1% | 27.5% | 66.55 |
-| `DistilGPT2-FullFT-6L` | 6 | 42.53M | 55.2% ± 0.2% | 71.4% | 28.2% | 76.1% | 30.3% | 46.9k–33.8M *(collapsed)* |
-| **`CST-DepthExt-12L-LoRA-r16`** | **12** | 2.40M | **63.6% ± 1.9%** | **88.4%** | **43.5%** | **97.9%** | **59.9%** | **66.56** *(exact)* |
-| **`CST-DepthExt-18L-LoRA-r10`** | **18** | **2.27M** | **70.5% ± 2.1%** | **95.2%** | **59.1%** | **98.9%** | **63.5%** | **66.56** *(exact)* |
+| Method (`DistilGPT-2` 6L Frozen Core) | Depth $L'$ | Trainable | $S_5$ Overall | $S_5$ Steps 9–16 | $S_5$ Steps 17–24 | NL QA $K=4$ | NL QA $K=8$ | NL QA $K=12$ | Base WT2 PPL ($\mathcal{T}_0$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `CST-DepthExt-12L-RandomCore` *(Control)* | 12 | 2.40M | 35.5% ± 1.7% | 24.1% | 20.3% | 25.6% | 20.3% | 20.8% | n/a |
+| `CST-DepthExt-12L-NoPin` | 12 | 0.04M | 42.1% ± 0.4% | 34.8% | 20.5% | — | — | — | 66.56 |
+| `DistilGPT2-LoRA-r32-6L` | 6 | 2.38M | 52.7% ± 0.4% | 65.1% | 24.9% | 72.1% | 27.5% | 20.9% | 66.55 |
+| `DistilGPT2-FullFT-6L` | 6 | 42.53M | 55.2% ± 0.2% | 71.4% | 28.2% | 76.1% | 30.3% | 22.3% | 46.9k–33.8M *(collapsed)* |
+| `CST-DepthExt-12L-Paired-r32` *(fair lr=5e-4)* | 12 | 2.40M | 61.9% ± 1.1% | 86.0% | 39.5% | — | — | — | 66.56 |
+| `CST-DepthExt-12L-LoRA-r16` | 12 | 2.40M | 63.6% ± 1.9% | 88.4% | 43.5% | 97.9% | 59.9% | 31.8% | 66.56 |
+| **`CST-DepthExt-12L-DecoupledPipes-r21`** *(0 LoRA!)* | **12** | **2.36M** | **66.4% ± 0.8%** | **90.2%** | **50.1%** | 89.7% | 53.4% | 33.4% | **66.56** *(exact)* |
+| `CST-DepthExt-18L-LoRA-r10` | 18 | 2.27M | 70.5% ± 2.1% | 95.2% | 59.1% | **98.9%** | 63.5% | 32.6% | 66.56 |
+| **`CST-DepthExt-18L-DecoupledPipes-r14`** *(0 LoRA!)* | **18** | 2.38M | **70.6% ± 4.5%** | **93.6%** | **59.9%** | 98.4% | **66.0%** | **37.0%** | **66.56** *(exact)* |
 
-### 5. Documented Negative Results & Trade-Offs
-* **Step-0 unaligned counterfactual routing**, **mid-training hard rank/edge pruning**, **proximal-$\ell_1$ rank shrinkage**, and **step-1 Straight-Through Top-$k$ (`ST_Top4`)** all underperformed fixed low-rank pipes + 2-stage warmup-prune training.
-* **Naive full-stack looping** (re-running high-Block-Influence Layer 0 after the final layer) degrades depth extension; protecting boundary layers (`L0`, `L_{N-1}`) is required.
-* **Compute vs. Weight-Memory Trade-Off:** Core Folding maintains full execution depth $L$ while halving/quartering model weights, favoring memory-bandwidth-bound decoding over compute-bound prefill.
+### 5. Mechanistic Anatomy of Calling-Convention Pipes & Loop Topology
+![Mechanistic Anatomy of Calling-Convention Pipes](results/fig6_mechanism_anatomy.png)
+* **2×2 $Q$-$K$-$V$ Congruence Crossover:** Coupled `Paired` pipes win in-distribution Core Folding (`Qwen2.5`: `31.27` vs `31.78` Decoupled / `32.07` LoRA) by allocating budget into $1.5\times$ higher rank; **Decoupled $(P_Q, P_K, P_V)$ calling pipes** win out-of-distribution Depth Extension (`DistilGPT-2` 12L: `66.4%` vs `61.9%` Paired / `63.6%` LoRA; 3k-step ablation: `57.7%` vs `54.8%` Paired / `51.7%` LoRA across all 3 seeds).
+* **Falsifying naive $\ell_2$ rotation:** Adjacent frozen layers already share `0.95–0.97` cosine (`0.94–0.995` CKA) on `GPT-2`, closed-form $\ell_2$ pipes fail zero-backprop (`249–428` PPL vs `40.80` trained), and **6/6 trained folded GPT-2 layers steer *away* from $H_{c(l)}$ in cosine** while flipping `2.9%–4.3%` of frozen GELU neuron gates (`r_eff = 13.9–14.9/16`, skew fraction `0.71 ≈ 1/√2`).
+* **Documented Negative Results & Trade-Offs:** Closed-form $\ell_2$ zero-backprop alignment, depth-wise Attention Residuals (`AttnRes`: `+0.9%` noisy gain at `2.2×` runtime), non-alternating single-sublayer extra loops (`AttnOnly` / `FFNOnly`), step-0 unaligned routing, mid-training hard rank/edge pruning, proximal-$\ell_1$ rank shrinkage, step-1 Straight-Through Top-$k$ (`ST_Top4`), and naive endpoint-unprotected looping all underperformed.
 
 ---
 
@@ -113,10 +118,12 @@ Every existing pretrained Pre-LN Transformer—including modern GQA + RoPE + RMS
 │   ├── run_qwen15b_core_folding.py  # Qwen2.5-1.5B GQA/SwiGLU Core Folding (Table 4 / Fig 5)
 │   ├── run_distilgpt2_depth_ext.py  # DistilGPT-2 6L->12L/18L S5 depth extension (Table 5 / Fig 4)
 │   ├── run_nl_multihop_depth_ext.py # Natural-language zero-CoT multi-hop QA (Table 6 / Fig 5)
+│   ├── run_pipe_mechanism_audit.py    # Subspace geometry & trained GELU-steering audit (Fig 6A-B)
+│   ├── run_depth_mechanism_ablation.py # 3-seed Q-K-V coupling & topology ablations (Table 7 / Fig 6C)
 │   ├── probe_mechanisms.py    # Isolated first-principles mechanism probes (Suite D)
-│   └── make_*_figure*.py      # Publication figure generators (fig1–fig5)
-├── tests/                     # 12 unit tests (exact conversion, float64 fusion, zero forgetting)
-├── results/                   # Audited 3-seed JSON logs and Figures 1–5
+│   └── make_*_figure*.py      # Publication figure generators (fig1–fig6)
+├── tests/                     # 13 unit tests (exact conversion, float64 paired & decoupled-QKV fusion, zero forgetting)
+├── results/                   # Audited 3-seed JSON logs and Figures 1–6
 ├── paper/
 │   ├── arxiv/                 # Self-contained arXiv LaTeX source (main.tex, references.bib, figures/)
 │   └── cst_preprint.md        # Markdown preprint edition

@@ -5,8 +5,9 @@ type: software
 authors:
   - family-names: Tian
     given-names: Mingzhi
-version: "1.0.0-preprint"
-date-released: "2026-12-03"
+version: "2.0.0-preprint"
+doi: "10.5281/zenodo.24813478"
+date-released: "2026-12-04"
 license: Apache-2.0
 repository-code: "https://github.com/NewbieAI/cored-stored-topology"
 url: "https://github.com/NewbieAI/cored-stored-topology"

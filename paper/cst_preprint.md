@@ -14,9 +14,9 @@ Across five multi-seed (3-seed) empirical studies spanning from-scratch continua
 1. **Long-Horizon Continual Compositional Attention (`Suite E`, 16 tasks, zero replay):** Atomic single-head / FFN-slice CST achieves **98.64% ± 0.98%** accuracy (**0.00%** forgetting), outperforming both fixed-depth `LoRA-r16` (**82.43%**, +16.2%) and 16 independent Transformers (**92.75%**, +5.9%) with **1.55× faster** forward transfer, **9.8× fewer parameters** (`867k`; Core smaller than a single 4-layer Transformer), and constant $\mathcal{O}(L \cdot k)$ inference latency.
 2. **Real-World Continual Vision (`Split-CIFAR-100 ViT`, 10 tasks, from scratch, zero replay):** With 2-stage warmup-prune sparse training, CST strictly Pareto-dominates the entire `LoRA-r2/r4/r8` frontier on both task-incremental (**69.92%**) and task-agnostic 100-way class-incremental (**24.25%**) accuracy at fewer parameters than `LoRA-r2` (`1.98M`), and compresses all 10 tasks to **`1.31M` parameters** (28% smaller than a single 6-layer ViT; **13.9× smaller** than independent models) at **69.38% TIL**.
 3. **Post-Hoc Cross-Depth Core Folding on Pretrained LLMs (`GPT-2 124M` & `Qwen2.5-1.5B`, WikiText-2):** Folding 50% of a frozen pretrained Transformer's layers into a half-size Core while preserving full execution depth via calling-convention pipes drops perplexity by **-13.6 PPL** on frozen GPT-2 (`54.42 → 40.80`, beating **full fine-tuning** of the exact same 6 layers at `42.55` with 34× fewer trainable parameters) and by **-61.9 PPL** on frozen **Qwen2.5-1.5B** (`93.14 → 31.26`, outperforming exact parameter-matched 7-matrix `LoRA` at `32.07` over the same 14 layers; and **-141.3 PPL** at 64% compression). At 75% GPT-2 compression (3 Core layers across 12 depths), Core Folding beats matched LayerDrop by **-14.7 PPL** and WidthPrune by **-66.2 PPL**.
-4. **Zero-Core-Weight Depth Extension on Frozen Pretrained LLMs (`DistilGPT-2`, $6\text{L} \to 18\text{L}$):** Re-invoking frozen middle Core layers across 3× virtual depth with **fewer trainable adapter parameters than fixed-depth `LoRA-r32`** (`2.27M` vs `2.38M`), zero new Core weights, and bit-exact WikiText-2 preservation (`66.56` vs `>46k–33.8M` collapse for Full-FT) shatters the 6-layer serial depth wall on both the $\text{NC}^1$-complete 32-step $S_5$ Shell Game (**70.5% ± 2.1%** overall; **95.2%** on steps 9–16 [+23.8% over Full-FT]; **59.1%** on steps 17–24 [+30.9% over Full-FT]) and zero-CoT **Natural-Language Multi-Hop Entity-State QA** (**98.9%** at 4 sentences, **63.5%** at 8 sentences [+36.0% over LoRA / +33.2% over Full-FT], **32.6%** at 12 sentences), while a random-Core control collapses to pure chance (**21.0%** on NL QA; **35.5%** on $S_5$).
+4. **Zero-Core-Weight Depth Extension on Frozen Pretrained LLMs (`DistilGPT-2`, $6\text{L} \to 18\text{L}$):** Re-invoking frozen middle Core layers across 3× virtual depth using **100% pure algebraically fused decoupled calling-convention pipes** ($P_Q, P_K, P_V$, zero LoRA, `2.38M` trainable params matching fixed-depth `LoRA-r32`), zero new Core weights, and bit-exact WikiText-2 preservation (`66.56` vs `>46k–33.8M` collapse for Full-FT) shatters the 6-layer serial depth wall on both the $\text{NC}^1$-complete 32-step $S_5$ Shell Game (**70.6% ± 4.5%** overall; **93.6%** on steps 9–16; **59.9%** on steps 17–24 [+31.7% over Full-FT], with 12L decoupled pipes beating `12L-LoRA` by `+6.6%` on steps 17–24) and zero-CoT **Natural-Language Multi-Hop Entity-State QA** (**48.8% ± 3.0%** mean; **98.4%** at 4 sentences; **66.0%** at 8 sentences [+38.5% over LoRA / +35.7% over Full-FT]; **37.0%** at 12 sentences), while a random-Core control collapses to pure chance (**21.0%** on NL QA; **35.5%** on $S_5$).
 
-We also document rigorous negative results—including step-0 unaligned routing, proximal-$\ell_1$ rank shrinkage, step-1 straight-through Top-$k$ training, and naive endpoint-unprotected looping—clarifying exact architectural boundaries and trade-offs.
+We further establish *why* calling-convention pipes beat unconstrained LoRA at matched parameter budgets—proving a $(1+\rho)/2\times$ FFN rank-per-parameter advantage and a **$Q$-$K$-$V$ Congruence vs. Bilinear Re-Indexing** $2\times 2$ regime crossover across `Qwen2.5-1.5B` and `DistilGPT-2`—and show via a subspace-geometry audit that trained pipes operate by **loss-curvature nonlinear regime steering** (flipping 2.9%–4.3% of frozen GELU gates while steering away from $H_{c(l)}$ in $\ell_2$ cosine) rather than rigid coordinate rotation. We also document rigorous negative results—including closed-form $\ell_2$ zero-backprop alignment, depth-wise Attention Residuals (`AttnRes`) on looped $S_5$, step-0 unaligned routing, proximal-$\ell_1$ rank shrinkage, step-1 straight-through Top-$k$ training, and naive endpoint-unprotected looping.
 
 **Keywords:** Transformers, Cored Stored Topology, Continual Learning, Parameter-Efficient Fine-Tuning, Post-Hoc Model Compression, Core Folding, Calling-Convention Pipes, Looped Transformers, Latent Depth Extension.
 
@@ -196,12 +196,14 @@ To verify that CST Core Folding scales cleanly beyond GPT-2 to modern architectu
 | **50% (14 Core L):** `Frozen-CoreFold-14to28-Pin-r64` | `666.3M` | `11.10M` | `32.38 ± 0.23` | `60.7 ms` |
 | **50% (14 Core L):** `Frozen-CoreFold-14to28-Pout-r64` | `666.3M` | `11.10M` | `32.05 ± 0.09` | `60.4 ms` |
 | **50% (14 Core L):** `Frozen-LayerDrop-Matched14L-LoRA` *(r=19, 7 matrices)* | `666.2M` | `11.01M` | `32.07 ± 0.03` | `41.7 ms` |
-| **50% (14 Core L):** **`Frozen-CoreFold-14to28-Paired-r32`** | `666.3M` | `11.10M` | **`31.26 ± 0.20`** | `60.9 ms` |
-| **64% (10 Core L):** `Frozen-CoreFold-10to28-NoPin` | `468.1M` | `0.09M` | `182.29 ± 0.69` | `58.5 ms` |
+| **50% (14 Core L):** `Frozen-CoreFold-14to28-DecoupledQKV-r21` | `666.1M` | `10.93M` | `31.78 ± 0.05` | `64.7 ms` |
+| **50% (14 Core L):** **`Frozen-CoreFold-14to28-Paired-r32`** | `666.3M` | `11.10M` | **`31.27 ± 0.20`** | `60.9 ms` |
+| **64% (10 Core L):** `Frozen-CoreFold-10to28-NoPin` | `468.1M` | `0.09M` | `182.30 ± 0.69` | `58.5 ms` |
+| **64% (10 Core L):** `Frozen-CoreFold-10to28-DecoupledQKV-r21` | `478.9M` | `10.93M` | `41.95 ± 0.09` | `65.1 ms` |
 | **64% (10 Core L):** `Frozen-LayerDrop-Matched10L-LoRA` *(r=27, 7 matrices)* | `479.1M` | `11.16M` | `41.90 ± 0.01` | `32.0 ms` |
-| **64% (10 Core L):** **`Frozen-CoreFold-10to28-Paired-r32`** | `479.1M` | **`11.10M`** | **`41.04 ± 0.17`** | `63.2 ms` |
+| **64% (10 Core L):** **`Frozen-CoreFold-10to28-Paired-r32`** | `479.1M` | **`11.10M`** | **`41.03 ± 0.17`** | `63.2 ms` |
 
-Across all three seeds, calling-convention pipes drop frozen-Core perplexity by **-61.88 PPL** at 50% compression (`93.14 → 31.26`) and **-141.25 PPL** at 64% compression (`182.29 → 41.04`), consistently outperforming parameter-matched 7-matrix LoRA on the exact same frozen layers (`32.07` and `41.90`) using *only* residual-stream pipes outside the frozen GQA/SwiGLU blocks.
+Across all three seeds, coupled `Paired-r32` calling-convention pipes drop frozen-Core perplexity by **-61.87 PPL** at 50% compression (`93.14 → 31.27`) and **-141.27 PPL** at 64% compression (`182.30 → 41.03`), outperforming both 7-matrix LoRA (`32.07` / `41.90`) and lower-rank `DecoupledQKV-r21` (`31.78` / `41.95`)—confirming the in-distribution half of the $Q$-$K$-$V$ Congruence Bound (preserving Q-K congruence lets you allocate $1.5\times$ higher rank per pipe).
 
 ---
 
@@ -215,15 +217,16 @@ On the 32-step 5-Cup $S_5$ Shell Game (`6,000` steps, 3 seeds; Figure 4: `result
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `CST-DepthExt-12L-RandomCore` *(Control)* | 12 | `2.40M` | `35.5% ± 1.7%` | `76.4%` | `24.1% ± 1.7%` | `20.3% ± 0.1%` | `21.3%` | n/a |
 | `CST-DepthExt-12L-NoPin` | 12 | `0.04M` | `42.1% ± 0.4%` | `92.2%` | `34.8% ± 0.9%` | `20.5% ± 0.4%` | `20.7%` | `66.56` |
-| `CST-DepthExt-12L-Paired-r32` | 12 | `2.40M` | `48.7% ± 1.6%` | `98.4%` | `53.4% ± 4.4%` | `22.9% ± 1.2%` | `20.3%` | `66.56` |
 | `DistilGPT2-LoRA-r32-6L` | 6 | `2.38M` | `52.7% ± 0.4%` | `99.4%` | `65.1% ± 1.1%` | `24.9% ± 0.5%` | `21.3%` | `66.55` |
 | `DistilGPT2-FullFT-6L` | 6 | `42.53M` | `55.2% ± 0.2%` | `99.6%` | `71.4% ± 0.4%` | `28.2% ± 0.3%` | `21.5%` | `33.8M` *(collapsed)* |
-| **`CST-DepthExt-12L-LoRA-r16`** | **12** | `2.40M` | **`63.6% ± 1.9%`** | `99.9%` | **`88.4% ± 2.9%`** | **`43.5% ± 4.2%`** | `22.7%` | **`66.56`** *(exact)* |
-| **`CST-DepthExt-18L-LoRA-r10`** | **18** | **`2.27M`** | **`70.5% ± 2.1%`** | `100.0%` | **`95.2% ± 1.9%`** | **`59.1% ± 4.9%`** | **`27.7%`** | **`66.56`** *(exact)* |
+| `CST-DepthExt-12L-Paired-r32` *(fair lr=5e-4)* | 12 | `2.40M` | `61.9% ± 1.1%` | `100.0%` | `86.0% ± 1.8%` | `39.5% ± 2.1%` | `22.3%` | `66.56` |
+| `CST-DepthExt-12L-LoRA-r16` | 12 | `2.40M` | `63.6% ± 1.9%` | `99.9%` | `88.4% ± 2.9%` | `43.5% ± 4.2%` | `22.7%` | `66.56` |
+| **`CST-DepthExt-12L-DecoupledPipes-r21`** | **12** | **`2.36M`** | **`66.4% ± 0.8%`** | `99.9%` | **`90.2% ± 0.8%`** | **`50.1% ± 2.4%`** | `25.3%` | **`66.56`** *(exact)* |
+| `CST-DepthExt-18L-LoRA-r10` | 18 | `2.27M` | `70.5% ± 2.1%` | `100.0%` | `95.2% ± 1.9%` | `59.1% ± 4.9%` | `27.7%` | `66.56` |
+| **`CST-DepthExt-18L-DecoupledPipes-r14`** | **18** | `2.38M` | **`70.6% ± 4.5%`** | `100.0%` | **`93.6% ± 4.3%`** | **`59.9% ± 10.5%`** | **`28.9%`** | **`66.56`** *(exact)* |
 
-* **Shatters the 6-layer Full-FT ceiling:** Using **fewer trainable parameters than `LoRA-r32-6L`** (`2.27M` vs `2.38M`) and **18.7× fewer than `FullFT-6L`**, `CST-DepthExt-18L-LoRA-r10` gains **+30.1% over LoRA / +23.8% over Full-FT** on steps 9–16 and **+34.2% over LoRA / +30.9% over Full-FT** on steps 17–24 while keeping base WikiText-2 bit-exact.
+* **Pure calling-convention pipes unify all CST regimes:** Rectifying `Paired-r32` to the matched `lr=5e-4` raises it from the v1 over-stepped `lr=1.5e-3` artifact (`48.7%`) to **`61.9%`** (already beating `FullFT-6L` by `+6.7%`). Decoupling $(P_Q, P_K, P_V)$ lifts 12L pure calling pipes to **`66.4%`** (`17–24: 50.1%`, strictly beating `12L-LoRA-r16` across all 3 seeds), and 18L `DecoupledPipes-r14` reaches **`70.6%`** (`17–24: 59.9%`, `+31.7%` over Full-FT; best seed `76.8%` overall / `74.7%` on steps 17–24) with zero LoRA and exact WikiText-2 retention.
 * **The `RandomCore` control (`35.5%`, `17–24: 20.3%`)** confirms that frozen pretrained DistilGPT-2 Core weights provide essential computational structure—the `2.4M` adapters cannot solve deep serial tracking alone.
-* **In-Distribution vs. Out-of-Distribution Calling Adapters:** Residual-only `Paired` pipes suffice when reusing frozen layers *in-distribution* (Core Folding on English LM: `-13.6` to `-62.0` PPL), whereas *out-of-distribution* algorithmic Depth Extension benefits markedly from per-depth QKV/FFN calling adapters (`63.6%–70.5%` vs `48.7%`).
 
 ### 7.2 Natural-Language Multi-Hop Entity-State QA (Zero-CoT Single Forward Pass, 3 Seeds)
 
@@ -234,14 +237,27 @@ To verify that Zero-Core-Weight Depth Extension transfers from dense token-level
 | `CST-DepthExt-12L-RandomCore` *(Control)* | 12 | `2.40M` | `21.0% ± 0.7%` | `25.6% ± 1.7%` | `20.3% ± 0.4%` | `20.8% ± 2.8%` | `19.2%` | n/a |
 | `DistilGPT2-LoRA-r32-6L` | 6 | `2.38M` | `31.3% ± 2.0%` | `72.1% ± 7.9%` | `27.5% ± 1.2%` | `20.9% ± 1.1%` | `18.1%` | `66.55` |
 | `DistilGPT2-FullFT-6L` | 6 | `42.53M` | `33.6% ± 1.5%` | `76.1% ± 5.9%` | `30.3% ± 1.4%` | `22.3% ± 0.8%` | `18.4%` | `46,862` *(collapsed)* |
-| **`CST-DepthExt-12L-LoRA-r16`** | **12** | `2.40M` | **`46.2% ± 1.6%`** | **`97.9% ± 2.1%`** | **`59.9% ± 5.6%`** | **`31.8% ± 1.6%`** | `20.7%` | **`66.56`** *(exact)* |
-| **`CST-DepthExt-18L-LoRA-r10`** | **18** | **`2.27M`** | **`47.1% ± 1.8%`** | **`98.9% ± 0.4%`** | **`63.5% ± 3.4%`** | **`32.6% ± 4.8%`** | `21.7%` | **`66.56`** *(exact)* |
+| `CST-DepthExt-12L-DecoupledPipes-r21` | 12 | `2.36M` | `43.9% ± 8.0%` | `89.7% ± 12.2%` | `53.4% ± 19.4%` | `33.4% ± 6.1%` | `22.3%` | `66.56` |
+| `CST-DepthExt-12L-LoRA-r16` | 12 | `2.40M` | `46.2% ± 1.6%` | `97.9% ± 2.1%` | `59.9% ± 5.6%` | `31.8% ± 1.6%` | `20.7%` | `66.56` |
+| `CST-DepthExt-18L-LoRA-r10` | 18 | `2.27M` | `47.1% ± 1.8%` | **`98.9% ± 0.4%`** | `63.5% ± 3.4%` | `32.6% ± 4.8%` | `21.7%` | `66.56` |
+| **`CST-DepthExt-18L-DecoupledPipes-r14`** | **18** | `2.38M` | **`48.8% ± 3.0%`** | `98.4% ± 0.4%` | **`66.0% ± 8.1%`** | **`37.0% ± 5.9%`** | **`23.3%`** | **`66.56`** *(exact)* |
 
-On authentic English multi-hop QA, the `RandomCore` sanity control sits at **pure random chance (`21.0%`)**, proving that pretrained English language circuits inside the frozen Core are strictly required. Extending depth from `6L → 18L` over that frozen Core with `2.27M` parameters (fewer than `LoRA-r32-6L`) more than **doubles** single-pass QA accuracy at $K=8$ English swap sentences (**`63.5%` vs `27.5%` LoRA / `30.3%` Full-FT**) and lifts $K=4$ from `72.1%`/`76.1%` to **`98.9%`** while preserving base WikiText-2 bit-exactly (`66.56` vs `46,862` for Full-FT).
+On authentic English multi-hop QA, the `RandomCore` sanity control sits at **pure random chance (`21.0%`)**, proving that pretrained English language circuits inside the frozen Core are strictly required. Extending depth from `6L → 18L` over that frozen Core with 100% pure calling-convention pipes (`CST-DepthExt-18L-DecoupledPipes-r14`) achieves the best mean accuracy (**`48.8%`**), $K=8$ (**`66.0%`**, `2.4×` LoRA-6L), and $K=12$ (**`37.0%`**, `+4.4%` over 18L-LoRA) while preserving base WikiText-2 bit-exactly (`66.56` vs `46,862` for Full-FT).
 
 ---
 
-## 8. Limitations, Negative Results & Trade-Offs
+## 8. Mechanistic Anatomy of Calling-Convention Pipes & Loop Topology
+
+Auditing `GPT-2`, `Qwen2.5-1.5B`, and `DistilGPT-2` (`results/pipe_mechanism_audit.json`, `results/depth_mechanism_ablation_3seeds.json`; Figure 6: `results/fig6_mechanism_anatomy.png`) reveals:
+1. **Falsifying naive $\ell_2$ cross-depth rotation:** Adjacent frozen layers already share `0.946–0.971` raw cosine (`0.938–0.995` CKA) on `GPT-2` and `0.860–0.901` (`0.935–0.982` CKA) on `Qwen2.5-1.5B`. Closed-form $\ell_2$ alignment pipes fail zero-backprop (`249–428` PPL on GPT-2; `3,192–26,044` on Qwen2.5 vs. `40.80` / `31.27` trained). Across **6/6 trained folded GPT-2 layers**, $P_{\text{in}}$ actually *decreases* cosine similarity to $H_{c(l)}$ while saturating effective rank (`13.9–14.9 / 16`), learning near-orthogonal read/write subspaces (`skew = 0.71 ≈ 1/√2`), and flipping **`2.9%–4.3%`** of frozen GELU neuron gates—steering frozen nonlinearities along loss-curvature directions.
+2. **3-seed calling-convention & topology ablations (`DistilGPT-2` 12L $S_5$, 3,000 steps, matched `~2.36M`, `lr=5e-4`):**
+   * **`Decoupled-QKV-Pipes-r21` (`57.7% ± 1.5%`, `s9–16: 77.7%`) > `Paired-Residual-r32` (`54.8% ± 0.3%`, `69.2%`) > `PerDepth-LoRA-r16` (`51.7% ± 0.8%`, `62.6%`)** on every single seed—confirming the $Q$-$K$-$V$ Coupling Theorem.
+   * **Interleaved Attn+FFN required:** Non-alternating `AttnOnly` (`50.6%`) and `FFNOnly` (`48.0%`) extra loops both degrade performance.
+   * **Schedule invariance & negative `AttnRes` result:** Cyclic (`51.7%`) ≈ Local Stutter (`51.2%`); adding depth-wise Attention Residuals (`Topo-Cyclic+AttnRes-LoRA`: `52.6% ± 1.6%`) gives negligible gain at `2.2×` wall-clock cost.
+
+---
+
+## 9. Limitations, Negative Results & Trade-Offs
 
 1. **Compute vs. Weight-Memory Trade-Off in Core Folding & Depth Extension:** Core Folding keeps full execution depth $L$ (matching original 12L/28L FLOPs while cutting model weights 50%–75%), which benefits VRAM- and memory-bandwidth-bound decoding rather than compute-bound prefill. Likewise, Depth Extension spends extra latent FLOPs ($L' > L$) in exchange for higher single-pass serial reasoning depth without chain-of-thought tokens or new Core weights.
 2. **From-Scratch Training Overhead:** Although 2-stage warmup-prune training cuts ViT training time nearly in half (`343s → 177s`), from-scratch CST remains ~2.5×–3× slower to train than fixed-depth `LoRA` (`64s–73s`) because initial exploration sweeps over active Core units. Pretrained-to-CST conversion avoids this cost by anchoring at $\mathcal{T}_0$.
@@ -250,6 +266,6 @@ On authentic English multi-hop QA, the `RandomCore` sanity control sits at **pur
 
 ---
 
-## 9. Conclusion
+## 10. Conclusion
 
 Decoupling Transformer weights into a depth-agnostic **Core** and mutable **Stored Topologies** with calling-convention adapters unifies continual learning, post-hoc model compression, and latent depth extension under a single exact framework. From scratch, atomic CST achieves zero forgetting, sub-linear Core saturation, and strong Pareto dominance over LoRA across compositional attention and continual vision. Applied losslessly to pretrained LLMs—up to modern 1.5B GQA/RoPE/SwiGLU models—CST enables frozen-Core 50%–75% folding that beats matched layer dropping and LoRA, as well as zero-Core-weight latent depth extension that breaks a pretrained model's own Full-FT serial depth wall without forgetting a single bit of its base capabilities.

@@ -28,6 +28,7 @@ def main() -> None:
         ("Frozen-LayerDrop-ShortGPT-14L", "ShortGPT 14L\nLN only", "#d62728"),
         ("Frozen-CoreFold-14to28-Pin-r64", "CoreFold\n+P_in (11.1M)", "#1f77b4"),
         ("Frozen-LayerDrop-Matched14L-LoRA", "Matched 14L\n+LoRA (11.0M)", "#9467bd"),
+        ("Frozen-CoreFold-14to28-DecoupledQKV-r21", "CoreFold\nDecoupled (10.9M)", "#17becf"),
         ("Frozen-CoreFold-14to28-Paired-r32", "CoreFold CST\n+Paired (11.1M)", "#2ca02c"),
     ]
     x = np.arange(len(specs50))
@@ -51,6 +52,7 @@ def main() -> None:
     specs64 = [
         ("Frozen-CoreFold-10to28-NoPin", "CoreFold 10→28\nNoPin (0.09M)", "#8c8c8c"),
         ("Frozen-LayerDrop-Matched10L-LoRA", "Matched 10L\n+LoRA (11.16M)", "#9467bd"),
+        ("Frozen-CoreFold-10to28-DecoupledQKV-r21", "CoreFold 10→28\nDecoupled (10.9M)", "#17becf"),
         ("Frozen-CoreFold-10to28-Paired-r32", "CoreFold 10→28\n+Paired (11.10M)", "#2ca02c"),
     ]
     x = np.arange(len(specs64))
@@ -78,8 +80,9 @@ def main() -> None:
             nby[r["name"]].append(r)
         ks = [4, 8, 12, 16, 20]
         curve_specs = [
-            ("CST-DepthExt-18L-LoRA-r10", "CST-DepthExt 18L (2.27M)", "#2ca02c", "-", 2.3),
-            ("CST-DepthExt-12L-LoRA-r16", "CST-DepthExt 12L (2.40M)", "#17becf", "-", 2.0),
+            ("CST-DepthExt-18L-DecoupledPipes-r14", "CST-18L DecoupledPipes (2.38M)", "#1b7837", "-", 2.5),
+            ("CST-DepthExt-18L-LoRA-r10", "CST-18L LoRA-r10 (2.27M)", "#2ca02c", "-.", 2.0),
+            ("CST-DepthExt-12L-LoRA-r16", "CST-12L LoRA-r16 (2.40M)", "#17becf", "-", 1.9),
             ("DistilGPT2-FullFT-6L", "FullFT 6L (42.5M, forgets!)", "#d62728", "--", 1.8),
             ("DistilGPT2-LoRA-r32-6L", "LoRA-r32 6L (2.38M)", "#ff7f0e", "--", 1.8),
             ("CST-DepthExt-12L-RandomCore", "RandomCore 12L (Control)", "#7f7f7f", ":", 1.6),

@@ -63,7 +63,7 @@ def sample_shell_game(batch_size: int, n_steps: int, rng: torch.Generator) -> tu
 class FastDepthExtCST(nn.Module):
     """Exact Depth-Extended Stored Topology over frozen HF GPT-2 Core layers.
 
-    Supports adapter_mode in {'none', 'shared_paired', 'per_depth_lora'}.
+    Supports adapter_mode in {'none', 'shared_paired', 'decoupled_qkv_pipes', 'per_depth_lora'}.
     Base topology T_0 is bit-exact preserved via snapshot/restore on frozen Core weights.
     """
 
@@ -119,6 +119,10 @@ class FastDepthExtCST(nn.Module):
                 for k in ("a_in", "a_out", "f_in", "f_out"):
                     slot.register_parameter(f"{k}_U", nn.Parameter(torch.zeros(d, rank)))
                     slot.register_parameter(f"{k}_V", nn.Parameter(torch.randn(d, rank) * std))
+            elif adapter_mode == "decoupled_qkv_pipes" and rank > 0:
+                for k in ("q_in", "k_in", "v_in", "a_out", "f_in", "f_out"):
+                    slot.register_parameter(f"{k}_U", nn.Parameter(torch.zeros(d, rank)))
+                    slot.register_parameter(f"{k}_V", nn.Parameter(torch.randn(d, rank) * std))
 
             self.slots.append(slot)
         self.ln_f = copy.deepcopy(self.base.transformer.ln_f)
@@ -150,7 +154,15 @@ class FastDepthExtCST(nn.Module):
             if self.adapter_mode == "shared_paired" and self.rank > 0:
                 h1 = h1 + (h1 @ slot.a_in_V) @ slot.a_in_U.T
             qkv = blk.attn.c_attn(h1)
-            if self.adapter_mode == "per_depth_lora" and self.rank > 0:
+            if self.adapter_mode == "decoupled_qkv_pipes" and self.rank > 0:
+                # Exact algebraic post-LN fusion for decoupled calling pipes P_Q, P_K, P_V:
+                # (h + (h V_q) U_q^T) W_q = h W_q + (h V_q)(U_q^T W_q)
+                W_q, W_k, W_v = blk.attn.c_attn.weight.split(d, dim=1)
+                dq = (h1 @ slot.q_in_V) @ (slot.q_in_U.T @ W_q)
+                dk = (h1 @ slot.k_in_V) @ (slot.k_in_U.T @ W_k)
+                dv = (h1 @ slot.v_in_V) @ (slot.v_in_U.T @ W_v)
+                qkv = qkv + torch.cat([dq, dk, dv], dim=-1)
+            elif self.adapter_mode == "per_depth_lora" and self.rank > 0:
                 qkv = qkv + slot["qkv_B"](slot["qkv_A"](h1)) * self.scale
             q, k, v = qkv.split(d, dim=-1)
             q = q.view(B, T, H, dh).transpose(1, 2)
@@ -161,12 +173,12 @@ class FastDepthExtCST(nn.Module):
             y_a = blk.attn.c_proj(ao)
             if self.adapter_mode == "per_depth_lora" and self.rank > 0:
                 y_a = y_a + slot["o_B"](slot["o_A"](ao)) * self.scale
-            elif self.adapter_mode == "shared_paired" and self.rank > 0:
+            elif self.adapter_mode in ("shared_paired", "decoupled_qkv_pipes") and self.rank > 0:
                 y_a = y_a + (y_a @ slot.a_out_V) @ slot.a_out_U.T
             x = x + slot.g_a * y_a
 
             h2 = slot["ln_2"](x)
-            if self.adapter_mode == "shared_paired" and self.rank > 0:
+            if self.adapter_mode in ("shared_paired", "decoupled_qkv_pipes") and self.rank > 0:
                 h2 = h2 + (h2 @ slot.f_in_V) @ slot.f_in_U.T
             f1 = blk.mlp.c_fc(h2)
             if self.adapter_mode == "per_depth_lora" and self.rank > 0:
@@ -175,7 +187,7 @@ class FastDepthExtCST(nn.Module):
             y_f = blk.mlp.c_proj(f1)
             if self.adapter_mode == "per_depth_lora" and self.rank > 0:
                 y_f = y_f + slot["fc2_B"](slot["fc2_A"](f1)) * self.scale
-            elif self.adapter_mode == "shared_paired" and self.rank > 0:
+            elif self.adapter_mode in ("shared_paired", "decoupled_qkv_pipes") and self.rank > 0:
                 y_f = y_f + (y_f @ slot.f_out_V) @ slot.f_out_U.T
             x = x + slot.g_f * y_f
 
@@ -273,6 +285,7 @@ def main() -> None:
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     parser.add_argument("--steps", type=int, default=6000)
     parser.add_argument("--out", type=str, default="results/distilgpt2_depth_ext_6k_3seeds.json")
+    parser.add_argument("--only-pipes", action="store_true", help="Run only rectified Paired + Decoupled-QKV pipes and merge into --out")
     args = parser.parse_args()
 
     hf_base = AutoModelForCausalLM.from_pretrained("distilgpt2").eval()
@@ -294,6 +307,14 @@ def main() -> None:
     mask_18 = [False, False, False, False, False] + [True] * 12 + [False]
 
     results: List[Dict] = []
+    if args.only_pipes and Path(args.out).exists():
+        old = json.loads(Path(args.out).read_text())
+        replace_names = {
+            "CST-DepthExt-12L-Paired-r32",
+            "CST-DepthExt-12L-DecoupledPipes-r21",
+            "CST-DepthExt-18L-DecoupledPipes-r14",
+        }
+        results = [r for r in old if not (r["name"] in replace_names and r["seed"] in args.seeds)]
 
     for seed in args.seeds:
         print(f"\n================ SEED {seed} ================")
@@ -307,67 +328,84 @@ def main() -> None:
             e = res["eval"]
             ws = f"WT2={res['wt2_ppl_after']}" if "wt2_ppl_after" in res else "WT2=n/a"
             print(
-                f"{name:30s} | tr={res['trainable_params']/1e6:5.2f}M | mean={100*e['mean']:5.1f}% "
+                f"{name:35s} | tr={res['trainable_params']/1e6:5.2f}M | mean={100*e['mean']:5.1f}% "
                 f"| 1-8={100*e['s1_8']:5.1f}% 9-16={100*e['s9_16']:5.1f}% 17-24={100*e['s17_24']:5.1f}% 25-32={100*e['s25_32']:5.1f}% "
-                f"| {ws} | t={res['runtime_s']}s"
+                f"| {ws} | t={res['runtime_s']}s",
+                flush=True,
             )
 
-        # 1) DistilGPT2-LoRA-r32-6L (L=6, 2.38M)
-        m = inject_gpt2_lora(hf_base, rank=32, alpha=64.0, include_mlp=True, train_ln=True)
-        record("DistilGPT2-LoRA-r32-6L", train_one(m, True, vx, vy, steps=args.steps, lr=5e-4, seed=seed), wt_base)
-        del m; torch.cuda.empty_cache()
+        if not args.only_pipes:
+            # 1) DistilGPT2-LoRA-r32-6L (L=6, 2.38M)
+            m = inject_gpt2_lora(hf_base, rank=32, alpha=64.0, include_mlp=True, train_ln=True)
+            record("DistilGPT2-LoRA-r32-6L", train_one(m, True, vx, vy, steps=args.steps, lr=5e-4, seed=seed), wt_base)
+            del m; torch.cuda.empty_cache()
 
-        # 2) DistilGPT2-FullFT-6L (L=6, 42.53M unfrozen!)
-        m = copy.deepcopy(hf_base)
-        m.transformer.wte.weight.requires_grad = False
-        m.transformer.wpe.weight.requires_grad = False
-        res = train_one(m, True, vx, vy, steps=args.steps, lr=2e-4, seed=seed)
-        wt_ft = eval_wt2_logits_fn(lambda x: m(x).logits, wt_blocks)
-        record("DistilGPT2-FullFT-6L", res, wt_ft)
-        del m; torch.cuda.empty_cache()
+            # 2) DistilGPT2-FullFT-6L (L=6, 42.53M unfrozen!)
+            m = copy.deepcopy(hf_base)
+            m.transformer.wte.weight.requires_grad = False
+            m.transformer.wpe.weight.requires_grad = False
+            res = train_one(m, True, vx, vy, steps=args.steps, lr=2e-4, seed=seed)
+            wt_ft = eval_wt2_logits_fn(lambda x: m(x).logits, wt_blocks)
+            record("DistilGPT2-FullFT-6L", res, wt_ft)
+            del m; torch.cuda.empty_cache()
 
-        # 3) CST-DepthExt-12L-NoPin (L'=12 ablation, no pipes)
-        m = FastDepthExtCST(hf_base, sched_12, mask_12, adapter_mode="none", rank=0, init_extra_gate=0.1)
-        res = train_one(m, False, vx, vy, steps=args.steps, lr=2e-3, seed=seed)
-        wt_c = eval_wt2_logits_fn(m.forward_base, wt_blocks)
-        record("CST-DepthExt-12L-NoPin", res, wt_c)
-        del m; torch.cuda.empty_cache()
+            # 3) CST-DepthExt-12L-NoPin (L'=12 ablation, no pipes)
+            m = FastDepthExtCST(hf_base, sched_12, mask_12, adapter_mode="none", rank=0, init_extra_gate=0.1)
+            res = train_one(m, False, vx, vy, steps=args.steps, lr=2e-3, seed=seed)
+            wt_c = eval_wt2_logits_fn(m.forward_base, wt_blocks)
+            record("CST-DepthExt-12L-NoPin", res, wt_c)
+            del m; torch.cuda.empty_cache()
 
-        # 4) CST-DepthExt-12L-Paired-r32 (L'=12, residual P_in/P_out pipes, 2.40M)
+        # 4) CST-DepthExt-12L-Paired-r32 (L'=12, coupled residual P_in/P_out pipes, 2.40M, matched lr=5e-4!)
         m = FastDepthExtCST(hf_base, sched_12, mask_12, adapter_mode="shared_paired", rank=32, init_extra_gate=0.1)
-        res = train_one(m, False, vx, vy, steps=args.steps, lr=1.5e-3, seed=seed)
+        res = train_one(m, False, vx, vy, steps=args.steps, lr=5e-4, seed=seed)
         wt_c = eval_wt2_logits_fn(m.forward_base, wt_blocks)
         record("CST-DepthExt-12L-Paired-r32", res, wt_c)
         del m; torch.cuda.empty_cache()
 
-        # 5) CST-DepthExt-12L-LoRA-r16 (L'=12, per-depth QKV/FFN adapters, 2.36M)
-        m = FastDepthExtCST(hf_base, sched_12, mask_12, adapter_mode="per_depth_lora", rank=16, alpha=32.0, init_extra_gate=0.1)
+        # 4b) CST-DepthExt-12L-DecoupledPipes-r21 (L'=12, decoupled pure input pipes P_Q/P_K/P_V + P_out + FFN pipes, 2.36M!)
+        m = FastDepthExtCST(hf_base, sched_12, mask_12, adapter_mode="decoupled_qkv_pipes", rank=21, init_extra_gate=0.1)
         res = train_one(m, False, vx, vy, steps=args.steps, lr=5e-4, seed=seed)
         wt_c = eval_wt2_logits_fn(m.forward_base, wt_blocks)
-        record("CST-DepthExt-12L-LoRA-r16", res, wt_c)
+        record("CST-DepthExt-12L-DecoupledPipes-r21", res, wt_c)
         del m; torch.cuda.empty_cache()
 
-        # 6) CST-DepthExt-18L-LoRA-r10 (L'=18 = 3x depth, 2.21M — FEWER params than LoRA-r32-6L!)
-        m = FastDepthExtCST(hf_base, sched_18, mask_18, adapter_mode="per_depth_lora", rank=10, alpha=20.0, init_extra_gate=0.1)
+        # 4c) CST-DepthExt-18L-DecoupledPipes-r14 (L'=18, 2.34M < LoRA-r32-6L, 100% pure calling pipes!)
+        m = FastDepthExtCST(hf_base, sched_18, mask_18, adapter_mode="decoupled_qkv_pipes", rank=14, init_extra_gate=0.1)
         res = train_one(m, False, vx, vy, steps=args.steps, lr=5e-4, seed=seed)
         wt_c = eval_wt2_logits_fn(m.forward_base, wt_blocks)
-        record("CST-DepthExt-18L-LoRA-r10", res, wt_c)
+        record("CST-DepthExt-18L-DecoupledPipes-r14", res, wt_c)
         del m; torch.cuda.empty_cache()
 
-        # 7) X-RAY CONTROL: CST-DepthExt-12L-RandomCore (random frozen 6L Core + exact same 2.36M adapters!)
-        hf_rand = copy.deepcopy(hf_base)
-        g = torch.Generator().manual_seed(999 + seed)
-        with torch.no_grad():
-            for blk in hf_rand.transformer.h:
-                for p in blk.parameters():
-                    if p.ndim >= 2:
-                        p.normal_(0.0, max(float(p.std().item()), 0.02), generator=g)
-                    else:
-                        p.zero_()
-        m = FastDepthExtCST(hf_rand, sched_12, mask_12, adapter_mode="per_depth_lora", rank=16, alpha=32.0, init_extra_gate=0.1)
-        res = train_one(m, False, vx, vy, steps=args.steps, lr=5e-4, seed=seed)
-        record("CST-DepthExt-12L-RandomCore", res, None)
-        del m; torch.cuda.empty_cache()
+        if not args.only_pipes:
+            # 5) CST-DepthExt-12L-LoRA-r16 (L'=12, per-depth QKV/FFN adapters, 2.36M)
+            m = FastDepthExtCST(hf_base, sched_12, mask_12, adapter_mode="per_depth_lora", rank=16, alpha=32.0, init_extra_gate=0.1)
+            res = train_one(m, False, vx, vy, steps=args.steps, lr=5e-4, seed=seed)
+            wt_c = eval_wt2_logits_fn(m.forward_base, wt_blocks)
+            record("CST-DepthExt-12L-LoRA-r16", res, wt_c)
+            del m; torch.cuda.empty_cache()
+
+            # 6) CST-DepthExt-18L-LoRA-r10 (L'=18 = 3x depth, 2.21M — FEWER params than LoRA-r32-6L!)
+            m = FastDepthExtCST(hf_base, sched_18, mask_18, adapter_mode="per_depth_lora", rank=10, alpha=20.0, init_extra_gate=0.1)
+            res = train_one(m, False, vx, vy, steps=args.steps, lr=5e-4, seed=seed)
+            wt_c = eval_wt2_logits_fn(m.forward_base, wt_blocks)
+            record("CST-DepthExt-18L-LoRA-r10", res, wt_c)
+            del m; torch.cuda.empty_cache()
+
+            # 7) Control: CST-DepthExt-12L-RandomCore (random frozen 6L Core + exact same 2.36M adapters!)
+            hf_rand = copy.deepcopy(hf_base)
+            g = torch.Generator().manual_seed(999 + seed)
+            with torch.no_grad():
+                for blk in hf_rand.transformer.h:
+                    for p in blk.parameters():
+                        if p.ndim >= 2:
+                            p.normal_(0.0, max(float(p.std().item()), 0.02), generator=g)
+                        else:
+                            p.zero_()
+            m = FastDepthExtCST(hf_rand, sched_12, mask_12, adapter_mode="per_depth_lora", rank=16, alpha=32.0, init_extra_gate=0.1)
+            res = train_one(m, False, vx, vy, steps=args.steps, lr=5e-4, seed=seed)
+            record("CST-DepthExt-12L-RandomCore", res, None)
+            del m; torch.cuda.empty_cache()
 
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         with open(args.out, "w") as f:
