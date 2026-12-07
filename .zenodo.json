@@ -1,12 +1,15 @@
 {
   "title": "Cored Stored Topology: Decoupling Atomic Transformer Primitives from Mutable Cross-Depth Execution Graphs",
-  "description": "Code, exact pretrained-to-CST converters (GPT-2, DistilGPT-2, Qwen2.5-1.5B), 3-seed empirical logs, mechanistic audits, figures, and arXiv preprint bundle for Cored Stored Topology (CST), Post-Hoc Core Folding, and Zero-Core-Weight Latent Depth Extension.",
+  "description": "Code, pretrained-to-CST converters (GPT-2, DistilGPT-2, Qwen2.5-1.5B), 3-seed empirical logs, mechanistic audits, operational call analyses, figures, and arXiv preprint bundle for Cored Stored Topology (CST), Post-Hoc Core Folding, and Zero-Core-Weight Latent Depth Extension.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
   "creators": [
     {
       "name": "Tian, Mingzhi"
+    },
+    {
+      "name": "Wang, Ying"
     }
   ],
   "keywords": [
