@@ -18,18 +18,18 @@ Standard fine-tuning and parameter-efficient adapter recipes (e.g., LoRA) inheri
 ### 1. Anchor 1 — Learned Atomic Continual Reuse (`Suite E`, Fresh Independent Test Split, Matched 97-Epoch Ceiling)
 ![Suite E 16-Task Scaling](results/fig1_suite_e_scaling.png)
 
-| Order | Method | Val Acc | **Fresh Test Acc** | Solved ($\ge 90\%$) | Active Params | Packed Disk (Tensors) MB | Updates | Time |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`Order-A`** | `LoRA-Frozen-r16` | 85.75% ± 2.99% | 85.73% ± 2.97% | 39/48 | 2,005k | — | 17,968 | 68.9s |
-| **`Order-A`** | `Independent-16x` | 90.42% ± 1.20% | 90.47% ± 1.19% | 41/48 | 8,483k | 34.58 (34.32) | 11,360 | **33.8s** |
-| **`Order-A`** | `CST-FixedDepth-Atomic-Top6` | 87.83% ± 6.92% | 87.81% ± 7.04% | 32/48 | 1,008k | — | 21,376 | 193.7s |
-| **`Order-A`** | **`CST-FusedEdge-Top6`** | 98.64% ± 0.98% | **98.64% ± 1.02%** | **47/48** | **867k** | **3.66 (3.50)** *(9.45×)* | 13,493 | 143.2s |
-| **`Order-B`** | `LoRA-Frozen-r16` | 86.55% ± 4.58% | 86.58% ± 4.47% | 39/48 | 2,005k | — | 18,704 | 73.0s |
-| **`Order-B`** | `Independent-16x` | 93.26% ± 0.93% | 93.26% ± 0.93% | **43/48** | 8,483k | 34.58 (34.32) | 11,707 | **36.6s** |
-| **`Order-B`** | `CST-FixedDepth-Atomic-Top6` | 95.15% ± 2.05% | **95.15% ± 2.04%** | 41/48 | **862k** | — | 20,651 | 182.6s |
-| **`Order-B`** | `CST-FusedEdge-Top6` | 92.83% ± 5.59% | 92.82% ± 5.61% | 42/48 | 953k | **4.00 (3.84)** *(8.65×)* | 14,283 | 156.8s |
+| Order | Method | Val Acc | **Fresh Test Acc** | Test $\ge 90\%$ | Active Params | Packed Disk (Tensors) MB | Updates | Time | Val `ep90` (cap 85) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`Order-A`** | `LoRA-Frozen-r16` | 85.75% ± 2.99% | 85.73% ± 2.97% | 39/48 | 2,005k | — | 17,968 | 68.9s | 63.0 / 59.5 |
+| **`Order-A`** | `Independent-16x` | 90.42% ± 1.20% | 90.47% ± 1.19% | 41/48 | 8,483k | 34.58 (34.32) | 11,360 | **33.8s** | 31.0 / 36.2 |
+| **`Order-A`** | `CST-FixedDepth-Atomic-Top6` | 87.83% ± 6.92% | 87.81% ± 7.04% | 32/48 | 1,008k | — | 21,376 | 193.7s | 73.0 / 61.4 |
+| **`Order-A`** | **`CST-FusedEdge-Top6`** | 98.64% ± 0.98% | **98.64% ± 1.02%** | **47/48** | **867k** | **3.66 (3.50)** *(9.45×)* | 13,493 | 143.2s | **23.0 / 31.9** |
+| **`Order-B`** | `LoRA-Frozen-r16` | 86.55% ± 4.58% | 86.58% ± 4.47% | 39/48 | 2,005k | — | 18,704 | 73.0s | 58.0 / 59.1 |
+| **`Order-B`** | `Independent-16x` | 93.26% ± 0.93% | 93.26% ± 0.93% | **43/48** | 8,483k | 34.58 (34.32) | 11,707 | **36.6s** | 34.0 / 35.0 |
+| **`Order-B`** | `CST-FixedDepth-Atomic-Top6` | 95.15% ± 2.05% | **95.15% ± 2.04%** | 41/48 | **862k** | — | 20,651 | 182.6s | 49.0 / 50.8 |
+| **`Order-B`** | `CST-FusedEdge-Top6` | 92.83% ± 5.59% | 92.82% ± 5.61% | 42/48 | 953k | **4.00 (3.84)** *(8.65×)* | 14,283 | 156.8s | **28.0 / 37.6** |
 
-* Uncompacted PyTorch state dict allocates `6.11M` params (`24.46 MB`); physically packing active Core slots and `int16`-indexed edges shrinks on-disk storage to `3.66–4.00 MB` (`8.65×–9.45×` smaller than `Independent-16x`'s `34.58 MB`, verified to `0.0` CPU reload parity in `tests/test_scalable_cst.py`).
+* Uncompacted PyTorch state dict allocates `6.11M` params (`24.46 MB`); physically packing active Core slots and `int16`-indexed edges shrinks on-disk storage to `3.66–4.00 MB` (`8.65×–9.45×` smaller than `Independent-16x`'s `34.58 MB`). Replaying all 6 trained checkpoints (`results/suite_e_packed_parity_3seeds.json`) confirms **bit-exact reload parity on both GPU and CPU** (`0.0` max logit diff, `0 / 1,572,864` token disagreements, `0.0000` max per-task accuracy delta; unit-tested with nonzero output biases in `tests/test_scalable_cst.py`). Paired Cross-Depth minus Fixed-Depth test differences are `+18.91, +2.27, +11.30 pp` on `Order-A` and `-11.37, +3.08, +1.32 pp` on `Order-B`.
 
 ### 2. Scope Test — Continual Vision (`Split-CIFAR-100 ViT`, 10 Tasks, Two Operating Points)
 ![Split-CIFAR-100 ViT](results/fig2_vit_cifar100.png)
@@ -72,7 +72,8 @@ uv run pytest -v tests/
 uv run python experiments/prepare_data.py --all
 
 # 3. Reproduce key confirmatory benchmarks
-PYTHONPATH=. uv run python experiments/run_suite_e_clean_test.py --seeds 0 1 2 --out results/suite_e_clean_test_3seeds.json
+uv run python experiments/run_suite_e_clean_test.py --seeds 0 1 2 --out results/suite_e_clean_test_3seeds.json
+uv run python experiments/run_suite_e_clean_test.py --packed-only --seeds 0 1 2 --out results/suite_e_packed_parity_3seeds.json
 uv run python experiments/run_qwen15b_same_topology_control.py --seeds 0 1 2 --steps 400 --out results/qwen15b_same_topology_control_3seeds.json
 PYTHONPATH=. uv run python experiments/run_qwen15b_r32_sweep.py --seeds 0 1 2 --steps 400 --out results/qwen15b_decoupled_r32_sweep_3seeds.json
 PYTHONPATH=experiments uv run python experiments/run_depth_ext_reviewer_controls.py --seeds 0 1 2 --out results/depth_ext_reviewer_controls_3seeds.json

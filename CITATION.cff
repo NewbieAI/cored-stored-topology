@@ -7,9 +7,9 @@ authors:
     given-names: Mingzhi
   - family-names: Wang
     given-names: Ying
-version: "2.3.0-preprint"
+version: "2.4.0-preprint"
 doi: "10.5281/zenodo.24813478"
-date-released: "2026-12-06"
+date-released: "2026-12-07"
 license: Apache-2.0
 repository-code: "https://github.com/NewbieAI/cored-stored-topology"
 url: "https://github.com/NewbieAI/cored-stored-topology"

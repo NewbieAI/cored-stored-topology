@@ -11,73 +11,154 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-def plot_suite_e(path: Path, out_png: Path) -> None:
-    data = json.loads(path.read_text())
-    by_name: Dict[str, List[Dict]] = defaultdict(list)
-    for r in data:
-        by_name[r["name"]].append(r)
+def plot_suite_e(clean_path: Path, hist_path: Path, out_png: Path) -> None:
+    clean = json.loads(clean_path.read_text())
+    by_om: Dict[tuple, List[Dict]] = defaultdict(list)
+    for r in clean["runs"]:
+        by_om[(r["order"], r["name"])].append(r)
+    for k in by_om:
+        by_om[k].sort(key=lambda x: x["seed"])
 
-    fig, axes = plt.subplots(1, 3, figsize=(16.5, 4.8), dpi=160)
+    hist_data = json.loads(hist_path.read_text())
+    hist_by_name: Dict[str, List[Dict]] = defaultdict(list)
+    for r in hist_data:
+        hist_by_name[r["name"]].append(r)
 
-    # Panel 1: Sub-linear Parameter Scaling M=1..16
+    fig, axes = plt.subplots(1, 3, figsize=(17.2, 4.9), dpi=180)
+
+    # ── Panel A: Clean Fresh-Test Accuracy by Curriculum Order (Paired by Seed) ──
     ax = axes[0]
-    ms = np.arange(1, 17)
-    indep_p = ms * 530176 / 1e6
-    lora_p = np.mean([[pt["params"] / 1e6 for pt in r["param_curve"]] for r in by_name["LoRA-Frozen-r16"]], axis=0)
-    cst_f_p = np.mean([[pt["params"] / 1e6 for pt in r["curve"]] for r in by_name["CST-FusedEdge-Top6"]], axis=0)
-    cst_f_core = np.mean([[pt["core_params"] / 1e6 for pt in r["curve"]] for r in by_name["CST-FusedEdge-Top6"]], axis=0)
+    methods = [
+        ("LoRA-Frozen-r16", "LoRA-r16", "#d62728"),
+        ("Independent-16x", "Indep-16x", "#1f77b4"),
+        ("CST-FixedDepth-Atomic-Top6", "FixedDepth\nAtomic CST", "#ff7f0e"),
+        ("CST-FusedEdge-Top6", "CrossDepth\nCST (Fused)", "#2ca02c"),
+    ]
+    orders = ["Order-A", "Order-B"]
+    group_centers = np.array([0.0, 4.6])
+    offsets = np.array([-1.35, -0.45, 0.45, 1.35])
+    seed_markers = ["o", "s", "^"]
+    bar_w = 0.78
 
-    ax.plot(ms, indep_p, "--", color="#1f77b4", linewidth=2.0, label="Independent-16x (8.48M)")
-    ax.plot(ms, lora_p, "-s", color="#d62728", markersize=4, linewidth=2.0, label="LoRA-Frozen-r16 (2.00M)")
-    ax.plot(ms, cst_f_p, "-o", color="#2ca02c", markersize=5, linewidth=2.5, label="CST-FusedEdge-Top6 Total (0.87M)")
-    ax.plot(ms, cst_f_core, ":", color="#17becf", linewidth=2.2, label="CST-FusedEdge Core Only (0.46M)")
-    ax.set_xlabel("Sequential Tasks Learned (M)")
-    ax.set_ylabel("Total Active Parameters (Millions)")
-    ax.set_title("Sub-Linear Scaling Across 16 Dynamic-Attention Tasks")
-    ax.legend(fontsize=8, loc="upper left")
+    for oi, order in enumerate(orders):
+        fd_x = group_centers[oi] + offsets[2]
+        cd_x = group_centers[oi] + offsets[3]
+        fd_vals = [100.0 * r["test_acc"] for r in by_om[(order, "CST-FixedDepth-Atomic-Top6")]]
+        cd_vals = [100.0 * r["test_acc"] for r in by_om[(order, "CST-FusedEdge-Top6")]]
+
+        for mi, (mkey, mlabel, col) in enumerate(methods):
+            x = group_centers[oi] + offsets[mi]
+            vals = [100.0 * r["test_acc"] for r in by_om[(order, mkey)]]
+            mean_v = float(np.mean(vals))
+            ax.bar(
+                x, mean_v, width=bar_w, color=col, alpha=0.35,
+                edgecolor=col, linewidth=1.4,
+                label=mlabel.replace("\n", " ") if oi == 0 else None,
+            )
+            for si, v in enumerate(vals):
+                jx = x + (si - 1) * 0.14
+                ax.scatter(
+                    jx, v, color=col, edgecolor="black", linewidth=0.7,
+                    marker=seed_markers[si], s=42, zorder=6,
+                )
+            ax.text(x, max(max(vals), mean_v) + 0.9, f"{mean_v:.1f}%", ha="center", va="bottom",
+                    fontsize=7.6, fontweight="bold" if mi == 3 else "normal", color="#111111")
+
+        # Paired seed connector lines: Fixed-Depth vs Cross-Depth
+        for si in range(3):
+            ax.plot(
+                [fd_x + (si - 1) * 0.14, cd_x + (si - 1) * 0.14],
+                [fd_vals[si], cd_vals[si]],
+                color="#333333", linewidth=0.9, linestyle="--", alpha=0.65, zorder=5,
+            )
+
+        deltas = [c - f for c, f in zip(cd_vals, fd_vals)]
+        dstr = ", ".join(f"{d:+.1f}" for d in deltas)
+        ax.text(
+            group_centers[oi] + 0.45, 74.8,
+            f"Paired CD−FD (s0,s1,s2):\n{dstr} pp",
+            ha="center", va="top", fontsize=7.2,
+            bbox=dict(boxstyle="round,pad=0.28", facecolor="#f7f7f7", edgecolor="#bbbbbb", lw=0.7),
+        )
+
+    ax.set_xticks(group_centers)
+    ax.set_xticklabels(["Order-A (Curriculum E00..E15)", "Order-B (Permuted Order)"], fontsize=8.8, fontweight="bold")
+    ax.set_ylabel("Fresh Independent Test Accuracy (%)")
+    ax.set_ylim(68, 108.5)
+    ax.set_title("A. Suite E Clean Test Accuracy (3 Seeds, Paired CD vs. FD)", fontsize=9.8, fontweight="bold")
+    ax.legend(fontsize=7.3, loc="upper center", ncol=2, framealpha=0.92)
+    ax.grid(True, axis="y", alpha=0.3)
+
+    # ── Panel B: Active Params & Verified Packed Disk MB vs. Fresh Test Accuracy ──
+    ax = axes[1]
+    ann_cfg = {
+        ("Order-A", "CST-FusedEdge-Top6"): ("CST Order-A\n98.6% | 0.87M active\n3.66 MB packed (9.45×<)", (1.15, 97.6), "#2ca02c", "*", 230, True),
+        ("Order-B", "CST-FusedEdge-Top6"): ("CST Order-B\n92.8% | 0.95M active\n4.00 MB packed (8.65×<)", (1.35, 90.4), "#2ca02c", "*", 175, False),
+        ("Order-A", "CST-FixedDepth-Atomic-Top6"): ("FixedDepth A\n(87.8%, 1.01M)", (2.75, 87.2), "#ff7f0e", "D", 75, True),
+        ("Order-B", "CST-FixedDepth-Atomic-Top6"): ("FixedDepth B\n(95.2%, 0.86M)", (4.65, 95.8), "#ff7f0e", "D", 75, False),
+        ("Order-A", "LoRA-Frozen-r16"): ("LoRA-r16 A/B\n(85.7% / 86.6%, 2.01M)", (2.75, 81.2), "#d62728", "o", 75, True),
+        ("Order-B", "LoRA-Frozen-r16"): (None, None, "#d62728", "o", 70, False),
+        ("Order-A", "Independent-16x"): ("Indep-16x A\n(90.5%, 34.58 MB)", (5.45, 88.2), "#1f77b4", "s", 80, True),
+        ("Order-B", "Independent-16x"): ("Indep-16x B\n(93.3%, 34.58 MB)", (5.45, 93.1), "#1f77b4", "s", 75, False),
+    }
+    for (order, mkey), (lbl, xy_t, col, mk, sz, solid) in ann_cfg.items():
+        runs = by_om[(order, mkey)]
+        x = float(np.mean([r["active_params"] for r in runs])) / 1e6
+        y = 100.0 * float(np.mean([r["test_acc"] for r in runs]))
+        yerr = 100.0 * float(np.std([r["test_acc"] for r in runs]))
+        fc = col if solid else "white"
+        ax.errorbar(x, y, yerr=yerr, fmt="none", ecolor=col, capsize=3, alpha=0.6, lw=1.1)
+        ax.scatter(x, y, s=sz, facecolor=fc, edgecolor=col if not solid else "black",
+                   marker=mk, linewidth=1.3 if not solid else 0.8, zorder=6)
+        if lbl is not None:
+            ax.annotate(
+                lbl, (x, y), xytext=xy_t, fontsize=7.3,
+                fontweight="bold" if (order == "Order-A" and mkey == "CST-FusedEdge-Top6") else "normal",
+                arrowprops=dict(arrowstyle="-", color="#666666", lw=0.7, alpha=0.75),
+            )
+    # Legend for solid=Order-A vs hollow=Order-B
+    ax.scatter([], [], s=60, facecolor="#444444", edgecolor="black", marker="o", label="Filled = Order-A")
+    ax.scatter([], [], s=60, facecolor="white", edgecolor="#444444", marker="o", linewidth=1.3, label="Hollow = Order-B")
+    ax.set_xlabel("Total Active Parameters (Millions; Packed Disk MB in Labels)")
+    ax.set_ylabel("Fresh Independent Test Accuracy (%)")
+    ax.set_title("B. Storage vs. Clean Test Accuracy (Order-A & Order-B)", fontsize=9.8, fontweight="bold")
+    ax.set_xlim(0.0, 9.6)
+    ax.set_ylim(78.5, 102.5)
+    ax.legend(fontsize=7.5, loc="lower right")
     ax.grid(True, alpha=0.3)
 
-    # Panel 2: Atomic Core Growth H/S vs M
-    ax = axes[1]
-    heads_m = np.mean([[pt["heads"] for pt in r["curve"]] for r in by_name["CST-FusedEdge-Top6"]], axis=0)
-    heads_s = np.std([[pt["heads"] for pt in r["curve"]] for r in by_name["CST-FusedEdge-Top6"]], axis=0)
-    slices_m = np.mean([[pt["slices"] for pt in r["curve"]] for r in by_name["CST-FusedEdge-Top6"]], axis=0)
-    slices_s = np.std([[pt["slices"] for pt in r["curve"]] for r in by_name["CST-FusedEdge-Top6"]], axis=0)
-    ax.plot(ms, heads_m, "-o", color="#2ca02c", linewidth=2.2, label="Atomic Attention Heads (end: 15.7)")
-    ax.fill_between(ms, heads_m - heads_s, heads_m + heads_s, color="#2ca02c", alpha=0.18)
-    ax.plot(ms, slices_m, "-s", color="#ff7f0e", linewidth=2.2, label="Atomic FFN Slices (end: 12.0)")
-    ax.fill_between(ms, slices_m - slices_s, slices_m + slices_s, color="#ff7f0e", alpha=0.18)
-    ax.axhline(16, color="gray", linestyle="--", linewidth=1.2, label="Single 4L Transformer (16H / 16S)")
+    # ── Panel C: Historical Atomic Core Saturation + Clean Final Endpoints ──
+    ax = axes[2]
+    ms = np.arange(1, 17)
+    heads_m = np.mean([[pt["heads"] for pt in r["curve"]] for r in hist_by_name["CST-FusedEdge-Top6"]], axis=0)
+    heads_s = np.std([[pt["heads"] for pt in r["curve"]] for r in hist_by_name["CST-FusedEdge-Top6"]], axis=0)
+    slices_m = np.mean([[pt["slices"] for pt in r["curve"]] for r in hist_by_name["CST-FusedEdge-Top6"]], axis=0)
+    slices_s = np.std([[pt["slices"] for pt in r["curve"]] for r in hist_by_name["CST-FusedEdge-Top6"]], axis=0)
+
+    ax.plot(ms, heads_m, "-o", color="#2ca02c", linewidth=2.0, markersize=4,
+            label="Attn Heads — Hist. 85-ep Order-A (end: 15.7)")
+    ax.fill_between(ms, heads_m - heads_s, heads_m + heads_s, color="#2ca02c", alpha=0.16)
+    ax.plot(ms, slices_m, "-s", color="#ff7f0e", linewidth=2.0, markersize=4,
+            label="FFN Slices — Hist. 85-ep Order-A (end: 12.0)")
+    ax.fill_between(ms, slices_m - slices_s, slices_m + slices_s, color="#ff7f0e", alpha=0.16)
+
+    # Clean confirmatory final M=16 Core counts
+    clean_cd_a_h = float(np.mean([r["core_counts"]["attn_heads"] for r in by_om[("Order-A", "CST-FusedEdge-Top6")]]))
+    clean_cd_b_h = float(np.mean([r["core_counts"]["attn_heads"] for r in by_om[("Order-B", "CST-FusedEdge-Top6")]]))
+    clean_fd_a_h = float(np.mean([r["core_counts"]["attn_heads"] for r in by_om[("Order-A", "CST-FixedDepth-Atomic-Top6")]]))
+    ax.scatter([16], [clean_cd_a_h], marker="*", s=140, color="#2ca02c", edgecolor="black", lw=0.7, zorder=7,
+               label=f"Clean Order-A CrossDepth Heads ({clean_cd_a_h:.1f})")
+    ax.scatter([16], [clean_cd_b_h], marker="*", s=140, facecolor="white", edgecolor="#2ca02c", lw=1.3, zorder=7,
+               label=f"Clean Order-B CrossDepth Heads ({clean_cd_b_h:.1f})")
+    ax.scatter([16], [clean_fd_a_h], marker="D", s=65, color="#d62728", edgecolor="black", lw=0.7, zorder=7,
+               label=f"Clean Order-A FixedDepth Heads ({clean_fd_a_h:.1f})")
+
+    ax.axhline(16, color="gray", linestyle="--", linewidth=1.1, label="Single 4L Transformer (16H / 16S)")
     ax.set_xlabel("Sequential Tasks Learned (M)")
     ax.set_ylabel("Consolidated Atomic Core Units")
-    ax.set_title("Atomic Core Saturation (3 Seeds, Mean ± Std)")
-    ax.legend(fontsize=8, loc="lower right")
-    ax.grid(True, alpha=0.3)
-
-    # Panel 3: Accuracy vs. Parameters Pareto Frontier (16 Tasks)
-    ax = axes[2]
-    styles = {
-        "LoRA-Frozen-r16": ("#d62728", "o", 100, (0.25, -4.0)),
-        "Independent-16x": ("#1f77b4", "s", 100, (-2.6, -5.0)),
-        "CST-SharedDepth-Top6": ("#9467bd", "^", 100, (0.25, 1.5)),
-        "CST-FusedEdge-Top6": ("#2ca02c", "*", 260, (0.35, -3.0)),
-    }
-    for name, (col, mk, sz, (dx, dy)) in styles.items():
-        if name not in by_name:
-            continue
-        runs = by_name[name]
-        x = np.mean([r["params"] for r in runs]) / 1e6
-        y = 100.0 * np.mean([r["avg_acc"] for r in runs])
-        yerr = 100.0 * np.std([r["avg_acc"] for r in runs])
-        ax.errorbar(x, y, yerr=yerr, fmt="none", ecolor=col, capsize=3, alpha=0.7)
-        ax.scatter(x, y, s=sz, color=col, marker=mk, edgecolor="black", linewidth=0.8, zorder=5)
-        ax.annotate(f"{name}\n({y:.1f}%, {x:.2f}M)", (x, y), xytext=(x + dx, y + dy), fontsize=8,
-                    fontweight="bold" if name == "CST-FusedEdge-Top6" else "normal")
-    ax.set_xlabel("Total Active Parameters (Millions)")
-    ax.set_ylabel("16-Task Average Accuracy (%)")
-    ax.set_title("Suite E Pareto Frontier (9.8× Compression + Transfer)")
-    ax.set_ylim(30, 106)
-    ax.set_xlim(0, 9.5)
+    ax.set_title("C. Core Growth (Hist. 85-ep Curve + Clean M=16 Endpoints)", fontsize=9.5, fontweight="bold")
+    ax.set_ylim(7, 32.5)
+    ax.legend(fontsize=6.8, loc="upper left", framealpha=0.92)
     ax.grid(True, alpha=0.3)
 
     plt.tight_layout()
@@ -176,9 +257,11 @@ def plot_vit_cifar100(path: Path, out_png: Path) -> None:
 
 
 def main() -> None:
-    se = Path("results/suite_e_16tasks_3seeds.json")
-    if se.exists():
-        plot_suite_e(se, Path("results/fig1_suite_e_scaling.png"))
+    clean = Path("results/suite_e_clean_test_3seeds.json")
+    hist = Path("results/suite_e_16tasks_3seeds.json")
+    if clean.exists() and hist.exists():
+        plot_suite_e(clean, hist, Path("results/fig1_suite_e_scaling.png"))
+        plot_suite_e(clean, hist, Path("paper/arxiv/figures/fig1_suite_e_scaling.png"))
     vc = Path("results/vit_cifar100_3seeds.json")
     if vc.exists():
         plot_vit_cifar100(vc, Path("results/fig2_vit_cifar100.png"))

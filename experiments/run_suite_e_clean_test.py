@@ -210,7 +210,7 @@ def forward_packed_cst(packed: Dict, x_ids: torch.Tensor, task_id: int) -> torch
             ga = de["attn_gamma"].to(dev)
             wp = ca["proj_w"].to(dev)[idx_a] * ga.view(m, 1, 1)
             bp = (ca["proj_b"].to(dev)[idx_a] * ga.view(m, 1)).sum(dim=0)
-            h_a = h + (ao.permute(0, 2, 1, 3).reshape(b * t, m * dh) @ wp.reshape(m * dh, d)).view(b, t, d) + bp
+            h_a = h + ((ao.permute(0, 2, 1, 3).reshape(b * t, m * dh) @ wp.reshape(m * dh, d)).view(b, t, d) + bp)
         else:
             h_a = h
 
@@ -235,7 +235,7 @@ def forward_packed_cst(packed: Dict, x_ids: torch.Tensor, task_id: int) -> torch
             gf = de["ffn_gamma"].to(dev)
             w2 = cf["fc2_w"].to(dev)[idx_f] * gf.view(m, 1, 1)
             b2 = (cf["fc2_b"].to(dev)[idx_f] * gf.view(m, 1)).sum(dim=0)
-            h = h_a + (mid.reshape(b * t, m * ds) @ w2.reshape(m * ds, d)).view(b, t, d) + b2
+            h = h_a + ((mid.reshape(b * t, m * ds) @ w2.reshape(m * ds, d)).view(b, t, d) + b2)
         else:
             h = h_a
 
@@ -502,20 +502,54 @@ def run_cst(
             disk_bytes = int(os.path.getsize(tmp_path))
             reloaded = torch.load(tmp_path, map_location="cpu", weights_only=False)
             max_abs_diff = 0.0
+            packed_per_task_test = []
+            tok_disagree = 0
+            tok_total = 0
             model.eval()
             with torch.no_grad():
                 for j in range(n_tasks):
                     x_te = ordered_ds[j][2].tensors[0].to(device)
+                    y_te = ordered_ds[j][2].tensors[1].to(device)
                     out_orig = model(x_te, task_id=j)
                     out_pack = forward_packed_cst(reloaded, x_te, task_id=j)
                     diff = float((out_orig - out_pack).abs().max().item())
                     max_abs_diff = max(max_abs_diff, diff)
+                    pred_orig = out_orig.argmax(dim=-1)
+                    pred_pack = out_pack.argmax(dim=-1)
+                    tok_disagree += int((pred_orig != pred_pack).sum().item())
+                    tok_total += int(pred_orig.numel())
+                    packed_per_task_test.append(round(float((pred_pack == y_te).float().mean().item()), 4))
+
+            # Also verify exact CPU parity (eliminating cuBLAS/SDPA non-associativity)
+            model_cpu = model.to("cpu").eval()
+            cpu_max_abs_diff = 0.0
+            cpu_tok_disagree = 0
+            with torch.no_grad():
+                for j in range(n_tasks):
+                    x_cpu = ordered_ds[j][2].tensors[0].cpu()
+                    o_c = model_cpu(x_cpu, task_id=j)
+                    p_c = forward_packed_cst(reloaded, x_cpu, task_id=j)
+                    cpu_max_abs_diff = max(cpu_max_abs_diff, float((o_c - p_c).abs().max().item()))
+                    cpu_tok_disagree += int((o_c.argmax(dim=-1) != p_c.argmax(dim=-1)).sum().item())
+            model.to(device)
+
+            packed_test_acc = round(float(np.mean(packed_per_task_test)), 4)
+            max_task_delta = round(
+                float(max(abs(a - b) for a, b in zip(final_test, packed_per_task_test))), 6
+            )
             storage = {
                 "allocated_param_elements": int(sum(p.numel() for p in model.parameters())),
                 "allocated_state_dict_bytes": _tensor_bytes(unpacked_sd),
                 "packed_tensor_bytes": _tensor_bytes(packed),
                 "packed_disk_bytes": disk_bytes,
                 "reload_max_abs_diff": max_abs_diff,
+                "reload_cpu_max_abs_diff": cpu_max_abs_diff,
+                "packed_test_acc": packed_test_acc,
+                "packed_per_task_test": packed_per_task_test,
+                "packed_max_per_task_acc_delta": max_task_delta,
+                "packed_token_disagreements": tok_disagree,
+                "packed_cpu_token_disagreements": cpu_tok_disagree,
+                "packed_total_tokens": tok_total,
             }
         finally:
             if os.path.exists(tmp_path):
@@ -548,6 +582,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     parser.add_argument("--out", type=str, default="results/suite_e_clean_test_3seeds.json")
+    parser.add_argument("--packed-only", action="store_true", help="Replay only CST-FusedEdge-Top6 for packed reload parity audit.")
     args = parser.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -563,21 +598,24 @@ def main() -> None:
         by_m = defaultdict(list)
         for seed in args.seeds:
             ds = make_suite_e_with_test(order, seed=seed)
-            for bname in ("LoRA-Frozen-r16", "Independent-16x"):
-                r, _ = run_baseline(bname, ds, device, seed=seed, max_epochs=97)
-                r["order"] = order_name
-                output["runs"].append(r)
-                by_m[bname].append(r)
-                print(
-                    f"  [{order_name} s{seed}] {bname:28s} | val={100*r['val_acc']:5.2f}% test={100*r['test_acc']:5.2f}% "
-                    f"| solved90={r['test_solved_90']:2d}/16 | upd={r['total_updates']:5d} | t={r['runtime_s']:5.1f}s",
-                    flush=True,
-                )
+            if not args.packed_only:
+                for bname in ("LoRA-Frozen-r16", "Independent-16x"):
+                    r, _ = run_baseline(bname, ds, device, seed=seed, max_epochs=97)
+                    r["order"] = order_name
+                    output["runs"].append(r)
+                    by_m[bname].append(r)
+                    print(
+                        f"  [{order_name} s{seed}] {bname:28s} | val={100*r['val_acc']:5.2f}% test={100*r['test_acc']:5.2f}% "
+                        f"| solved90={r['test_solved_90']:2d}/16 | upd={r['total_updates']:5d} | t={r['runtime_s']:5.1f}s",
+                        flush=True,
+                    )
 
-            for cname, cross_d, do_pack in (
-                ("CST-FixedDepth-Atomic-Top6", False, False),
-                ("CST-FusedEdge-Top6", True, True),
-            ):
+            cst_arms = (
+                (("CST-FusedEdge-Top6", True, True),)
+                if args.packed_only
+                else (("CST-FixedDepth-Atomic-Top6", False, False), ("CST-FusedEdge-Top6", True, True))
+            )
+            for cname, cross_d, do_pack in cst_arms:
                 r = run_cst(
                     cname, ds, device, seed=seed, allow_cross_depth=cross_d,
                     search_epochs=85, polish_epochs=12, top_k=6, export_packed=do_pack,
@@ -588,7 +626,12 @@ def main() -> None:
                 pinfo = ""
                 if "storage" in r:
                     st = r["storage"]
-                    pinfo = f" | packed={st['packed_disk_bytes']/1e6:.2f}MB (diff={st['reload_max_abs_diff']:.1e})"
+                    pinfo = (
+                        f" | packed={st['packed_disk_bytes']/1e6:.2f}MB "
+                        f"pack_test={100*st['packed_test_acc']:5.2f}% "
+                        f"dis={st['packed_token_disagreements']}/{st['packed_total_tokens']} "
+                        f"gpu_d={st['reload_max_abs_diff']:.1e} cpu_d={st['reload_cpu_max_abs_diff']:.1e}"
+                    )
                 print(
                     f"  [{order_name} s{seed}] {cname:28s} | val={100*r['val_acc']:5.2f}% test={100*r['test_acc']:5.2f}% "
                     f"| solved90={r['test_solved_90']:2d}/16 | active={r['active_params']:,} | upd={r['total_updates']:5d} | t={r['runtime_s']:5.1f}s{pinfo}",

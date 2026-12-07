@@ -126,6 +126,9 @@ def test_packed_cst_export_and_reload_exact_parity(tmp_path):
     ).eval()
     bb = m.backbone
     bb.init_task_topology(0, 8, 8)
+    with torch.no_grad():
+        bb.attn_pool.proj_b.normal_(0, 0.1)
+        bb.ffn_pool.fc2_b.normal_(0, 0.1)
     bb.consolidate_task(0)
     t1 = bb.init_task_topology(1, 8, 8)
     with torch.no_grad():
@@ -148,6 +151,8 @@ def test_packed_cst_export_and_reload_exact_parity(tmp_path):
         for tid in (0, 1):
             o_orig = m(x, task_id=tid)
             o_pack = forward_packed_cst(reloaded, x, task_id=tid)
-            assert torch.allclose(o_orig, o_pack, atol=1e-6), f"tid={tid} max diff={(o_orig - o_pack).abs().max()}"
+            assert float((o_orig - o_pack).abs().max().item()) == 0.0, (
+                f"tid={tid} non-zero diff={(o_orig - o_pack).abs().max()}"
+            )
             assert bool((o_orig.argmax(-1) == o_pack.argmax(-1)).all().item())
 

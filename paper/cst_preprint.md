@@ -43,17 +43,17 @@ We anchor our study on two regimes and probe their boundaries across continual v
 
 ## 4–5. Anchor 1 (`Suite E` Clean Test) & Continual Vision (`Split-CIFAR-100`)
 
-### 5.1 `Suite E` Clean Confirmatory Benchmark (`results/suite_e_clean_test_3seeds.json`)
-Fresh 1,024-example/task test split, matched 97-epoch ceiling (`85` search + `12` post-lock polish for non-initial CST tasks), full optimizer update counts, wall-clock runtimes, physically packed disk bytes, fixed-depth atomic CST control, and two task orders:
+### 5.1 `Suite E` Clean Confirmatory Benchmark (`results/suite_e_clean_test_3seeds.json`, `results/suite_e_packed_parity_3seeds.json`)
+Fresh 1,024-example/task test split, matched 97-epoch ceiling (`85` search + `12` post-lock polish for non-initial CST tasks), common 85-epoch validation `ep90` observation cap, full optimizer update counts, wall-clock runtimes, bit-exact physically packed disk checkpoints (`0 / 1,572,864` token disagreements, `0.0` max logit diff on GPU and CPU across all 6 trained exports), fixed-depth atomic CST control, and two task orders (`Order-A` vs. `Order-B`; paired Cross-Depth minus Fixed-Depth seed contrasts `+18.91, +2.27, +11.30 pp` on `Order-A` and `-11.37, +3.08, +1.32 pp` on `Order-B`):
 
-| Order | Method | Val Acc | **Fresh Test Acc** | Solved ($\ge 90\%$) | Active Params | Disk (Tensors) MB | Updates | Time | Cens. `ep90` (Med/Mean) |
+| Order | Method | Val Acc | **Fresh Test Acc** | Test $\ge 90\%$ | Active Params | Disk (Tensors) MB | Updates | Time | Val `ep90` (cap 85) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`Order-A`** | `LoRA-Frozen-r16` | `85.75 ± 2.99%` | `85.73 ± 2.97%` | `39/48` | `2,005k` | — | `17,968` | `68.9s` | `63.0 / 62.3` |
-| **`Order-A`** | `Independent-16x` | `90.42 ± 1.20%` | `90.47 ± 1.19%` | `41/48` | `8,483k` | `34.58 (34.32)` | `11,360` | **`33.8s`** | `31.0 / 37.9` |
+| **`Order-A`** | `LoRA-Frozen-r16` | `85.75 ± 2.99%` | `85.73 ± 2.97%` | `39/48` | `2,005k` | — | `17,968` | `68.9s` | `63.0 / 59.5` |
+| **`Order-A`** | `Independent-16x` | `90.42 ± 1.20%` | `90.47 ± 1.19%` | `41/48` | `8,483k` | `34.58 (34.32)` | `11,360` | **`33.8s`** | `31.0 / 36.2` |
 | **`Order-A`** | `CST-FixedDepth-Atomic-Top6` | `87.83 ± 6.92%` | `87.81 ± 7.04%` | `32/48` | `1,008k` | — | `21,376` | `193.7s` | `73.0 / 61.4` |
 | **`Order-A`** | **`CST-FusedEdge-Top6`** | `98.64 ± 0.98%` | **`98.64 ± 1.02%`** | **`47/48`** | **`867k`** | **`3.66 (3.50)`** | `13,493` | `143.2s` | **`23.0 / 31.9`** |
-| **`Order-B`** | `LoRA-Frozen-r16` | `86.55 ± 4.58%` | `86.58 ± 4.47%` | `39/48` | `2,005k` | — | `18,704` | `73.0s` | `58.0 / 61.8` |
-| **`Order-B`** | `Independent-16x` | `93.26 ± 0.93%` | `93.26 ± 0.93%` | **`43/48`** | `8,483k` | `34.58 (34.32)` | `11,707` | **`36.6s`** | `34.0 / 36.5` |
+| **`Order-B`** | `LoRA-Frozen-r16` | `86.55 ± 4.58%` | `86.58 ± 4.47%` | `39/48` | `2,005k` | — | `18,704` | `73.0s` | `58.0 / 59.1` |
+| **`Order-B`** | `Independent-16x` | `93.26 ± 0.93%` | `93.26 ± 0.93%` | **`43/48`** | `8,483k` | `34.58 (34.32)` | `11,707` | **`36.6s`** | `34.0 / 35.0` |
 | **`Order-B`** | `CST-FixedDepth-Atomic-Top6` | `95.15 ± 2.05%` | **`95.15 ± 2.04%`** | `41/48` | **`862k`** | — | `20,651` | `182.6s` | `49.0 / 50.8` |
 | **`Order-B`** | `CST-FusedEdge-Top6` | `92.83 ± 5.59%` | `92.82 ± 5.61%` | `42/48` | `953k` | **`4.00 (3.84)`** | `14,283` | `156.8s` | **`28.0 / 37.6`** |
 
@@ -71,7 +71,7 @@ Fresh 1,024-example/task test split, matched 97-epoch ceiling (`85` search + `12
   * **`SameTopo-28D-PerDepthLoRA-r9`** (`10.47M`): **`30.59 ± 0.04` PPL**, `74.2 ms` prefill, `153.2 s` train.
   * **`SameTopo-28D-Paired-r32`** (`11.10M`): **`30.82 ± 0.06` PPL**, **`63.9 ms` prefill (-14%)**, **`128.7 s` train (-16%)**.
   * `SameTopo-28D-DecoupledQKV-r21` (`10.93M`): `31.76 ± 0.06` PPL (`63.6 ms`, `133.3 s`).
-  * `SameTopo-28D-DecoupledQKV-r32` (`16.60M`, independently swept `{5e-4, 1e-3, 2e-3}` → `lr=2e-3`): **`31.31 ± 0.35` PPL** (`61.8 ms`, `129.6 s`; paired `+0.49 ± 0.41` PPL vs. `Paired-r32`, evidence consistent with beneficial coupling or lower-parameter regularization/optimization).
+  * `SameTopo-28D-DecoupledQKV-r32` (`16.60M`, independently swept `{5e-4, 1e-3, 2e-3}` → `lr=2e-3`): **`31.31 ± 0.35` PPL** (`61.8 ms`, `129.6 s`; paired `+0.49 ± 0.40` PPL vs. `Paired-r32`, per-seed `[+0.64, +0.88, -0.06]`; note that the earlier `31.89 ± 0.92` panel used the same nominal `lr=2e-3`/seeds under default non-deterministic CUDA `bf16` kernels, so the shift reflects repeat-to-repeat run variation).
 * **Batch-1 cached decode (`bf16`, prompt=128, gen=128, incl. `233.4M` tied embeddings):** `CoreFold-14to28-Paired-r32` cuts peak VRAM **41.5%** vs. uncompressed 28L (`1,735.5` vs. `2,964.2 MB`), keeps a `7.00 MB` 28-depth KV cache (`3.50 MB` for 14L), and runs at `104.1 tok/s` eager PyTorch (`137.3` uncompressed, `241.0` 14L LayerDrop).
 
 ---
