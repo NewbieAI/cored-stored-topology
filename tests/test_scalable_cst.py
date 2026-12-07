@@ -103,3 +103,51 @@ def test_zero_forgetting_and_constant_k_scaling():
     dt_64 = (time.time() - t0) / 50.0
     print(f"ScalableCST (K=64 pool, strict top-4/depth) forward batch=256: {dt_64*1000:.2f} ms")
     assert dt_64 < 0.05  # Must be blazing fast (<50ms; on RTX 4090 should be ~1-2ms!)
+
+
+def test_packed_cst_export_and_reload_exact_parity(tmp_path):
+    """Verify physically packed indexed export strips unused slots and matches predictions exactly."""
+    import importlib.util
+    from pathlib import Path
+
+    script_path = Path(__file__).resolve().parents[1] / "experiments" / "run_suite_e_clean_test.py"
+    spec = importlib.util.spec_from_file_location("run_suite_e_clean_test", script_path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    forward_packed_cst = mod.forward_packed_cst
+    pack_cst_checkpoint = mod.pack_cst_checkpoint
+    _tensor_bytes = mod._tensor_bytes
+
+    torch.manual_seed(7)
+    m = ScalableCSTSequenceModel(
+        16, 16, d_model=128, d_head=32, d_slice=64, n_depths=4,
+        k_attn=64, k_ffn=64, pipe_mode="fused_edge", pipe_rank=2,
+        sparse_mode="all_open", top_k=6,
+    ).eval()
+    bb = m.backbone
+    bb.init_task_topology(0, 8, 8)
+    bb.consolidate_task(0)
+    t1 = bb.init_task_topology(1, 8, 8)
+    with torch.no_grad():
+        t1.attn_U.normal_(0, 0.1)
+        t1.ffn_U.normal_(0, 0.1)
+    t1.lock_topk(6)
+    bb.consolidate_task(1)
+
+    packed = pack_cst_checkpoint(m)
+    out_file = tmp_path / "packed_cst.pt"
+    torch.save(packed, out_file)
+    reloaded = torch.load(out_file, map_location="cpu", weights_only=False)
+
+    unpacked_bytes = _tensor_bytes({k: v.detach().cpu() for k, v in m.state_dict().items()})
+    packed_bytes = _tensor_bytes(reloaded)
+    assert packed_bytes < unpacked_bytes * 0.25, f"Expected >4x packing reduction: {packed_bytes} vs {unpacked_bytes}"
+
+    x = torch.randint(0, 16, (32, 16))
+    with torch.no_grad():
+        for tid in (0, 1):
+            o_orig = m(x, task_id=tid)
+            o_pack = forward_packed_cst(reloaded, x, task_id=tid)
+            assert torch.allclose(o_orig, o_pack, atol=1e-6), f"tid={tid} max diff={(o_orig - o_pack).abs().max()}"
+            assert bool((o_orig.argmax(-1) == o_pack.argmax(-1)).all().item())
+

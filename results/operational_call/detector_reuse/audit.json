@@ -1,0 +1,41 @@
+{
+  "model_hash": "006cc9de77a34c6b2aba4ec4aafa384ceb89858318cdd1f32b2d93a6d07545a9",
+  "primary_and_replicate_blocks": [
+    384,
+    384
+  ],
+  "positions_per_panel": 24192,
+  "selected": {
+    "3": {
+      "distinct_donors": 92,
+      "mean_validation_R2": {
+        "call": 0.37942248582839966,
+        "cache": 0.32004815340042114,
+        "same_cache": 0.29915276169776917,
+        "random": 0.12230822443962097,
+        "linear": 0.26048558950424194
+      }
+    },
+    "6": {
+      "distinct_donors": 103,
+      "mean_validation_R2": {
+        "call": 0.37682774662971497,
+        "cache": 0.30797263979911804,
+        "same_cache": 0.30152997374534607,
+        "random": 0.10801984369754791,
+        "linear": 0.22844000160694122
+      }
+    },
+    "10": {
+      "distinct_donors": 91,
+      "mean_validation_R2": {
+        "call": 0.5041478872299194,
+        "cache": 0.39961785078048706,
+        "same_cache": 0.39123669266700745,
+        "random": 0.08837627619504929,
+        "linear": 0.27578240633010864
+      }
+    }
+  },
+  "temperature": 1.0
+}

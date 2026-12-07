@@ -1,0 +1,54 @@
+{
+  "frozen_source": {
+    "113": {
+      "checkpoint_sha256": "598e8a2a51b9ab277eb367daab8e7a1a517e4b34c76495efa5b552cc2524f117",
+      "model_sha256": "fbc20effe947710ff17fac92f22c6467f0cbb337a6fb9b1c4536713f12a66278"
+    },
+    "127": {
+      "checkpoint_sha256": "6c67bf76f67b783b455a02c9c2787a9f04bf2da76b7bc9ba11309c9e002b892f",
+      "model_sha256": "04e7aa67e801a3a4572f3d183ec91ea6a4c8c6c9cc0203f074390f0db39fe775"
+    },
+    "139": {
+      "checkpoint_sha256": "5c12200da0ea5c1988c4f1f8550f9eb4c9c4dd8fc6fc3a24b267105f6c3f5280",
+      "model_sha256": "741e9ec1894f022931648fd1eb03518ab063a99ee29d8909f11df58cc16de8a0"
+    }
+  },
+  "parameters_per_native_body": 16576,
+  "bytes_per_fp32_body": 66304,
+  "max_packed_vs_native_copy_vs_ref_gradient": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "same_independent_donor": 5,
+  "trainable_counts": {
+    "direct": 8645,
+    "promote": 17669,
+    "cache": 17669,
+    "copy_tuned": 34245,
+    "fresh": 34245,
+    "random_frozen": 17669
+  },
+  "paid_fit_and_select": {
+    "96": [
+      75,
+      21
+    ],
+    "384": [
+      306,
+      78
+    ],
+    "1536": [
+      1227,
+      309
+    ],
+    "6144": [
+      4914,
+      1230
+    ]
+  },
+  "torch": "2.15.0+cu132",
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "prior_corpus_sha256": "788ace8b1b23fa0763f3bc5a0cbaf9a8fc44561ac002bf1ec730030256910618"
+}

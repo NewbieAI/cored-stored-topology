@@ -1,0 +1,17 @@
+{
+  "guard": {
+    "bytes_saved": 1414064,
+    "max_logit_error": 0.000926971435546875,
+    "KL_vs_hook": 5.337665781795492e-11
+  },
+  "fixed": {
+    "bytes_saved": 1414424,
+    "max_logit_error": 0.000274658203125,
+    "KL_vs_hook": 5.360305667308976e-11
+  },
+  "prune": {
+    "bytes_saved": 1420188,
+    "max_logit_error": 0.0003948211669921875,
+    "KL_vs_hook": 5.3209479829336445e-11
+  }
+}

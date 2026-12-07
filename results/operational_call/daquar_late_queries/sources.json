@@ -1,0 +1,41 @@
+{
+  "revision": "a97d14582c14cfd4766c8e12e7b8e13d642c9fda",
+  "files": [
+    [
+      "train-00000-of-00005.parquet",
+      "https://huggingface.co/datasets/Luo-wj/DAQUAR/resolve/a97d14582c14cfd4766c8e12e7b8e13d642c9fda/data/train-00000-of-00005.parquet",
+      "1ec3c1b2a92942f27bbeb7ece3b7198224e18085bd3f55f8fd3f423f6a7bbbba",
+      380648962
+    ],
+    [
+      "train-00001-of-00005.parquet",
+      "https://huggingface.co/datasets/Luo-wj/DAQUAR/resolve/a97d14582c14cfd4766c8e12e7b8e13d642c9fda/data/train-00001-of-00005.parquet",
+      "1a33959fd466d819e2068b8483d70432e6a4dc8edd5680e2d1b096c36f8a1935",
+      379047209
+    ],
+    [
+      "train-00002-of-00005.parquet",
+      "https://huggingface.co/datasets/Luo-wj/DAQUAR/resolve/a97d14582c14cfd4766c8e12e7b8e13d642c9fda/data/train-00002-of-00005.parquet",
+      "4db5ab85077929e08d1c48e1791c8e0661deafdd47042c1b3ef5ff8a7bb43d13",
+      381228183
+    ],
+    [
+      "train-00003-of-00005.parquet",
+      "https://huggingface.co/datasets/Luo-wj/DAQUAR/resolve/a97d14582c14cfd4766c8e12e7b8e13d642c9fda/data/train-00003-of-00005.parquet",
+      "7b273b8f25fcd39f36bce2d13b142ab8574a5cc3b94d143a1574498192c024f0",
+      376627059
+    ],
+    [
+      "train-00004-of-00005.parquet",
+      "https://huggingface.co/datasets/Luo-wj/DAQUAR/resolve/a97d14582c14cfd4766c8e12e7b8e13d642c9fda/data/train-00004-of-00005.parquet",
+      "63b7624c558806e7e3e75a29235cd1301748b443432307f2ea2e8fe183fedef9",
+      380643519
+    ],
+    [
+      "resnet18-f37072fd.pth",
+      "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+      "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      46830571
+    ]
+  ]
+}
